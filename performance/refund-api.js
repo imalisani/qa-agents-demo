@@ -1,6 +1,15 @@
 import http from 'k6/http';
 import { check } from 'k6';
 
+/* global open */
+
+let run = null;
+try {
+  run = JSON.parse(open('../evidence/raw/run.json'));
+} catch {
+  // A standalone performance run is useful locally but cannot attest a prepared run.
+}
+
 const profiles = {
   smoke: { vus: 1, iterations: 5 },
   baseline: { vus: 3, duration: '15s' },
@@ -53,6 +62,8 @@ export default function () {
 export function handleSummary(data) {
   return {
     stdout: JSON.stringify({ profile: profileName, metrics: data.metrics }, null, 2),
-    'evidence/raw/k6-summary.json': JSON.stringify({ profile: profileName, generatedAt: new Date().toISOString(), ...data }, null, 2),
+    'evidence/raw/k6-summary.json': JSON.stringify({
+      profile: profileName, generatedAt: new Date().toISOString(), qaEvidence: { run, suite: 'performance' }, ...data,
+    }, null, 2),
   };
 }

@@ -19,6 +19,8 @@ jobs:
     name: Quality gate
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    outputs:
+      evidence_attempt: ${{ steps.evidence.outputs.attempt }}
     services:
       postgres:
         image: postgres:17-alpine
@@ -56,6 +58,9 @@ jobs:
         run: npm run lint
       - name: Typecheck
         run: npm run typecheck
+      - name: Validate evidence aggregation with synthetic fixtures
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run test:evidence
       - name: Unit tests and branch coverage (minimum 90%)
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run test:unit
@@ -93,18 +98,21 @@ jobs:
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run test:performance:smoke
       - name: Generate unified QA Evidence Pack
+        id: evidence
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         env:
           REQUIRED_EVIDENCE: unit,functional,integration,security,data,performance
-        run: npm run evidence:generate
-      - name: Generate fresh Allure report, including failed tests
+        run: |
+          npm run evidence:generate
+          echo "attempt=$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+      - name: Generate Allure diagnostics and verify report provenance
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run allure:generate
       - name: Save execution evidence
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7.0.1
         with:
-          name: qa-evidence-${{ github.run_id }}
+          name: qa-evidence-${{ github.run_id }}-${{ github.run_attempt }}
           retention-days: 14
           path: |
             reports/playwright-functional/
@@ -118,9 +126,10 @@ jobs:
             evidence/raw/
             test-results/
       - name: Prepare successful main report for publication
-        if: ${{ success() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+        if: ${{ success() && steps.evidence.outcome == 'success' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
         uses: actions/upload-pages-artifact@v5.0.0
         with:
+          name: github-pages-${{ steps.evidence.outputs.attempt }}
           path: reports/allure-current
 
   deploy:
@@ -137,10 +146,13 @@ jobs:
     timeout-minutes: 10
     outputs:
       page_url: ${{ steps.deployment.outputs.page_url }}
+      evidence_attempt: ${{ needs.quality.outputs.evidence_attempt }}
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5.0.1
+        with:
+          artifact_name: github-pages-${{ needs.quality.outputs.evidence_attempt }}
 
   smoke:
     name: Published report smoke test
@@ -149,6 +161,7 @@ jobs:
     timeout-minutes: 10
     env:
       REPORT_URL: ${{ needs.deploy.outputs.page_url }}
+      EVIDENCE_RUN_ATTEMPT: ${{ needs.deploy.outputs.evidence_attempt }}
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: actions/setup-node@v7.0.0
@@ -163,7 +176,7 @@ jobs:
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7.0.1
         with:
-          name: deployment-evidence-${{ github.run_id }}
+          name: deployment-evidence-${{ github.run_id }}-${{ github.run_attempt }}
           retention-days: 14
           path: |
             reports/deployment-html/
