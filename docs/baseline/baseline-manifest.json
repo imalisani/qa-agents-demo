@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "auditDate": "2026-12-02",
+  "timeZone": "America/Argentina/Buenos_Aires",
+  "repository": {
+    "name": "imalisani/qa-agents-demo",
+    "branch": "main",
+    "remote": "origin",
+    "commit": "97b81fb09fef9c8f0ab19cf43a89ce0a998bea98",
+    "remoteCommit": "97b81fb09fef9c8f0ab19cf43a89ce0a998bea98",
+    "trackedFiles": 127,
+    "initialModifiedFiles": 7,
+    "initialUntrackedFiles": 58,
+    "initialStagedFiles": 0,
+    "initialConflicts": 0,
+    "tag": { "name": "baseline-v1-pre-harness", "verifiedLocally": true, "published": false }
+  },
+  "decision": { "baseline": "GO_WITH_LIMITATIONS", "publication": "NO_GO", "independentReview": false },
+  "inventory": [
+    { "id": "refund-app", "status": "IMPLEMENTED_AND_VERIFIED", "paths": ["app/server.mjs", "app/public/index.html", "app/refund-store.mjs"], "entrypoint": "npm start" },
+    { "id": "postgresql", "status": "IMPLEMENTED_AND_VERIFIED", "paths": ["compose.yaml", "db/schema.sql", "app/postgres-refund-store.mjs", "tests/data"], "entrypoint": "npm run test:data" },
+    { "id": "provider-simulator", "status": "SIMULATED", "paths": ["app/refund-provider-simulator.mjs", "tests/integration"], "entrypoint": "npm run test:integration" },
+    { "id": "unit-coverage", "status": "IMPLEMENTED_AND_VERIFIED", "paths": ["unit-tests", "scripts/run-unit-tests.mjs"], "entrypoint": "npm run test:unit" },
+    { "id": "functional-api-ui-accessibility", "status": "IMPLEMENTED_AND_VERIFIED", "paths": ["playwright.config.ts", "tests/api", "tests/refund", "tests/ui", "tests/a11y"], "entrypoint": "npm run test:functional" },
+    { "id": "security-focused", "status": "IMPLEMENTED_AND_VERIFIED", "paths": ["tests/security"], "entrypoint": "npm run test:security" },
+    { "id": "performance-smoke", "status": "IMPLEMENTED_AND_VERIFIED", "paths": ["performance/refund-api.js"], "entrypoint": "npm run test:performance:smoke" },
+    { "id": "performance-baseline-load", "status": "IMPLEMENTED_NOT_VERIFIED", "paths": ["performance/refund-api.js"], "entrypoint": "npm run test:performance:baseline / npm run test:performance:load" },
+    { "id": "controlled-bug-showcase", "status": "SIMULATED", "paths": ["playwright.bug-showcase.config.ts", "tests/showcase"], "entrypoint": "npm run test:bug-showcase" },
+    { "id": "third-party-showcase", "status": "BLOCKED", "paths": ["tests/portfolio"], "entrypoint": "npm run test:portfolio" },
+    { "id": "lint-typecheck", "status": "IMPLEMENTED_AND_VERIFIED", "paths": ["eslint.config.mjs", "tsconfig.json"], "entrypoint": "npm run lint / npm run typecheck" },
+    { "id": "evidence-normalization", "status": "PARTIALLY_IMPLEMENTED", "paths": ["scripts/generate-qa-evidence.mjs", "scripts/prepare-report.mjs", "evidence/README.md"], "entrypoint": "npm run evidence:generate / npm run allure:generate" },
+    { "id": "ci-pages", "status": "IMPLEMENTED_AND_VERIFIED", "paths": [".github/workflows/publish-allure.yml", "deployment-tests/report.spec.ts"], "entrypoint": "GitHub Actions / npm run test:deploy" },
+    { "id": "agent-roles-and-skills", "status": "DECLARATIVE_ONLY", "paths": ["AGENTS.md", "agents", "skills"], "roleCount": 13, "skillCount": 10 },
+    { "id": "agent-runtime", "status": "NOT_IMPLEMENTED", "paths": [] }
+  ],
+  "environment": {
+    "os": "Windows",
+    "node": "24.13.0",
+    "npm": "11.9.0",
+    "java": "21.0.13.1",
+    "playwright": "1.62.1",
+    "chromium": "151.0.7922.34",
+    "allure": "2.43.0",
+    "docker": "29.9.2",
+    "postgresql": "17.11",
+    "postgresqlImage": "postgres@sha256:18cfe3ef5e6815560c98237d6216d1e5119702fb0f3894c8785dd58b8bbe5d73",
+    "k6": "2.2.0",
+    "k6Image": "grafana/k6@sha256:5221b620a4f874faff6e32ba597aa667c058391fe4898b1c6f6377f062c6cdec"
+  },
+  "localValidation": {
+    "applicationGate": { "total": 59, "passed": 59, "failed": 0, "skipped": 0, "unit": 8, "api": 18, "ui": 13, "accessibility": 2, "integration": 6, "security": 7, "data": 5 },
+    "branchCoverage": { "percent": 100, "gateMinimumPercent": 90, "paths": ["app/refund-store.mjs", "app/refund-provider-simulator.mjs"] },
+    "smoke": { "profile": "smoke", "iterations": 5, "requests": 15, "checksPassed": 25, "checksTotal": 25, "errorRate": 0, "p95Ms": 3.7277349999999996, "thresholdsPassed": 3 },
+    "deploymentSmoke": { "passed": 1 },
+    "bugShowcase": { "failed": 1, "expectedFailure": true },
+    "dependencyAudit": { "critical": 1, "high": 1, "moderate": 7, "productionFindings": 0, "criticalPackage": "cross-spawn", "criticalPackageVersion": "7.0.6", "criticalAdvisory": "GHSA-ghv9-86vm-4v8m" },
+    "generatedAt": "2026-12-02T14:39:58.137Z",
+    "evidenceRoot": "test-results/baseline-97b81fb",
+    "evidenceSha256": {
+      "evidence/raw/data.json": "e045268b67d788ed323845a2ba32400823343131ce89304d9bf030371aa6166c",
+      "evidence/raw/functional.json": "8848776d34df0b1b1d49af35f9bb125f81512795c8f1d93a944da7d03c8de740",
+      "evidence/raw/integration.json": "73b1e852e95a8f0c5b9e8064934e246ed8eecb1a78b95d8ac21fbccec1e98976",
+      "evidence/raw/k6-summary.json": "3a40ad48feff217bb9b577498f70dfed2dec51e75325cc7dcd2cf03c43b8dcd1",
+      "evidence/raw/security.json": "9994b32e62179ece2950efe6abba60386f2ee1622290e88b54f1bf433f149b3a",
+      "evidence/raw/unit-tests.txt": "e44bd4745bfed922ee4c665243f172e0309f381f73a420f5797184028f2578ef",
+      "evidence/qa-evidence.json": "a56361a2bcc538f268ed23455e940694af0dcc21d509023989374c0ae7b03ea7",
+      "reports/allure-current/provenance.json": "aa77ff05c205fa6f1673c32b3e318c90f5b0fde24bc094f9ff0e8f6051848ede"
+    }
+  },
+  "publicEvidence": {
+    "runId": "34919086587",
+    "commit": "97b81fb09fef9c8f0ab19cf43a89ce0a998bea98",
+    "conclusion": "success",
+    "passed": 59,
+    "allurePassed": 51,
+    "historicalAllurePassed": 6,
+    "k6P95Ms": 0.7253726,
+    "artifactsListed": 0,
+    "evidenceGeneratedAt": "2026-09-15T01:55:36.079Z",
+    "provenanceGeneratedAt": "2026-09-15T01:55:41.82Z",
+    "workflowUrl": "https://github.com/imalisani/qa-agents-demo/actions/runs/34919086587",
+    "provenanceUrl": "https://imalisani.github.io/qa-agents-demo/provenance.json",
+    "evidenceUrl": "https://imalisani.github.io/qa-agents-demo/qa-evidence.json"
+  },
+  "preexistingLocalRuntime": {
+    "includedInBaseline": false,
+    "cleanCommitAttribution": false,
+    "offlineTestsPassed": 19,
+    "offlineTestsFailed": 0,
+    "liveModelInvocations": 0
+  },
+  "deliverables": [
+    "docs/baseline/BASELINE_AUDIT.md",
+    "docs/baseline/CAPABILITY_MATRIX.md",
+    "docs/baseline/AGENT_ARCHITECTURE_AS_IS.md",
+    "docs/baseline/BASELINE_VALIDATION.md",
+    "docs/baseline/baseline-manifest.json",
+    "docs/baseline/GAP_ANALYSIS.md"
+  ],
+  "deliveryCommit": null,
+  "deliveryPushed": false,
+  "deliveryPipeline": null
+}

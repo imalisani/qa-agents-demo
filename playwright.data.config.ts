@@ -1,8 +1,10 @@
 import { defineConfig } from '@playwright/test';
+import { sourceMetadata } from './scripts/evidence-run.mjs';
 
 if (!process.env.DATABASE_URL) throw new Error('DATABASE_URL is required for PostgreSQL data tests.');
 
 export default defineConfig({
+  metadata: sourceMetadata('data'),
   testDir: './tests/data',
   fullyParallel: false,
   forbidOnly: Boolean(process.env.CI),

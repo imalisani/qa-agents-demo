@@ -1,8 +1,10 @@
 import { defineConfig, devices } from '@playwright/test';
+import { sourceMetadata } from './scripts/evidence-run.mjs';
 
 const evidenceSuite = process.env.QA_SUITE ?? 'functional';
 
 export default defineConfig({
+  metadata: sourceMetadata(evidenceSuite),
   testDir: './tests',
   fullyParallel: false,
   forbidOnly: Boolean(process.env.CI),

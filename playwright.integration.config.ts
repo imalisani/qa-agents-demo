@@ -1,6 +1,8 @@
 import { defineConfig } from '@playwright/test';
+import { sourceMetadata } from './scripts/evidence-run.mjs';
 
 export default defineConfig({
+  metadata: sourceMetadata('integration'),
   testDir: './tests/integration',
   fullyParallel: false,
   forbidOnly: Boolean(process.env.CI),
