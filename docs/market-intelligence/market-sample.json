@@ -1,0 +1,3651 @@
+{
+  "schemaVersion": 1,
+  "accessedAt": "2026-12-03",
+  "baseCommit": "a31234a2559c65310b433d9d51ae6eea375cd2b2",
+  "preferredWindowStart": "2026-09-04",
+  "methodology": {
+    "population": "Muestra dirigida de avisos públicos con elegibilidad LATAM explícita.",
+    "unit": "Una requisición técnica; variantes equivalentes por país se colapsan.",
+    "publishedAt": "Fecha explícita del aviso o first_published/publishedAt/startDate del ATS; null si falta. No se usa updated_at ni fecha de indexación.",
+    "coding": "required es exigencia individual; requiredAlternatives contiene opciones expresas o ejemplos de una capacidad requerida, aunque solo se nombre un producto; preferred es el deseable y roleContext es stack o descripción de tareas. Las competencias se normalizan desde requisitos y responsabilidades. Todos los campos técnicos listan menciones seleccionadas relevantes al laboratorio."
+  },
+  "jobs": [
+    {
+      "id": "MI-001",
+      "company": "Lifted",
+      "title": "Senior QA Engineer - LATAM",
+      "family": "Quality Engineering",
+      "seniority": "Senior",
+      "geography": "LATAM regional",
+      "eligibility": "Latinoamérica",
+      "modality": "Remoto",
+      "publishedAt": "2026-07-01",
+      "accessedAt": "2026-12-03",
+      "url": "https://job-boards.greenhouse.io/lifted/jobs/7790973003",
+      "sourceType": "public-employer-greenhouse",
+      "required": [],
+      "requiredAlternatives": [
+        [
+          "Playwright",
+          "Cypress",
+          "Selenium"
+        ],
+        [
+          "JavaScript",
+          "TypeScript"
+        ]
+      ],
+      "preferred": [
+        "Postman",
+        "REST Assured"
+      ],
+      "roleContext": [],
+      "competencies": [
+        "Automatización UI",
+        "CI/CD",
+        "Risk-based testing",
+        "Test architecture",
+        "API testing"
+      ],
+      "responsibilities": "Mantener la regresión y mejorar cobertura E2E; colaborar en alcance y riesgos.",
+      "evidenceNote": "Postman, REST Assured y CI/CD figuran como bonus; Playwright también es el entorno descrito."
+    },
+    {
+      "id": "MI-002",
+      "company": "Upgrade",
+      "title": "Senior QA Automation Engineer - HELOC (LATAM)",
+      "family": "QA Automation",
+      "seniority": "Senior",
+      "geography": "LATAM multinacional",
+      "eligibility": "Argentina o Brasil",
+      "modality": "Remoto",
+      "publishedAt": "2026-08-17",
+      "accessedAt": "2026-12-03",
+      "url": "https://job-boards.greenhouse.io/upgrade/jobs/4725085005",
+      "sourceType": "public-employer-greenhouse",
+      "required": [
+        "Docker",
+        "Java"
+      ],
+      "requiredAlternatives": [
+        [
+          "Selenium",
+          "Playwright"
+        ],
+        [
+          "Kubernetes"
+        ],
+        [
+          "Jenkins",
+          "ArgoCD"
+        ],
+        [
+          "Grafana",
+          "Honeycomb"
+        ],
+        [
+          "SumoLogic",
+          "Kibana"
+        ]
+      ],
+      "preferred": [],
+      "roleContext": [
+        "Claude Code",
+        "Docker",
+        "Gatling",
+        "Git",
+        "Linux",
+        "Maven",
+        "OkHttp",
+        "REST Assured",
+        "SQL",
+        "SumoLogic",
+        "TestNG"
+      ],
+      "competencies": [
+        "Test architecture",
+        "CI/CD",
+        "Containerized test environments",
+        "Performance analysis",
+        "Observability",
+        "Risk-based testing"
+      ],
+      "responsibilities": "Validar productos de crédito con automatización, entornos efímeros y diagnóstico de producción.",
+      "evidenceNote": "Docker figura en la capacidad requerida para mejorar ejecución. Gatling, REST Assured, TestNG y SQL se enumeran en el stack general."
+    },
+    {
+      "id": "MI-003",
+      "company": "DEPT",
+      "title": "Senior QA Automation Engineer",
+      "family": "QA Automation",
+      "seniority": "Senior",
+      "geography": "LATAM multinacional",
+      "eligibility": "Buenos Aires, Argentina o Montevideo, Uruguay",
+      "modality": "No indicada",
+      "publishedAt": "2025-06-05",
+      "accessedAt": "2026-12-03",
+      "url": "https://job-boards.greenhouse.io/dept/jobs/6956219",
+      "sourceType": "public-employer-greenhouse",
+      "required": [
+        "Cypress",
+        "TypeScript",
+        "JMeter",
+        "Jest",
+        "Postman",
+        "SQL",
+        "AWS"
+      ],
+      "requiredAlternatives": [],
+      "preferred": [],
+      "roleContext": [],
+      "competencies": [
+        "API testing",
+        "Test architecture",
+        "Performance analysis",
+        "CI/CD",
+        "SQL and data validation"
+      ],
+      "responsibilities": "Diseñar las pruebas de UI, API y carga, e integrarlas en las prácticas DevOps.",
+      "evidenceNote": null
+    },
+    {
+      "id": "MI-004",
+      "company": "CodeRoad",
+      "title": "Agentic AI Engineer",
+      "family": "Agentic Engineering",
+      "seniority": "No indicado (3+ años)",
+      "geography": "LATAM regional",
+      "eligibility": "Latinoamérica",
+      "modality": "Remoto",
+      "publishedAt": "2026-09-15",
+      "accessedAt": "2026-12-03",
+      "url": "https://job-boards.greenhouse.io/coderoad/jobs/4406476009",
+      "sourceType": "public-employer-greenhouse",
+      "required": [
+        "Python",
+        "AWS",
+        "Amazon Bedrock",
+        "MCP"
+      ],
+      "requiredAlternatives": [
+        [
+          "LangGraph",
+          "CrewAI",
+          "ADK"
+        ],
+        [
+          "LangSmith",
+          "Langtrace",
+          "AgentOps"
+        ]
+      ],
+      "preferred": [],
+      "roleContext": [],
+      "competencies": [
+        "Agent orchestration",
+        "State management",
+        "LLM evaluation",
+        "Observability",
+        "Multi-agent communication"
+      ],
+      "responsibilities": "Desarrollar agentes productivos y validar sus ejecuciones.",
+      "evidenceNote": "Los ecosistemas de agentes y observabilidad aparecen como familias de herramientas alternativas."
+    },
+    {
+      "id": "MI-005",
+      "company": "CodeRoad",
+      "title": "Senior QA Manual Engineer",
+      "family": "Quality Engineering",
+      "seniority": "Senior",
+      "geography": "LATAM regional",
+      "eligibility": "Latinoamérica",
+      "modality": "Remoto",
+      "publishedAt": "2026-07-21",
+      "accessedAt": "2026-12-03",
+      "url": "https://job-boards.greenhouse.io/coderoad/jobs/4327516009",
+      "sourceType": "public-employer-greenhouse",
+      "required": [
+        "SQL"
+      ],
+      "requiredAlternatives": [
+        [
+          "Postman",
+          "Swagger",
+          "Charles Proxy"
+        ],
+        [
+          "Selenium",
+          "Cypress",
+          "Playwright"
+        ],
+        [
+          "Jira",
+          "Zephyr",
+          "TestRail"
+        ]
+      ],
+      "preferred": [],
+      "roleContext": [],
+      "competencies": [
+        "API testing",
+        "SQL and data validation",
+        "Risk-based testing",
+        "Shift-left"
+      ],
+      "responsibilities": "Liderar cobertura manual, validar APIs y conectar los casos de riesgo con la automatización.",
+      "evidenceNote": "El requisito de UI es familiaridad con una opción o scripting, no dominio de cada framework."
+    },
+    {
+      "id": "MI-006",
+      "company": "NTT DATA",
+      "title": "AI Testing Engineer, Amazon Bedrock",
+      "family": "AI Evaluation & Quality",
+      "seniority": "Senior por experiencia (5+ años)",
+      "geography": "LATAM regional",
+      "eligibility": "Latinoamérica",
+      "modality": "Remoto",
+      "publishedAt": "2026-09-29",
+      "accessedAt": "2026-12-03",
+      "url": "https://job-boards.greenhouse.io/nttdatausa/jobs/8857428002",
+      "sourceType": "public-employer-greenhouse",
+      "required": [
+        "Amazon Bedrock"
+      ],
+      "requiredAlternatives": [
+        [
+          "Python",
+          "JavaScript",
+          "TypeScript"
+        ]
+      ],
+      "preferred": [
+        "Ragas",
+        "DeepEval",
+        "Promptfoo",
+        "LangSmith",
+        "TruLens",
+        "AWS"
+      ],
+      "roleContext": [],
+      "competencies": [
+        "LLM evaluation",
+        "Agent security",
+        "Human-in-the-loop",
+        "Quality gates",
+        "CI/CD",
+        "Test data management",
+        "API testing",
+        "Observability",
+        "Fault tolerance"
+      ],
+      "responsibilities": "Definir datasets y regresiones para agentes conversacionales, incluidos límites de comportamiento y escalamiento.",
+      "evidenceNote": null
+    },
+    {
+      "id": "MI-007",
+      "company": "Livefront / Zeal",
+      "title": "Agentic Engineer",
+      "family": "Agentic Engineering",
+      "seniority": "No indicado (3–5 años)",
+      "geography": "LATAM país",
+      "eligibility": "Perú",
+      "modality": "Remoto",
+      "publishedAt": "2026-10-01",
+      "accessedAt": "2026-12-03",
+      "url": "https://job-boards.greenhouse.io/livefront/jobs/4430038009",
+      "sourceType": "public-employer-greenhouse",
+      "required": [],
+      "requiredAlternatives": [
+        [
+          "Claude Code",
+          "Cursor",
+          "GitHub Copilot"
+        ]
+      ],
+      "preferred": [
+        "TypeScript",
+        "Python",
+        "React Native",
+        "Flutter"
+      ],
+      "roleContext": [
+        "LLM"
+      ],
+      "competencies": [
+        "Agent orchestration",
+        "Human-in-the-loop",
+        "Test architecture"
+      ],
+      "responsibilities": "Construir experiencias basadas en agentes con revisión humana y decisiones de arquitectura defendibles.",
+      "evidenceNote": "Se utilizó la descripción del listado público vigente, no la descripción indexada con título anterior."
+    },
+    {
+      "id": "MI-008",
+      "company": "Factored",
+      "title": "Senior AI Engineer",
+      "family": "Agentic Engineering",
+      "seniority": "Senior",
+      "geography": "LATAM regional",
+      "eligibility": "Latinoamérica",
+      "modality": "Remoto",
+      "publishedAt": "2025-01-30",
+      "accessedAt": "2026-12-03",
+      "url": "https://job-boards.greenhouse.io/factored/jobs/4514946008",
+      "sourceType": "public-employer-greenhouse",
+      "required": [
+        "Python",
+        "MCP"
+      ],
+      "requiredAlternatives": [
+        [
+          "LangGraph",
+          "LangChain",
+          "AutoGen"
+        ],
+        [
+          "FastAPI",
+          "Django"
+        ],
+        [
+          "PostgreSQL",
+          "NoSQL"
+        ],
+        [
+          "AWS"
+        ]
+      ],
+      "preferred": [
+        "Azure",
+        "Google Cloud"
+      ],
+      "roleContext": [
+        "Docker",
+        "Kubernetes",
+        "Terraform"
+      ],
+      "competencies": [
+        "Agent orchestration",
+        "State management",
+        "API contracts",
+        "Context engineering",
+        "Cloud testing",
+        "CI/CD",
+        "Containerized test environments",
+        "Distributed systems testing"
+      ],
+      "responsibilities": "Construir servicios Python con salidas estructuradas y flujos con estado; operar su infraestructura.",
+      "evidenceNote": "Se exige experiencia cloud y DevOps. AWS y las herramientas de CI se presentan como ejemplos; Azure y GCP se mencionan como exposición valiosa."
+    },
+    {
+      "id": "MI-009",
+      "company": "Enumerate",
+      "title": "Full Stack AI Engineer",
+      "family": "Agentic Engineering",
+      "seniority": "No indicado (4+ años)",
+      "geography": "LATAM regional",
+      "eligibility": "Latinoamérica",
+      "modality": "Remoto",
+      "publishedAt": "2026-11-02",
+      "accessedAt": "2026-12-03",
+      "url": "https://job-boards.greenhouse.io/enumerate/jobs/4471039009",
+      "sourceType": "public-employer-greenhouse",
+      "required": [],
+      "requiredAlternatives": [],
+      "preferred": [
+        "Python",
+        "Node.js",
+        "Java",
+        "Go",
+        "AWS",
+        "LangChain",
+        "LlamaIndex"
+      ],
+      "roleContext": [
+        "RAG"
+      ],
+      "competencies": [
+        "Agent orchestration",
+        "LLM evaluation",
+        "Observability",
+        "API contracts",
+        "SQL and data validation",
+        "Agent security"
+      ],
+      "responsibilities": "Integrar funciones LLM y APIs con datos y mantener el producto en producción.",
+      "evidenceNote": "Los lenguajes backend y AWS se indican como preferidos; el requisito es experiencia en backend y cloud."
+    },
+    {
+      "id": "MI-010",
+      "company": "Goods & Services",
+      "title": "Senior SDET Lead – Mobile, Web & AI-Driven Automation",
+      "family": "SDET / Test Platform",
+      "seniority": "Lead",
+      "geography": "LATAM país",
+      "eligibility": "México",
+      "modality": "Remoto",
+      "publishedAt": "2026-10-19",
+      "accessedAt": "2026-12-03",
+      "url": "https://job-boards.greenhouse.io/goodsservices/jobs/8038154003",
+      "sourceType": "public-employer-greenhouse",
+      "required": [
+        "Appium",
+        "UiAutomator2",
+        "XCUITest"
+      ],
+      "requiredAlternatives": [
+        [
+          "Playwright",
+          "Selenium"
+        ],
+        [
+          "Java",
+          "JavaScript",
+          "TypeScript",
+          "Python"
+        ],
+        [
+          "Claude Code",
+          "Cursor",
+          "GitHub Copilot"
+        ]
+      ],
+      "preferred": [
+        "Postman",
+        "REST Assured",
+        "TestNG",
+        "JUnit",
+        "Cucumber",
+        "Docker",
+        "JMeter",
+        "k6"
+      ],
+      "roleContext": [],
+      "competencies": [
+        "Test architecture",
+        "Automatización mobile",
+        "Automatización UI",
+        "CI/CD",
+        "Performance analysis"
+      ],
+      "responsibilities": "Diseñar frameworks web y mobile, definir estándares y conectar las suites a CI.",
+      "evidenceNote": null
+    },
+    {
+      "id": "MI-011",
+      "company": "Clara",
+      "title": "QA Automation Lead (Líder de Automatización de QA) - Remote First",
+      "family": "QA Automation",
+      "seniority": "Lead",
+      "geography": "LATAM multinacional",
+      "eligibility": "Bogotá, Ciudad de México o São Paulo",
+      "modality": "Remoto primero con encuentros",
+      "publishedAt": "2026-10-05",
+      "accessedAt": "2026-12-03",
+      "url": "https://job-boards.greenhouse.io/clara/jobs/5257213007",
+      "sourceType": "public-employer-greenhouse",
+      "required": [],
+      "requiredAlternatives": [
+        [
+          "Playwright",
+          "Cypress",
+          "Selenium",
+          "WebdriverIO"
+        ],
+        [
+          "GitHub Actions"
+        ]
+      ],
+      "preferred": [
+        "Playwright",
+        "Appium",
+        "BrowserStack"
+      ],
+      "roleContext": [
+        "Playwright API",
+        "Allure",
+        "Qase"
+      ],
+      "competencies": [
+        "Test architecture",
+        "Design patterns",
+        "CI/CD",
+        "Shift-left",
+        "Risk-based testing",
+        "Quality gates",
+        "Test data management",
+        "Observability"
+      ],
+      "responsibilities": "Gobernar la plataforma de automatización web/API, fijar umbrales de flakiness y habilitar a los equipos.",
+      "evidenceNote": "Playwright es preferencia fuerte dentro de un requisito con equivalencias; GitHub Actions admite equivalente."
+    },
+    {
+      "id": "MI-012",
+      "company": "Clara",
+      "title": "Software Engineer in Test (SDET) (Ingeniero de Software en Pruebas) - Remote First",
+      "family": "SDET / Test Platform",
+      "seniority": "No indicado (4+ años)",
+      "geography": "LATAM multinacional",
+      "eligibility": "Bogotá, Ciudad de México o São Paulo",
+      "modality": "Remoto primero con encuentros",
+      "publishedAt": "2026-10-05",
+      "accessedAt": "2026-12-03",
+      "url": "https://job-boards.greenhouse.io/clara/jobs/5257408007",
+      "sourceType": "public-employer-greenhouse",
+      "required": [
+        "Docker",
+        "Git"
+      ],
+      "requiredAlternatives": [
+        [
+          "TypeScript",
+          "JavaScript"
+        ],
+        [
+          "Playwright"
+        ],
+        [
+          "GitHub Actions"
+        ]
+      ],
+      "preferred": [
+        "Playwright",
+        "Appium",
+        "BrowserStack",
+        "AWS"
+      ],
+      "roleContext": [
+        "Playwright API",
+        "Java",
+        "Spring Boot"
+      ],
+      "competencies": [
+        "Test architecture",
+        "CI/CD",
+        "API contracts",
+        "Quality gates",
+        "Test data management",
+        "Observability",
+        "Agent orchestration"
+      ],
+      "responsibilities": "Construir librerías y servicios de automatización y de evidencia con contratos que puedan invocarse desde CI.",
+      "evidenceNote": "Playwright es preferido o equivalente; GitHub Actions admite alternativas. Java/Spring Boot son stack de servicio para el que se pide disposición."
+    },
+    {
+      "id": "MI-013",
+      "company": "ThriveCart",
+      "title": "Quality Assurance Engineer",
+      "family": "Quality Engineering",
+      "seniority": "Múltiple (L1–L4)",
+      "geography": "LATAM regional",
+      "eligibility": "Latinoamérica",
+      "modality": "Remoto",
+      "publishedAt": "2026-09-30",
+      "accessedAt": "2026-12-03",
+      "url": "https://job-boards.greenhouse.io/thrivecart/jobs/5439518008",
+      "sourceType": "public-employer-greenhouse",
+      "required": [
+        "Playwright"
+      ],
+      "requiredAlternatives": [
+        [
+          "Postman"
+        ]
+      ],
+      "preferred": [
+        "GitHub Actions",
+        "TypeScript",
+        "AWS",
+        "CloudWatch",
+        "PHP",
+        "Ruby"
+      ],
+      "roleContext": [],
+      "competencies": [
+        "Risk-based testing",
+        "Shift-left",
+        "API testing",
+        "Observability",
+        "Test architecture",
+        "CI/CD"
+      ],
+      "responsibilities": "Gestionar estrategia, automatización y salud de producción para comercio electrónico.",
+      "evidenceNote": "Postman se menciona como ejemplo válido de cliente REST, no producto excluyente."
+    },
+    {
+      "id": "MI-014",
+      "company": "Arionkoder",
+      "title": "Senior QA Engineer ( Manual & Automation )",
+      "family": "Quality Engineering",
+      "seniority": "Senior",
+      "geography": "LATAM regional",
+      "eligibility": "Latinoamérica",
+      "modality": "No indicada",
+      "publishedAt": "2026-07-07",
+      "accessedAt": "2026-12-03",
+      "url": "https://job-boards.greenhouse.io/arionkoder/jobs/5291052008",
+      "sourceType": "public-employer-greenhouse",
+      "required": [],
+      "requiredAlternatives": [
+        [
+          "Playwright",
+          "Cypress",
+          "Selenium",
+          "Appium"
+        ],
+        [
+          "Postman",
+          "REST Assured"
+        ],
+        [
+          "GitHub Actions",
+          "Jenkins",
+          "GitLab CI"
+        ],
+        [
+          "JavaScript",
+          "TypeScript",
+          "Python",
+          "Java"
+        ],
+        [
+          "TestRail",
+          "Xray",
+          "Qase",
+          "Zephyr"
+        ]
+      ],
+      "preferred": [
+        "k6",
+        "Locust",
+        "JMeter",
+        "SQL"
+      ],
+      "roleContext": [],
+      "competencies": [
+        "Test architecture",
+        "Quality gates",
+        "Shift-left",
+        "Risk-based testing",
+        "CI/CD",
+        "LLM evaluation",
+        "Observability",
+        "Testing de integraciones",
+        "Performance analysis",
+        "Agent security"
+      ],
+      "responsibilities": "Conducir calidad de productos con automatización, análisis de riesgo y evaluación de salidas LLM.",
+      "evidenceNote": "Híbrido en la descripción se refiere a manual más automatización, no a asistencia a una oficina."
+    },
+    {
+      "id": "MI-015",
+      "company": "Aspenview Technology Partners",
+      "title": "QA Automation Specialist",
+      "family": "QA Automation",
+      "seniority": "Semi Senior / Senior",
+      "geography": "LATAM regional",
+      "eligibility": "Latinoamérica",
+      "modality": "No indicada",
+      "publishedAt": "2026-10-09",
+      "accessedAt": "2026-12-03",
+      "url": "https://job-boards.greenhouse.io/aspenviewtech/jobs/4442996009",
+      "sourceType": "public-employer-greenhouse",
+      "required": [
+        "SQL"
+      ],
+      "requiredAlternatives": [
+        [
+          "Playwright",
+          "Selenium",
+          "Cypress"
+        ],
+        [
+          "Jira",
+          "Azure DevOps"
+        ]
+      ],
+      "preferred": [
+        "Appium",
+        "Postman",
+        "REST Assured",
+        "GitHub Actions",
+        "Jenkins",
+        "Azure DevOps",
+        "k6",
+        "JMeter",
+        "Xray",
+        "TestRail"
+      ],
+      "roleContext": [],
+      "competencies": [
+        "Testing de integraciones",
+        "CI/CD",
+        "SQL and data validation",
+        "Test data management",
+        "Automatización mobile",
+        "API testing",
+        "Performance analysis"
+      ],
+      "responsibilities": "Automatizar escenarios de una migración bancaria y verificar datos que atraviesan varios sistemas.",
+      "evidenceNote": null
+    },
+    {
+      "id": "MI-016",
+      "company": "Built Technologies",
+      "title": "Quality Assurance Engineer II - Argentina",
+      "family": "Quality Engineering",
+      "seniority": "Semi Senior (Engineer II)",
+      "geography": "Argentina",
+      "eligibility": "Mendoza, Argentina",
+      "modality": "No indicada",
+      "publishedAt": "2026-11-05",
+      "accessedAt": "2026-12-03",
+      "url": "https://job-boards.greenhouse.io/getbuilt/jobs/4751621005",
+      "sourceType": "public-employer-greenhouse",
+      "required": [],
+      "requiredAlternatives": [
+        [
+          "Cypress",
+          "Playwright",
+          "Selenium"
+        ],
+        [
+          "Postman",
+          "REST Assured"
+        ],
+        [
+          "Jira",
+          "Xray",
+          "TestRail"
+        ]
+      ],
+      "preferred": [],
+      "roleContext": [],
+      "competencies": [
+        "Automatización UI",
+        "API testing",
+        "Risk-based testing",
+        "Shift-left"
+      ],
+      "responsibilities": "Asumir planificación y regresión de un área funcional, con cobertura automatizada incremental.",
+      "evidenceNote": null
+    },
+    {
+      "id": "MI-017",
+      "company": "Caylent",
+      "title": "Senior QA Engineer",
+      "family": "AI Evaluation & Quality",
+      "seniority": "Senior",
+      "geography": "LATAM multinacional",
+      "eligibility": "Argentina, Brasil o México (variantes del mismo rol)",
+      "modality": "Remoto",
+      "publishedAt": "2026-10-23",
+      "accessedAt": "2026-12-03",
+      "url": "https://job-boards.greenhouse.io/caylent/jobs/6233662004",
+      "sourceType": "public-employer-greenhouse",
+      "required": [
+        "AWS"
+      ],
+      "requiredAlternatives": [
+        [
+          "Playwright",
+          "Playwright API",
+          "Cypress",
+          "Selenium"
+        ],
+        [
+          "GitHub Actions"
+        ]
+      ],
+      "preferred": [],
+      "roleContext": [],
+      "competencies": [
+        "LLM evaluation",
+        "Testing de integraciones",
+        "CI/CD",
+        "Cloud testing",
+        "Observability",
+        "Performance analysis",
+        "Fault tolerance"
+      ],
+      "responsibilities": "Validar plataformas de contacto y voz sobre arquitecturas de eventos, incluida latencia y recuperación.",
+      "evidenceNote": "Una sola ficha consolidada; variantes Greenhouse 6233659004, 6233660004 y 6233662004 con descripción equivalente. Fecha inicial de la variante canónica."
+    },
+    {
+      "id": "MI-018",
+      "company": "Truelogic",
+      "title": "Quality Engineer (Automation JS/TS) - Software Industry",
+      "family": "Quality Engineering",
+      "seniority": "Semi Senior (3–5 años)",
+      "geography": "LATAM regional",
+      "eligibility": "Latinoamérica",
+      "modality": "Remoto",
+      "publishedAt": "2026-11-24",
+      "accessedAt": "2026-12-03",
+      "url": "https://jobs.ashbyhq.com/truelogic/b3d374c7-13df-4212-97b2-1d68ba3172e9",
+      "sourceType": "public-employer-ashby",
+      "required": [
+        "SQL"
+      ],
+      "requiredAlternatives": [
+        [
+          "Playwright",
+          "Cypress",
+          "WebdriverIO"
+        ],
+        [
+          "JavaScript",
+          "TypeScript"
+        ],
+        [
+          "Postman",
+          "Insomnia"
+        ],
+        [
+          "Claude Code",
+          "Cursor",
+          "GitHub Copilot"
+        ]
+      ],
+      "preferred": [],
+      "roleContext": [],
+      "competencies": [
+        "Test architecture",
+        "Design patterns",
+        "API contracts",
+        "SQL and data validation",
+        "Testing de integraciones",
+        "Risk-based testing"
+      ],
+      "responsibilities": "Mejorar frameworks web/back-end y diagnosticar fallas entre API y datos.",
+      "evidenceNote": null
+    },
+    {
+      "id": "MI-019",
+      "company": "Sift Stack",
+      "title": "Senior QA Automation Engineer",
+      "family": "QA Automation",
+      "seniority": "Senior",
+      "geography": "LATAM regional",
+      "eligibility": "LATAM o Caribe según la descripción del contrato",
+      "modality": "Remoto",
+      "publishedAt": "2026-11-19",
+      "accessedAt": "2026-12-03",
+      "url": "https://jobs.ashbyhq.com/siftstack/3094713a-00e4-4798-a0fc-474569c6fe2e",
+      "sourceType": "public-employer-ashby",
+      "required": [
+        "Playwright",
+        "TypeScript",
+        "Python",
+        "SQL"
+      ],
+      "requiredAlternatives": [],
+      "preferred": [],
+      "roleContext": [
+        "Vitest",
+        "PostgreSQL",
+        "GitHub Actions"
+      ],
+      "competencies": [
+        "Test architecture",
+        "Test data management",
+        "SQL and data validation",
+        "Testing de integraciones",
+        "Fault tolerance"
+      ],
+      "responsibilities": "Validar reglas de alertas en tiempo real con datos tardíos o faltantes y recuperación.",
+      "evidenceNote": "El ATS también lista India; la elegibilidad se codificó según el cuerpo LATAM/Caribe."
+    },
+    {
+      "id": "MI-020",
+      "company": "Sift Stack",
+      "title": "Senior QA Automation Engineer, Data Visualization and Platform",
+      "family": "QA Automation",
+      "seniority": "Senior",
+      "geography": "LATAM regional",
+      "eligibility": "LATAM o Caribe según la descripción del contrato",
+      "modality": "Remoto",
+      "publishedAt": "2026-11-24",
+      "accessedAt": "2026-12-03",
+      "url": "https://jobs.ashbyhq.com/siftstack/7547d146-b268-4069-80b3-8879e4cd484f",
+      "sourceType": "public-employer-ashby",
+      "required": [
+        "Playwright",
+        "TypeScript"
+      ],
+      "requiredAlternatives": [
+        [
+          "Vitest",
+          "Jest"
+        ]
+      ],
+      "preferred": [
+        "Python",
+        "GitHub Actions"
+      ],
+      "roleContext": [
+        "Vitest",
+        "PostgreSQL",
+        "GitHub Actions"
+      ],
+      "competencies": [
+        "Test architecture",
+        "Test data management",
+        "Performance analysis",
+        "CI/CD"
+      ],
+      "responsibilities": "Proteger una migración de visualización con regresión visual, de rendimiento y de navegadores.",
+      "evidenceNote": "Requisición y entregable distintos del rol centrado en alertas. El ATS también lista India; la elegibilidad se codificó según el cuerpo LATAM/Caribe."
+    },
+    {
+      "id": "MI-021",
+      "company": "LatamCent",
+      "title": "QA Automation Engineer",
+      "family": "AI Evaluation & Quality",
+      "seniority": "No indicado (4+ años)",
+      "geography": "LATAM regional",
+      "eligibility": "Latinoamérica según el cuerpo; la ficha principal lista Colombia",
+      "modality": "Remoto",
+      "publishedAt": "2026-11-30",
+      "accessedAt": "2026-12-03",
+      "url": "https://jobs.ashbyhq.com/latamcent/d27ce608-302a-4b4f-8b48-3a99a9b8d25f",
+      "sourceType": "public-employer-ashby",
+      "required": [
+        "SQL"
+      ],
+      "requiredAlternatives": [
+        [
+          "Playwright",
+          "Cypress"
+        ],
+        [
+          "DeepEval",
+          "Ragas"
+        ],
+        [
+          "Claude Code",
+          "Cursor"
+        ]
+      ],
+      "preferred": [
+        "Azure DevOps"
+      ],
+      "roleContext": [],
+      "competencies": [
+        "Quality gates",
+        "LLM evaluation",
+        "Testing de integraciones",
+        "CI/CD",
+        "API testing",
+        "SQL and data validation"
+      ],
+      "responsibilities": "Mantener regresión funcional más evaluaciones para un sistema de reclamos basado en IA.",
+      "evidenceNote": null
+    },
+    {
+      "id": "MI-022",
+      "company": "Anyone AI",
+      "title": "Research Scientist (Remote/US/LATAM)",
+      "family": "AI Evaluation & Quality",
+      "seniority": "No indicado",
+      "geography": "LATAM internacional",
+      "eligibility": "LATAM, EE. UU. y ubicaciones europeas listadas",
+      "modality": "Remoto",
+      "publishedAt": "2026-07-06",
+      "accessedAt": "2026-12-03",
+      "url": "https://jobs.ashbyhq.com/anyone-ai/dfd75852-6e4f-43ac-bbac-9e1e5395951d",
+      "sourceType": "public-employer-ashby",
+      "required": [],
+      "requiredAlternatives": [],
+      "preferred": [],
+      "roleContext": [],
+      "competencies": [
+        "LLM evaluation",
+        "Human-in-the-loop",
+        "Test data management",
+        "Agent reliability"
+      ],
+      "responsibilities": "Diseñar benchmarks con verificación determinista, curación humana y calibración.",
+      "evidenceNote": "Se incluye por sus responsabilidades de evaluación, aunque el título sea Research Scientist."
+    },
+    {
+      "id": "MI-023",
+      "company": "Anyone AI",
+      "title": "Platform Engineer, RL & Eval Data | 100% remote",
+      "family": "Harness / AI Reliability",
+      "seniority": "Senior por experiencia (5+ años)",
+      "geography": "Argentina",
+      "eligibility": "Argentina",
+      "modality": "Remoto",
+      "publishedAt": "2026-11-12",
+      "accessedAt": "2026-12-03",
+      "url": "https://jobs.ashbyhq.com/anyone-ai/213c9492-a100-4e58-8f77-5879a5fb9daa",
+      "sourceType": "public-employer-ashby",
+      "required": [
+        "Python",
+        "TypeScript",
+        "React"
+      ],
+      "requiredAlternatives": [
+        [
+          "PostgreSQL"
+        ],
+        [
+          "Docker",
+          "Kubernetes"
+        ]
+      ],
+      "preferred": [],
+      "roleContext": [
+        "Daytona",
+        "E2B",
+        "Modal"
+      ],
+      "competencies": [
+        "LLM evaluation",
+        "Agent orchestration",
+        "State management",
+        "Fault tolerance",
+        "Cost optimization",
+        "Agent reliability",
+        "Observability",
+        "Containerized test environments"
+      ],
+      "responsibilities": "Construir entornos aislados reproducibles, recolectar ejecuciones y mantener verificadores de evaluación.",
+      "evidenceNote": "Se solicita base relacional compatible, contenedores/orquestación y experiencia con al menos una nube; el aviso no impone marca cloud."
+    },
+    {
+      "id": "MI-024",
+      "company": "Scale Army Careers",
+      "title": "Forward Deployed AI Engineer",
+      "family": "Agentic Engineering",
+      "seniority": "No indicado",
+      "geography": "LATAM internacional",
+      "eligibility": "Argentina y países de África; el cuerpo menciona LATAM, África y Europa Oriental",
+      "modality": "Remoto",
+      "publishedAt": "2026-10-02",
+      "accessedAt": "2026-12-03",
+      "url": "https://jobs.ashbyhq.com/Scale%20Army%20Careers/77db54d9-2e17-4d8a-86be-42389abf2227",
+      "sourceType": "public-employer-ashby",
+      "required": [
+        "Python"
+      ],
+      "requiredAlternatives": [],
+      "preferred": [
+        "C#",
+        "TypeScript",
+        "AWS"
+      ],
+      "roleContext": [],
+      "competencies": [
+        "Agent orchestration",
+        "Human-in-the-loop",
+        "LLM evaluation",
+        "Agent security",
+        "Observability",
+        "API contracts"
+      ],
+      "responsibilities": "Automatizar flujos de encuestas con checkpoints de aprobación y monitoreo.",
+      "evidenceNote": null
+    },
+    {
+      "id": "MI-025",
+      "company": "Coderio",
+      "title": "Sr QA Engineer - Híbrido",
+      "family": "QA Automation",
+      "seniority": "Senior",
+      "geography": "Argentina",
+      "eligibility": "CABA, Argentina",
+      "modality": "Híbrido",
+      "publishedAt": null,
+      "accessedAt": "2026-12-03",
+      "url": "https://jobs.lever.co/coderio/2e5efd26-5214-4f16-8b0d-347c95588bab",
+      "sourceType": "public-employer-lever",
+      "required": [],
+      "requiredAlternatives": [
+        [
+          "Selenium",
+          "Cypress",
+          "Playwright"
+        ],
+        [
+          "Java",
+          "Python",
+          "JavaScript",
+          "TypeScript"
+        ],
+        [
+          "Postman",
+          "REST Assured"
+        ]
+      ],
+      "preferred": [
+        "JMeter",
+        "k6",
+        "GitHub Actions",
+        "Jenkins"
+      ],
+      "roleContext": [],
+      "competencies": [
+        "CI/CD",
+        "API testing",
+        "Automatización UI",
+        "Performance analysis",
+        "Test architecture"
+      ],
+      "responsibilities": "Automatizar UI y servicios e integrar las suites a los pipelines.",
+      "evidenceNote": null
+    },
+    {
+      "id": "MI-026",
+      "company": "Airtm",
+      "title": "Senior QA Engineer",
+      "family": "Quality Engineering",
+      "seniority": "Senior",
+      "geography": "LATAM regional",
+      "eligibility": "Latinoamérica",
+      "modality": "Remoto",
+      "publishedAt": null,
+      "accessedAt": "2026-12-03",
+      "url": "https://jobs.lever.co/airtm/6b7e43d1-66f0-4d41-bde2-827ae1168a03",
+      "sourceType": "public-employer-lever",
+      "required": [],
+      "requiredAlternatives": [
+        [
+          "Cypress",
+          "Playwright"
+        ],
+        [
+          "LangChain",
+          "LlamaIndex",
+          "CrewAI"
+        ]
+      ],
+      "preferred": [],
+      "roleContext": [],
+      "competencies": [
+        "Test architecture",
+        "LLM evaluation",
+        "CI/CD",
+        "Test data management",
+        "API testing",
+        "Testing de integraciones"
+      ],
+      "responsibilities": "Mantener regresión de producto y evaluar la fiabilidad de herramientas IA asistidas para QA.",
+      "evidenceNote": null
+    },
+    {
+      "id": "MI-027",
+      "company": "CI&T",
+      "title": "[Job-32907] Senior SDET",
+      "family": "SDET / Test Platform",
+      "seniority": "Senior",
+      "geography": "LATAM país",
+      "eligibility": "Brasil",
+      "modality": "Remoto",
+      "publishedAt": null,
+      "accessedAt": "2026-12-03",
+      "url": "https://jobs.lever.co/ciandt/a5e04182-c3ab-4311-9a1b-b6e662120966",
+      "sourceType": "public-employer-lever",
+      "required": [],
+      "requiredAlternatives": [
+        [
+          "Java",
+          "C#",
+          "JavaScript"
+        ],
+        [
+          "Selenium",
+          "Cypress",
+          "TestNG",
+          "JUnit"
+        ],
+        [
+          "Postman",
+          "REST Assured"
+        ]
+      ],
+      "preferred": [
+        "JMeter",
+        "LoadRunner"
+      ],
+      "roleContext": [],
+      "competencies": [
+        "Test architecture",
+        "CI/CD",
+        "API testing",
+        "Performance analysis",
+        "Testing de integraciones"
+      ],
+      "responsibilities": "Diseñar frameworks y analizar causas de fallas; aportar a la estrategia de automatización.",
+      "evidenceNote": null
+    },
+    {
+      "id": "MI-028",
+      "company": "RYZ Labs",
+      "title": "Full Stack AI Engineer",
+      "family": "Agentic Engineering",
+      "seniority": "Senior por experiencia (5+ años)",
+      "geography": "Argentina",
+      "eligibility": "Argentina",
+      "modality": "Remoto",
+      "publishedAt": null,
+      "accessedAt": "2026-12-03",
+      "url": "https://jobs.lever.co/RyzLabs/8660eb6d-8f82-4602-8e04-de8cd3a4fd44",
+      "sourceType": "public-employer-lever",
+      "required": [],
+      "requiredAlternatives": [
+        [
+          "JavaScript",
+          "TypeScript"
+        ],
+        [
+          "Python",
+          "Java",
+          "Node.js"
+        ],
+        [
+          "AWS",
+          "Azure",
+          "Google Cloud"
+        ]
+      ],
+      "preferred": [],
+      "roleContext": [],
+      "competencies": [
+        "LLM evaluation",
+        "Agent security",
+        "Human-in-the-loop",
+        "Observability",
+        "API contracts"
+      ],
+      "responsibilities": "Implementar agentes para soporte interno con traspaso a humanos y monitoreo de precisión y deriva.",
+      "evidenceNote": null
+    },
+    {
+      "id": "MI-029",
+      "company": "RYZ Labs",
+      "title": "Principal AI Engineer",
+      "family": "Harness / AI Reliability",
+      "seniority": "Principal",
+      "geography": "Argentina",
+      "eligibility": "Argentina",
+      "modality": "Remoto",
+      "publishedAt": null,
+      "accessedAt": "2026-12-03",
+      "url": "https://jobs.lever.co/RyzLabs/5318e96e-f58b-439c-8172-a812def9e38f",
+      "sourceType": "public-employer-lever",
+      "required": [
+        "Docker"
+      ],
+      "requiredAlternatives": [
+        [
+          "AWS",
+          "Google Cloud",
+          "Azure"
+        ]
+      ],
+      "preferred": [
+        "LangGraph",
+        "AutoGen",
+        "CrewAI",
+        "DSPy",
+        "MCP"
+      ],
+      "roleContext": [],
+      "competencies": [
+        "Agent security",
+        "Cost optimization",
+        "Observability",
+        "LLM evaluation",
+        "Human-in-the-loop",
+        "Agent reliability",
+        "CI/CD",
+        "Test architecture"
+      ],
+      "responsibilities": "Definir arquitectura, permisos, evaluación y estándares de entrega para sistemas de IA.",
+      "evidenceNote": null
+    },
+    {
+      "id": "MI-030",
+      "company": "GlobalLogic",
+      "title": "QA Automation Lead (Playwright / AI)",
+      "family": "QA Automation",
+      "seniority": "Lead",
+      "geography": "Argentina",
+      "eligibility": "Buenos Aires, Argentina",
+      "modality": "No indicada",
+      "publishedAt": "2026-10-23",
+      "accessedAt": "2026-12-03",
+      "url": "https://careers.hitachi.com/qa-automation-lead-playwright-ai/job/IRC307024",
+      "sourceType": "public-employer-page",
+      "required": [
+        "Playwright",
+        "TypeScript",
+        "GitHub Actions"
+      ],
+      "requiredAlternatives": [],
+      "preferred": [],
+      "roleContext": [],
+      "competencies": [
+        "Test architecture",
+        "Design patterns",
+        "CI/CD",
+        "Shift-left"
+      ],
+      "responsibilities": "Diseñar estándares de cobertura, fixtures reutilizables y automatización dentro del sprint.",
+      "evidenceNote": null
+    },
+    {
+      "id": "MI-031",
+      "company": "GlobalLogic",
+      "title": "Senior QA Automation",
+      "family": "QA Automation",
+      "seniority": "Senior",
+      "geography": "Argentina",
+      "eligibility": "Buenos Aires, Argentina",
+      "modality": "Híbrido",
+      "publishedAt": "2026-10-30",
+      "accessedAt": "2026-12-03",
+      "url": "https://careers.hitachi.com/senior-qa-automation/job/IRC307929",
+      "sourceType": "public-employer-page",
+      "required": [
+        "Selenium",
+        "Playwright",
+        "C#",
+        "SQL"
+      ],
+      "requiredAlternatives": [],
+      "preferred": [],
+      "roleContext": [
+        "SQL"
+      ],
+      "competencies": [
+        "Test architecture",
+        "SQL and data validation",
+        "Risk-based testing"
+      ],
+      "responsibilities": "Mantener frameworks de UI y verificar reglas con datos relacionales.",
+      "evidenceNote": null
+    },
+    {
+      "id": "MI-032",
+      "company": "GlobalLogic",
+      "title": "Lead Software Quality Engineer",
+      "family": "Quality Engineering",
+      "seniority": "Lead",
+      "geography": "Argentina",
+      "eligibility": "Argentina",
+      "modality": "Remoto",
+      "publishedAt": "2026-10-14",
+      "accessedAt": "2026-12-03",
+      "url": "https://careers.hitachi.com/lead-software-quality-engineer/job/IRC300936",
+      "sourceType": "public-employer-page",
+      "required": [
+        "Selenium",
+        "Appium",
+        "GitLab CI",
+        "SQL"
+      ],
+      "requiredAlternatives": [],
+      "preferred": [],
+      "roleContext": [],
+      "competencies": [
+        "Test architecture",
+        "CI/CD",
+        "Automatización mobile",
+        "API testing",
+        "SQL and data validation"
+      ],
+      "responsibilities": "Liderar automatización multicapa con estándares y ejecución continua.",
+      "evidenceNote": null
+    },
+    {
+      "id": "MI-033",
+      "company": "GlobalLogic",
+      "title": "Specialist Android Test Automation Engineer",
+      "family": "QA Automation",
+      "seniority": "Especialista",
+      "geography": "LATAM país",
+      "eligibility": "México",
+      "modality": "Remoto",
+      "publishedAt": "2026-12-02",
+      "accessedAt": "2026-12-03",
+      "url": "https://careers.hitachi.com/specialist-android-test-automation-engineer/job/IRC309642",
+      "sourceType": "public-employer-page",
+      "required": [
+        "Python"
+      ],
+      "requiredAlternatives": [
+        [
+          "Appium"
+        ]
+      ],
+      "preferred": [],
+      "roleContext": [],
+      "competencies": [
+        "Automatización mobile",
+        "Risk-based testing"
+      ],
+      "responsibilities": "Operar y configurar el framework Android existente para software regulado.",
+      "evidenceNote": "Clasificada aquí por foco en automatización mobile; el aviso excluye desarrollar el framework."
+    },
+    {
+      "id": "MI-034",
+      "company": "Bridgenext",
+      "title": "Senior QA Automation Engineer",
+      "family": "QA Automation",
+      "seniority": "Senior",
+      "geography": "LATAM multinacional",
+      "eligibility": "Argentina o Colombia",
+      "modality": "Remoto",
+      "publishedAt": null,
+      "accessedAt": "2026-12-03",
+      "url": "https://argcareers-bridgenext.icims.com/jobs/11161/senior-qa-automation-engineer/job",
+      "sourceType": "public-employer-page",
+      "required": [
+        "Playwright"
+      ],
+      "requiredAlternatives": [
+        [
+          "JavaScript",
+          "TypeScript",
+          "Python"
+        ]
+      ],
+      "preferred": [
+        "Azure"
+      ],
+      "roleContext": [],
+      "competencies": [
+        "Test architecture",
+        "CI/CD",
+        "Quality gates",
+        "Automatización UI"
+      ],
+      "responsibilities": "Evolucionar regresión Playwright con revisiones de PR y CI verde.",
+      "evidenceNote": null
+    },
+    {
+      "id": "MI-035",
+      "company": "Globant",
+      "title": "Performance Test Engineer",
+      "family": "Performance Engineering",
+      "seniority": "Senior según descripción",
+      "geography": "LATAM país",
+      "eligibility": "Monterrey, México",
+      "modality": "Híbrido",
+      "publishedAt": null,
+      "accessedAt": "2026-12-03",
+      "url": "https://career.globant.com/job/performance-test-engineer/77150",
+      "sourceType": "public-employer-page",
+      "required": [
+        "Selenium"
+      ],
+      "requiredAlternatives": [
+        [
+          "JMeter",
+          "NeoLoad"
+        ],
+        [
+          "Oracle Database",
+          "SQL Server",
+          "MongoDB"
+        ]
+      ],
+      "preferred": [],
+      "roleContext": [
+        "Protractor",
+        "ReadyAPI",
+        "Postman",
+        "GitHub Copilot"
+      ],
+      "competencies": [
+        "Performance analysis",
+        "CI/CD",
+        "Testing de integraciones",
+        "Automatización UI"
+      ],
+      "responsibilities": "Implementar pruebas de rendimiento y automatización de servicios con integración a pipelines.",
+      "evidenceNote": "Selenium se indica como requerido; JMeter y las bases se enumeran como ejemplos de cada capacidad."
+    },
+    {
+      "id": "MI-036",
+      "company": "Tether",
+      "title": "AI Harness Engineer (100% Remote, Worldwide)",
+      "family": "Harness / AI Reliability",
+      "seniority": "Senior por experiencia (5+ años)",
+      "geography": "Internacional mundial",
+      "eligibility": "Worldwide según título y alcance; la ficha repite sedes internacionales",
+      "modality": "Remoto",
+      "publishedAt": null,
+      "accessedAt": "2026-12-03",
+      "url": "https://tether.recruitee.com/o/ai-harness-engineer-100-remote-worldwide-4",
+      "sourceType": "public-employer-page",
+      "required": [
+        "JavaScript",
+        "TypeScript"
+      ],
+      "requiredAlternatives": [],
+      "preferred": [],
+      "roleContext": [],
+      "competencies": [
+        "Agent orchestration",
+        "Context engineering",
+        "State management",
+        "API contracts",
+        "Agent reliability"
+      ],
+      "responsibilities": "Construir un harness con estado y llamadas a herramientas para experiencias de IA local.",
+      "evidenceNote": "Se conserva un solo aviso pese a sus fichas geográficas equivalentes."
+    },
+    {
+      "id": "MI-037",
+      "company": "MaxIT Consulting",
+      "title": "Analista de Performance Testing Semi Senior – JMeter, SQL y Automatización",
+      "family": "Performance Engineering",
+      "seniority": "Semi Senior",
+      "geography": "Argentina",
+      "eligibility": "CABA, Argentina",
+      "modality": "Híbrido",
+      "publishedAt": null,
+      "accessedAt": "2026-12-03",
+      "url": "https://careers.maxit-consulting.net/jobs/eb93f0ba-7918-4d8e-a6ff-9cbc9e77bdab",
+      "sourceType": "public-employer-page",
+      "required": [
+        "SQL"
+      ],
+      "requiredAlternatives": [
+        [
+          "SonarQube",
+          "Code Inspector",
+          "LoadRunner",
+          "JMeter",
+          "Postman",
+          "BrowserStack",
+          "UFT",
+          "Selenium",
+          "Jenkins"
+        ]
+      ],
+      "preferred": [
+        "Python",
+        "DB2"
+      ],
+      "roleContext": [],
+      "competencies": [
+        "Performance analysis",
+        "SQL and data validation",
+        "Testing de integraciones"
+      ],
+      "responsibilities": "Apoyar calidad bancaria mediante validación de datos y pruebas técnicas.",
+      "evidenceNote": "Dos días presenciales en CABA. La experiencia excluyente admite herramientas de varias disciplinas; JMeter y Jenkins son opciones."
+    },
+    {
+      "id": "MI-038",
+      "company": "HR Oasis",
+      "title": "QE Performance (JMeter, AppDynamics, Virtualize, SQL, APIs)",
+      "family": "Performance Engineering",
+      "seniority": "No indicado",
+      "geography": "Argentina",
+      "eligibility": "Buenos Aires, Argentina",
+      "modality": "Presencial",
+      "publishedAt": null,
+      "accessedAt": "2026-12-03",
+      "url": "https://hroasis.careers-page.com/jobs/86cd2f14-64b0-4cf3-a197-4611104a9429",
+      "sourceType": "public-employer-page",
+      "required": [
+        "JMeter",
+        "AppDynamics",
+        "SQL"
+      ],
+      "requiredAlternatives": [
+        [
+          "Virtualize"
+        ]
+      ],
+      "preferred": [],
+      "roleContext": [],
+      "competencies": [
+        "Performance analysis",
+        "Observability",
+        "SQL and data validation",
+        "API testing"
+      ],
+      "responsibilities": "Diseñar cargas y contrastar tiempos y datos, con virtualización de dependencias.",
+      "evidenceNote": "Virtualize admite equivalentes según el aviso."
+    },
+    {
+      "id": "MI-039",
+      "company": "Capgemini",
+      "title": "Performance Test Engineer",
+      "family": "Performance Engineering",
+      "seniority": "No indicado",
+      "geography": "LATAM país",
+      "eligibility": "México. El cuerpo indica CDMX; la ficha indica Aguascalientes.",
+      "modality": "Presencial",
+      "publishedAt": "2026-11-12",
+      "accessedAt": "2026-12-03",
+      "url": "https://careers.capgemini.com/job/Aguascalientes-Performance-Test-Engineer/1445029033/",
+      "sourceType": "public-employer-page",
+      "required": [],
+      "requiredAlternatives": [
+        [
+          "APICA",
+          "BlazeMeter",
+          "JMeter",
+          "LoadRunner"
+        ]
+      ],
+      "preferred": [
+        "SAFe",
+        "ISTQB"
+      ],
+      "roleContext": [],
+      "competencies": [
+        "Performance analysis",
+        "Testing de integraciones"
+      ],
+      "responsibilities": "Ejecutar verificación no funcional y explicar hallazgos de rendimiento.",
+      "evidenceNote": "La fuente del empleador tiene una discrepancia de sede. Se conserva el país y se registra la incertidumbre de ciudad; la modalidad presencial es explícita."
+    },
+    {
+      "id": "MI-040",
+      "company": "Zillow",
+      "title": "Senior Software Development Engineer, Agentic Memory & Evals Team",
+      "family": "Harness / AI Reliability",
+      "seniority": "Senior",
+      "geography": "LATAM país",
+      "eligibility": "México, con disponibilidad para viajar a Ciudad de México",
+      "modality": "Remoto",
+      "publishedAt": "2026-10-15",
+      "accessedAt": "2026-12-03",
+      "url": "https://zillow.wd5.myworkdayjobs.com/en-US/Zillow_Group_External/job/Software-Development-Engineer_P751322",
+      "sourceType": "public-employer-workday",
+      "required": [],
+      "requiredAlternatives": [
+        [
+          "MLflow",
+          "LangSmith",
+          "Braintrust",
+          "Promptfoo"
+        ],
+        [
+          "LangChain",
+          "LangGraph",
+          "MCP"
+        ]
+      ],
+      "preferred": [
+        "LangSmith",
+        "Braintrust",
+        "Promptfoo"
+      ],
+      "roleContext": [],
+      "competencies": [
+        "Context engineering",
+        "LLM evaluation",
+        "Agent reliability",
+        "Observability",
+        "Performance analysis",
+        "Cost optimization"
+      ],
+      "responsibilities": "Construir infraestructura de memoria y evaluación, trazas y controles de rendimiento para agentes en producción.",
+      "evidenceNote": "La experiencia en evaluación/observabilidad admite equivalentes; se prefieren frameworks LLM actuales. Fecha de inicio del aviso en el ATS."
+    },
+    {
+      "id": "MI-041",
+      "company": "Telepatia",
+      "title": "Senior Agent Harness Engineer",
+      "family": "Harness / AI Reliability",
+      "seniority": "Senior",
+      "geography": "LATAM regional",
+      "eligibility": "Latinoamérica",
+      "modality": "Remoto",
+      "publishedAt": null,
+      "accessedAt": "2026-12-03",
+      "url": "https://jobs.techtree.dev/job/c8ed9ef1-adae-46c6-aa69-d9aa08fd4ec3",
+      "sourceType": "public-employer-page",
+      "required": [
+        "Python"
+      ],
+      "requiredAlternatives": [],
+      "preferred": [],
+      "roleContext": [
+        "RAG"
+      ],
+      "competencies": [
+        "Agent orchestration",
+        "Context engineering",
+        "LLM evaluation",
+        "Agent reliability",
+        "Observability",
+        "Cost optimization"
+      ],
+      "responsibilities": "Diseñar routing y representaciones de conocimiento, evaluar agentes y operar sus resultados de producción.",
+      "evidenceNote": "Aviso con formulario de la empresa alojado en TechTree; fecha exacta sin confirmación."
+    }
+  ],
+  "aggregates": {
+    "vacancies": 41,
+    "companies": 33,
+    "recent": 23,
+    "older": 7,
+    "undated": 11,
+    "family": {
+      "Quality Engineering": 8,
+      "QA Automation": 11,
+      "Agentic Engineering": 6,
+      "AI Evaluation & Quality": 4,
+      "SDET / Test Platform": 3,
+      "Harness / AI Reliability": 5,
+      "Performance Engineering": 4
+    },
+    "geography": {
+      "LATAM regional": 15,
+      "LATAM multinacional": 6,
+      "LATAM país": 7,
+      "Argentina": 10,
+      "LATAM internacional": 2,
+      "Internacional mundial": 1
+    },
+    "modality": {
+      "Remoto": 28,
+      "No indicada": 5,
+      "Remoto primero con encuentros": 2,
+      "Híbrido": 4,
+      "Presencial": 2
+    },
+    "technology": {
+      "Playwright": {
+        "n": 41,
+        "any": 20,
+        "relativePercent": 48.78,
+        "required": 6,
+        "alternative": 14,
+        "preferred": 2,
+        "context": 0,
+        "qualified": 20,
+        "qualifiedCompanies": 17,
+        "jobIds": [
+          "MI-001",
+          "MI-002",
+          "MI-005",
+          "MI-010",
+          "MI-011",
+          "MI-012",
+          "MI-013",
+          "MI-014",
+          "MI-015",
+          "MI-016",
+          "MI-017",
+          "MI-018",
+          "MI-019",
+          "MI-020",
+          "MI-021",
+          "MI-025",
+          "MI-026",
+          "MI-030",
+          "MI-031",
+          "MI-034"
+        ]
+      },
+      "TypeScript": {
+        "n": 41,
+        "any": 18,
+        "relativePercent": 43.9,
+        "required": 6,
+        "alternative": 9,
+        "preferred": 3,
+        "context": 0,
+        "qualified": 18,
+        "qualifiedCompanies": 17,
+        "jobIds": [
+          "MI-001",
+          "MI-003",
+          "MI-006",
+          "MI-007",
+          "MI-010",
+          "MI-012",
+          "MI-013",
+          "MI-014",
+          "MI-018",
+          "MI-019",
+          "MI-020",
+          "MI-023",
+          "MI-024",
+          "MI-025",
+          "MI-028",
+          "MI-030",
+          "MI-034",
+          "MI-036"
+        ]
+      },
+      "Python": {
+        "n": 41,
+        "any": 17,
+        "relativePercent": 41.46,
+        "required": 7,
+        "alternative": 6,
+        "preferred": 4,
+        "context": 0,
+        "qualified": 17,
+        "qualifiedCompanies": 16,
+        "jobIds": [
+          "MI-004",
+          "MI-006",
+          "MI-007",
+          "MI-008",
+          "MI-009",
+          "MI-010",
+          "MI-014",
+          "MI-019",
+          "MI-020",
+          "MI-023",
+          "MI-024",
+          "MI-025",
+          "MI-028",
+          "MI-033",
+          "MI-034",
+          "MI-037",
+          "MI-041"
+        ]
+      },
+      "Selenium": {
+        "n": 41,
+        "any": 15,
+        "relativePercent": 36.59,
+        "required": 3,
+        "alternative": 12,
+        "preferred": 0,
+        "context": 0,
+        "qualified": 15,
+        "qualifiedCompanies": 14,
+        "jobIds": [
+          "MI-001",
+          "MI-002",
+          "MI-005",
+          "MI-010",
+          "MI-011",
+          "MI-014",
+          "MI-015",
+          "MI-016",
+          "MI-017",
+          "MI-025",
+          "MI-027",
+          "MI-031",
+          "MI-032",
+          "MI-035",
+          "MI-037"
+        ]
+      },
+      "Cypress": {
+        "n": 41,
+        "any": 13,
+        "relativePercent": 31.71,
+        "required": 1,
+        "alternative": 12,
+        "preferred": 0,
+        "context": 0,
+        "qualified": 13,
+        "qualifiedCompanies": 13,
+        "jobIds": [
+          "MI-001",
+          "MI-003",
+          "MI-005",
+          "MI-011",
+          "MI-014",
+          "MI-015",
+          "MI-016",
+          "MI-017",
+          "MI-018",
+          "MI-021",
+          "MI-025",
+          "MI-026",
+          "MI-027"
+        ]
+      },
+      "Postman": {
+        "n": 41,
+        "any": 13,
+        "relativePercent": 31.71,
+        "required": 1,
+        "alternative": 8,
+        "preferred": 3,
+        "context": 1,
+        "qualified": 12,
+        "qualifiedCompanies": 12,
+        "jobIds": [
+          "MI-001",
+          "MI-003",
+          "MI-005",
+          "MI-010",
+          "MI-013",
+          "MI-014",
+          "MI-015",
+          "MI-016",
+          "MI-018",
+          "MI-025",
+          "MI-027",
+          "MI-035",
+          "MI-037"
+        ]
+      },
+      "SQL": {
+        "n": 41,
+        "any": 12,
+        "relativePercent": 29.27,
+        "required": 10,
+        "alternative": 0,
+        "preferred": 1,
+        "context": 2,
+        "qualified": 11,
+        "qualifiedCompanies": 10,
+        "jobIds": [
+          "MI-002",
+          "MI-003",
+          "MI-005",
+          "MI-014",
+          "MI-015",
+          "MI-018",
+          "MI-019",
+          "MI-021",
+          "MI-031",
+          "MI-032",
+          "MI-037",
+          "MI-038"
+        ]
+      },
+      "AWS": {
+        "n": 41,
+        "any": 11,
+        "relativePercent": 26.83,
+        "required": 3,
+        "alternative": 3,
+        "preferred": 5,
+        "context": 0,
+        "qualified": 11,
+        "qualifiedCompanies": 10,
+        "jobIds": [
+          "MI-003",
+          "MI-004",
+          "MI-006",
+          "MI-008",
+          "MI-009",
+          "MI-012",
+          "MI-013",
+          "MI-017",
+          "MI-024",
+          "MI-028",
+          "MI-029"
+        ]
+      },
+      "JavaScript": {
+        "n": 41,
+        "any": 11,
+        "relativePercent": 26.83,
+        "required": 1,
+        "alternative": 10,
+        "preferred": 0,
+        "context": 0,
+        "qualified": 11,
+        "qualifiedCompanies": 11,
+        "jobIds": [
+          "MI-001",
+          "MI-006",
+          "MI-010",
+          "MI-012",
+          "MI-014",
+          "MI-018",
+          "MI-025",
+          "MI-027",
+          "MI-028",
+          "MI-034",
+          "MI-036"
+        ]
+      },
+      "GitHub Actions": {
+        "n": 41,
+        "any": 10,
+        "relativePercent": 24.39,
+        "required": 1,
+        "alternative": 4,
+        "preferred": 4,
+        "context": 2,
+        "qualified": 9,
+        "qualifiedCompanies": 8,
+        "jobIds": [
+          "MI-011",
+          "MI-012",
+          "MI-013",
+          "MI-014",
+          "MI-015",
+          "MI-017",
+          "MI-019",
+          "MI-020",
+          "MI-025",
+          "MI-030"
+        ]
+      },
+      "JMeter": {
+        "n": 41,
+        "any": 10,
+        "relativePercent": 24.39,
+        "required": 2,
+        "alternative": 3,
+        "preferred": 5,
+        "context": 0,
+        "qualified": 10,
+        "qualifiedCompanies": 10,
+        "jobIds": [
+          "MI-003",
+          "MI-010",
+          "MI-014",
+          "MI-015",
+          "MI-025",
+          "MI-027",
+          "MI-035",
+          "MI-037",
+          "MI-038",
+          "MI-039"
+        ]
+      },
+      "Java": {
+        "n": 41,
+        "any": 8,
+        "relativePercent": 19.51,
+        "required": 1,
+        "alternative": 5,
+        "preferred": 1,
+        "context": 1,
+        "qualified": 7,
+        "qualifiedCompanies": 7,
+        "jobIds": [
+          "MI-002",
+          "MI-009",
+          "MI-010",
+          "MI-012",
+          "MI-014",
+          "MI-025",
+          "MI-027",
+          "MI-028"
+        ]
+      },
+      "REST Assured": {
+        "n": 41,
+        "any": 8,
+        "relativePercent": 19.51,
+        "required": 0,
+        "alternative": 4,
+        "preferred": 3,
+        "context": 1,
+        "qualified": 7,
+        "qualifiedCompanies": 7,
+        "jobIds": [
+          "MI-001",
+          "MI-002",
+          "MI-010",
+          "MI-014",
+          "MI-015",
+          "MI-016",
+          "MI-025",
+          "MI-027"
+        ]
+      },
+      "Appium": {
+        "n": 41,
+        "any": 7,
+        "relativePercent": 17.07,
+        "required": 2,
+        "alternative": 2,
+        "preferred": 3,
+        "context": 0,
+        "qualified": 7,
+        "qualifiedCompanies": 5,
+        "jobIds": [
+          "MI-010",
+          "MI-011",
+          "MI-012",
+          "MI-014",
+          "MI-015",
+          "MI-032",
+          "MI-033"
+        ]
+      },
+      "Docker": {
+        "n": 41,
+        "any": 6,
+        "relativePercent": 14.63,
+        "required": 3,
+        "alternative": 1,
+        "preferred": 1,
+        "context": 2,
+        "qualified": 5,
+        "qualifiedCompanies": 5,
+        "jobIds": [
+          "MI-002",
+          "MI-008",
+          "MI-010",
+          "MI-012",
+          "MI-023",
+          "MI-029"
+        ]
+      },
+      "Claude Code": {
+        "n": 41,
+        "any": 5,
+        "relativePercent": 12.2,
+        "required": 0,
+        "alternative": 4,
+        "preferred": 0,
+        "context": 1,
+        "qualified": 4,
+        "qualifiedCompanies": 4,
+        "jobIds": [
+          "MI-002",
+          "MI-007",
+          "MI-010",
+          "MI-018",
+          "MI-021"
+        ]
+      },
+      "Jenkins": {
+        "n": 41,
+        "any": 5,
+        "relativePercent": 12.2,
+        "required": 0,
+        "alternative": 3,
+        "preferred": 2,
+        "context": 0,
+        "qualified": 5,
+        "qualifiedCompanies": 5,
+        "jobIds": [
+          "MI-002",
+          "MI-014",
+          "MI-015",
+          "MI-025",
+          "MI-037"
+        ]
+      },
+      "Azure": {
+        "n": 41,
+        "any": 4,
+        "relativePercent": 9.76,
+        "required": 0,
+        "alternative": 2,
+        "preferred": 2,
+        "context": 0,
+        "qualified": 4,
+        "qualifiedCompanies": 3,
+        "jobIds": [
+          "MI-008",
+          "MI-028",
+          "MI-029",
+          "MI-034"
+        ]
+      },
+      "Cursor": {
+        "n": 41,
+        "any": 4,
+        "relativePercent": 9.76,
+        "required": 0,
+        "alternative": 4,
+        "preferred": 0,
+        "context": 0,
+        "qualified": 4,
+        "qualifiedCompanies": 4,
+        "jobIds": [
+          "MI-007",
+          "MI-010",
+          "MI-018",
+          "MI-021"
+        ]
+      },
+      "GitHub Copilot": {
+        "n": 41,
+        "any": 4,
+        "relativePercent": 9.76,
+        "required": 0,
+        "alternative": 3,
+        "preferred": 0,
+        "context": 1,
+        "qualified": 3,
+        "qualifiedCompanies": 3,
+        "jobIds": [
+          "MI-007",
+          "MI-010",
+          "MI-018",
+          "MI-035"
+        ]
+      },
+      "k6": {
+        "n": 41,
+        "any": 4,
+        "relativePercent": 9.76,
+        "required": 0,
+        "alternative": 0,
+        "preferred": 4,
+        "context": 0,
+        "qualified": 4,
+        "qualifiedCompanies": 4,
+        "jobIds": [
+          "MI-010",
+          "MI-014",
+          "MI-015",
+          "MI-025"
+        ]
+      },
+      "LangChain": {
+        "n": 41,
+        "any": 4,
+        "relativePercent": 9.76,
+        "required": 0,
+        "alternative": 3,
+        "preferred": 1,
+        "context": 0,
+        "qualified": 4,
+        "qualifiedCompanies": 4,
+        "jobIds": [
+          "MI-008",
+          "MI-009",
+          "MI-026",
+          "MI-040"
+        ]
+      },
+      "LangGraph": {
+        "n": 41,
+        "any": 4,
+        "relativePercent": 9.76,
+        "required": 0,
+        "alternative": 3,
+        "preferred": 1,
+        "context": 0,
+        "qualified": 4,
+        "qualifiedCompanies": 4,
+        "jobIds": [
+          "MI-004",
+          "MI-008",
+          "MI-029",
+          "MI-040"
+        ]
+      },
+      "MCP": {
+        "n": 41,
+        "any": 4,
+        "relativePercent": 9.76,
+        "required": 2,
+        "alternative": 1,
+        "preferred": 1,
+        "context": 0,
+        "qualified": 4,
+        "qualifiedCompanies": 4,
+        "jobIds": [
+          "MI-004",
+          "MI-008",
+          "MI-029",
+          "MI-040"
+        ]
+      },
+      "PostgreSQL": {
+        "n": 41,
+        "any": 4,
+        "relativePercent": 9.76,
+        "required": 0,
+        "alternative": 2,
+        "preferred": 0,
+        "context": 2,
+        "qualified": 2,
+        "qualifiedCompanies": 2,
+        "jobIds": [
+          "MI-008",
+          "MI-019",
+          "MI-020",
+          "MI-023"
+        ]
+      },
+      "TestRail": {
+        "n": 41,
+        "any": 4,
+        "relativePercent": 9.76,
+        "required": 0,
+        "alternative": 3,
+        "preferred": 1,
+        "context": 0,
+        "qualified": 4,
+        "qualifiedCompanies": 4,
+        "jobIds": [
+          "MI-005",
+          "MI-014",
+          "MI-015",
+          "MI-016"
+        ]
+      },
+      "BrowserStack": {
+        "n": 41,
+        "any": 3,
+        "relativePercent": 7.32,
+        "required": 0,
+        "alternative": 1,
+        "preferred": 2,
+        "context": 0,
+        "qualified": 3,
+        "qualifiedCompanies": 2,
+        "jobIds": [
+          "MI-011",
+          "MI-012",
+          "MI-037"
+        ]
+      },
+      "C#": {
+        "n": 41,
+        "any": 3,
+        "relativePercent": 7.32,
+        "required": 1,
+        "alternative": 1,
+        "preferred": 1,
+        "context": 0,
+        "qualified": 3,
+        "qualifiedCompanies": 3,
+        "jobIds": [
+          "MI-024",
+          "MI-027",
+          "MI-031"
+        ]
+      },
+      "CrewAI": {
+        "n": 41,
+        "any": 3,
+        "relativePercent": 7.32,
+        "required": 0,
+        "alternative": 2,
+        "preferred": 1,
+        "context": 0,
+        "qualified": 3,
+        "qualifiedCompanies": 3,
+        "jobIds": [
+          "MI-004",
+          "MI-026",
+          "MI-029"
+        ]
+      },
+      "Google Cloud": {
+        "n": 41,
+        "any": 3,
+        "relativePercent": 7.32,
+        "required": 0,
+        "alternative": 2,
+        "preferred": 1,
+        "context": 0,
+        "qualified": 3,
+        "qualifiedCompanies": 2,
+        "jobIds": [
+          "MI-008",
+          "MI-028",
+          "MI-029"
+        ]
+      },
+      "Jira": {
+        "n": 41,
+        "any": 3,
+        "relativePercent": 7.32,
+        "required": 0,
+        "alternative": 3,
+        "preferred": 0,
+        "context": 0,
+        "qualified": 3,
+        "qualifiedCompanies": 3,
+        "jobIds": [
+          "MI-005",
+          "MI-015",
+          "MI-016"
+        ]
+      },
+      "Kubernetes": {
+        "n": 41,
+        "any": 3,
+        "relativePercent": 7.32,
+        "required": 0,
+        "alternative": 2,
+        "preferred": 0,
+        "context": 1,
+        "qualified": 2,
+        "qualifiedCompanies": 2,
+        "jobIds": [
+          "MI-002",
+          "MI-008",
+          "MI-023"
+        ]
+      },
+      "LangSmith": {
+        "n": 41,
+        "any": 3,
+        "relativePercent": 7.32,
+        "required": 0,
+        "alternative": 2,
+        "preferred": 2,
+        "context": 0,
+        "qualified": 3,
+        "qualifiedCompanies": 3,
+        "jobIds": [
+          "MI-004",
+          "MI-006",
+          "MI-040"
+        ]
+      },
+      "LoadRunner": {
+        "n": 41,
+        "any": 3,
+        "relativePercent": 7.32,
+        "required": 0,
+        "alternative": 2,
+        "preferred": 1,
+        "context": 0,
+        "qualified": 3,
+        "qualifiedCompanies": 3,
+        "jobIds": [
+          "MI-027",
+          "MI-037",
+          "MI-039"
+        ]
+      },
+      "Playwright API": {
+        "n": 41,
+        "any": 3,
+        "relativePercent": 7.32,
+        "required": 0,
+        "alternative": 1,
+        "preferred": 0,
+        "context": 2,
+        "qualified": 1,
+        "qualifiedCompanies": 1,
+        "jobIds": [
+          "MI-011",
+          "MI-012",
+          "MI-017"
+        ]
+      },
+      "TestNG": {
+        "n": 41,
+        "any": 3,
+        "relativePercent": 7.32,
+        "required": 0,
+        "alternative": 1,
+        "preferred": 1,
+        "context": 1,
+        "qualified": 2,
+        "qualifiedCompanies": 2,
+        "jobIds": [
+          "MI-002",
+          "MI-010",
+          "MI-027"
+        ]
+      },
+      "Xray": {
+        "n": 41,
+        "any": 3,
+        "relativePercent": 7.32,
+        "required": 0,
+        "alternative": 2,
+        "preferred": 1,
+        "context": 0,
+        "qualified": 3,
+        "qualifiedCompanies": 3,
+        "jobIds": [
+          "MI-014",
+          "MI-015",
+          "MI-016"
+        ]
+      },
+      "Amazon Bedrock": {
+        "n": 41,
+        "any": 2,
+        "relativePercent": 4.88,
+        "required": 2,
+        "alternative": 0,
+        "preferred": 0,
+        "context": 0,
+        "qualified": 2,
+        "qualifiedCompanies": 2,
+        "jobIds": [
+          "MI-004",
+          "MI-006"
+        ]
+      },
+      "AutoGen": {
+        "n": 41,
+        "any": 2,
+        "relativePercent": 4.88,
+        "required": 0,
+        "alternative": 1,
+        "preferred": 1,
+        "context": 0,
+        "qualified": 2,
+        "qualifiedCompanies": 2,
+        "jobIds": [
+          "MI-008",
+          "MI-029"
+        ]
+      },
+      "Azure DevOps": {
+        "n": 41,
+        "any": 2,
+        "relativePercent": 4.88,
+        "required": 0,
+        "alternative": 1,
+        "preferred": 2,
+        "context": 0,
+        "qualified": 2,
+        "qualifiedCompanies": 2,
+        "jobIds": [
+          "MI-015",
+          "MI-021"
+        ]
+      },
+      "DeepEval": {
+        "n": 41,
+        "any": 2,
+        "relativePercent": 4.88,
+        "required": 0,
+        "alternative": 1,
+        "preferred": 1,
+        "context": 0,
+        "qualified": 2,
+        "qualifiedCompanies": 2,
+        "jobIds": [
+          "MI-006",
+          "MI-021"
+        ]
+      },
+      "Git": {
+        "n": 41,
+        "any": 2,
+        "relativePercent": 4.88,
+        "required": 1,
+        "alternative": 0,
+        "preferred": 0,
+        "context": 1,
+        "qualified": 1,
+        "qualifiedCompanies": 1,
+        "jobIds": [
+          "MI-002",
+          "MI-012"
+        ]
+      },
+      "GitLab CI": {
+        "n": 41,
+        "any": 2,
+        "relativePercent": 4.88,
+        "required": 1,
+        "alternative": 1,
+        "preferred": 0,
+        "context": 0,
+        "qualified": 2,
+        "qualifiedCompanies": 2,
+        "jobIds": [
+          "MI-014",
+          "MI-032"
+        ]
+      },
+      "Jest": {
+        "n": 41,
+        "any": 2,
+        "relativePercent": 4.88,
+        "required": 1,
+        "alternative": 1,
+        "preferred": 0,
+        "context": 0,
+        "qualified": 2,
+        "qualifiedCompanies": 2,
+        "jobIds": [
+          "MI-003",
+          "MI-020"
+        ]
+      },
+      "JUnit": {
+        "n": 41,
+        "any": 2,
+        "relativePercent": 4.88,
+        "required": 0,
+        "alternative": 1,
+        "preferred": 1,
+        "context": 0,
+        "qualified": 2,
+        "qualifiedCompanies": 2,
+        "jobIds": [
+          "MI-010",
+          "MI-027"
+        ]
+      },
+      "LlamaIndex": {
+        "n": 41,
+        "any": 2,
+        "relativePercent": 4.88,
+        "required": 0,
+        "alternative": 1,
+        "preferred": 1,
+        "context": 0,
+        "qualified": 2,
+        "qualifiedCompanies": 2,
+        "jobIds": [
+          "MI-009",
+          "MI-026"
+        ]
+      },
+      "Node.js": {
+        "n": 41,
+        "any": 2,
+        "relativePercent": 4.88,
+        "required": 0,
+        "alternative": 1,
+        "preferred": 1,
+        "context": 0,
+        "qualified": 2,
+        "qualifiedCompanies": 2,
+        "jobIds": [
+          "MI-009",
+          "MI-028"
+        ]
+      },
+      "Promptfoo": {
+        "n": 41,
+        "any": 2,
+        "relativePercent": 4.88,
+        "required": 0,
+        "alternative": 1,
+        "preferred": 2,
+        "context": 0,
+        "qualified": 2,
+        "qualifiedCompanies": 2,
+        "jobIds": [
+          "MI-006",
+          "MI-040"
+        ]
+      },
+      "Qase": {
+        "n": 41,
+        "any": 2,
+        "relativePercent": 4.88,
+        "required": 0,
+        "alternative": 1,
+        "preferred": 0,
+        "context": 1,
+        "qualified": 1,
+        "qualifiedCompanies": 1,
+        "jobIds": [
+          "MI-011",
+          "MI-014"
+        ]
+      },
+      "RAG": {
+        "n": 41,
+        "any": 2,
+        "relativePercent": 4.88,
+        "required": 0,
+        "alternative": 0,
+        "preferred": 0,
+        "context": 2,
+        "qualified": 0,
+        "qualifiedCompanies": 0,
+        "jobIds": [
+          "MI-009",
+          "MI-041"
+        ]
+      },
+      "Ragas": {
+        "n": 41,
+        "any": 2,
+        "relativePercent": 4.88,
+        "required": 0,
+        "alternative": 1,
+        "preferred": 1,
+        "context": 0,
+        "qualified": 2,
+        "qualifiedCompanies": 2,
+        "jobIds": [
+          "MI-006",
+          "MI-021"
+        ]
+      },
+      "Vitest": {
+        "n": 41,
+        "any": 2,
+        "relativePercent": 4.88,
+        "required": 0,
+        "alternative": 1,
+        "preferred": 0,
+        "context": 2,
+        "qualified": 1,
+        "qualifiedCompanies": 1,
+        "jobIds": [
+          "MI-019",
+          "MI-020"
+        ]
+      },
+      "WebdriverIO": {
+        "n": 41,
+        "any": 2,
+        "relativePercent": 4.88,
+        "required": 0,
+        "alternative": 2,
+        "preferred": 0,
+        "context": 0,
+        "qualified": 2,
+        "qualifiedCompanies": 2,
+        "jobIds": [
+          "MI-011",
+          "MI-018"
+        ]
+      },
+      "Zephyr": {
+        "n": 41,
+        "any": 2,
+        "relativePercent": 4.88,
+        "required": 0,
+        "alternative": 2,
+        "preferred": 0,
+        "context": 0,
+        "qualified": 2,
+        "qualifiedCompanies": 2,
+        "jobIds": [
+          "MI-005",
+          "MI-014"
+        ]
+      },
+      "ADK": {
+        "n": 41,
+        "any": 1,
+        "relativePercent": 2.44,
+        "required": 0,
+        "alternative": 1,
+        "preferred": 0,
+        "context": 0,
+        "qualified": 1,
+        "qualifiedCompanies": 1,
+        "jobIds": [
+          "MI-004"
+        ]
+      },
+      "AgentOps": {
+        "n": 41,
+        "any": 1,
+        "relativePercent": 2.44,
+        "required": 0,
+        "alternative": 1,
+        "preferred": 0,
+        "context": 0,
+        "qualified": 1,
+        "qualifiedCompanies": 1,
+        "jobIds": [
+          "MI-004"
+        ]
+      },
+      "Allure": {
+        "n": 41,
+        "any": 1,
+        "relativePercent": 2.44,
+        "required": 0,
+        "alternative": 0,
+        "preferred": 0,
+        "context": 1,
+        "qualified": 0,
+        "qualifiedCompanies": 0,
+        "jobIds": [
+          "MI-011"
+        ]
+      },
+      "APICA": {
+        "n": 41,
+        "any": 1,
+        "relativePercent": 2.44,
+        "required": 0,
+        "alternative": 1,
+        "preferred": 0,
+        "context": 0,
+        "qualified": 1,
+        "qualifiedCompanies": 1,
+        "jobIds": [
+          "MI-039"
+        ]
+      },
+      "AppDynamics": {
+        "n": 41,
+        "any": 1,
+        "relativePercent": 2.44,
+        "required": 1,
+        "alternative": 0,
+        "preferred": 0,
+        "context": 0,
+        "qualified": 1,
+        "qualifiedCompanies": 1,
+        "jobIds": [
+          "MI-038"
+        ]
+      },
+      "ArgoCD": {
+        "n": 41,
+        "any": 1,
+        "relativePercent": 2.44,
+        "required": 0,
+        "alternative": 1,
+        "preferred": 0,
+        "context": 0,
+        "qualified": 1,
+        "qualifiedCompanies": 1,
+        "jobIds": [
+          "MI-002"
+        ]
+      },
+      "BlazeMeter": {
+        "n": 41,
+        "any": 1,
+        "relativePercent": 2.44,
+        "required": 0,
+        "alternative": 1,
+        "preferred": 0,
+        "context": 0,
+        "qualified": 1,
+        "qualifiedCompanies": 1,
+        "jobIds": [
+          "MI-039"
+        ]
+      },
+      "Braintrust": {
+        "n": 41,
+        "any": 1,
+        "relativePercent": 2.44,
+        "required": 0,
+        "alternative": 1,
+        "preferred": 1,
+        "context": 0,
+        "qualified": 1,
+        "qualifiedCompanies": 1,
+        "jobIds": [
+          "MI-040"
+        ]
+      },
+      "Charles Proxy": {
+        "n": 41,
+        "any": 1,
+        "relativePercent": 2.44,
+        "required": 0,
+        "alternative": 1,
+        "preferred": 0,
+        "context": 0,
+        "qualified": 1,
+        "qualifiedCompanies": 1,
+        "jobIds": [
+          "MI-005"
+        ]
+      },
+      "CloudWatch": {
+        "n": 41,
+        "any": 1,
+        "relativePercent": 2.44,
+        "required": 0,
+        "alternative": 0,
+        "preferred": 1,
+        "context": 0,
+        "qualified": 1,
+        "qualifiedCompanies": 1,
+        "jobIds": [
+          "MI-013"
+        ]
+      },
+      "Code Inspector": {
+        "n": 41,
+        "any": 1,
+        "relativePercent": 2.44,
+        "required": 0,
+        "alternative": 1,
+        "preferred": 0,
+        "context": 0,
+        "qualified": 1,
+        "qualifiedCompanies": 1,
+        "jobIds": [
+          "MI-037"
+        ]
+      },
+      "Cucumber": {
+        "n": 41,
+        "any": 1,
+        "relativePercent": 2.44,
+        "required": 0,
+        "alternative": 0,
+        "preferred": 1,
+        "context": 0,
+        "qualified": 1,
+        "qualifiedCompanies": 1,
+        "jobIds": [
+          "MI-010"
+        ]
+      },
+      "Daytona": {
+        "n": 41,
+        "any": 1,
+        "relativePercent": 2.44,
+        "required": 0,
+        "alternative": 0,
+        "preferred": 0,
+        "context": 1,
+        "qualified": 0,
+        "qualifiedCompanies": 0,
+        "jobIds": [
+          "MI-023"
+        ]
+      },
+      "DB2": {
+        "n": 41,
+        "any": 1,
+        "relativePercent": 2.44,
+        "required": 0,
+        "alternative": 0,
+        "preferred": 1,
+        "context": 0,
+        "qualified": 1,
+        "qualifiedCompanies": 1,
+        "jobIds": [
+          "MI-037"
+        ]
+      },
+      "Django": {
+        "n": 41,
+        "any": 1,
+        "relativePercent": 2.44,
+        "required": 0,
+        "alternative": 1,
+        "preferred": 0,
+        "context": 0,
+        "qualified": 1,
+        "qualifiedCompanies": 1,
+        "jobIds": [
+          "MI-008"
+        ]
+      },
+      "DSPy": {
+        "n": 41,
+        "any": 1,
+        "relativePercent": 2.44,
+        "required": 0,
+        "alternative": 0,
+        "preferred": 1,
+        "context": 0,
+        "qualified": 1,
+        "qualifiedCompanies": 1,
+        "jobIds": [
+          "MI-029"
+        ]
+      },
+      "E2B": {
+        "n": 41,
+        "any": 1,
+        "relativePercent": 2.44,
+        "required": 0,
+        "alternative": 0,
+        "preferred": 0,
+        "context": 1,
+        "qualified": 0,
+        "qualifiedCompanies": 0,
+        "jobIds": [
+          "MI-023"
+        ]
+      },
+      "FastAPI": {
+        "n": 41,
+        "any": 1,
+        "relativePercent": 2.44,
+        "required": 0,
+        "alternative": 1,
+        "preferred": 0,
+        "context": 0,
+        "qualified": 1,
+        "qualifiedCompanies": 1,
+        "jobIds": [
+          "MI-008"
+        ]
+      },
+      "Flutter": {
+        "n": 41,
+        "any": 1,
+        "relativePercent": 2.44,
+        "required": 0,
+        "alternative": 0,
+        "preferred": 1,
+        "context": 0,
+        "qualified": 1,
+        "qualifiedCompanies": 1,
+        "jobIds": [
+          "MI-007"
+        ]
+      },
+      "Gatling": {
+        "n": 41,
+        "any": 1,
+        "relativePercent": 2.44,
+        "required": 0,
+        "alternative": 0,
+        "preferred": 0,
+        "context": 1,
+        "qualified": 0,
+        "qualifiedCompanies": 0,
+        "jobIds": [
+          "MI-002"
+        ]
+      },
+      "Go": {
+        "n": 41,
+        "any": 1,
+        "relativePercent": 2.44,
+        "required": 0,
+        "alternative": 0,
+        "preferred": 1,
+        "context": 0,
+        "qualified": 1,
+        "qualifiedCompanies": 1,
+        "jobIds": [
+          "MI-009"
+        ]
+      },
+      "Grafana": {
+        "n": 41,
+        "any": 1,
+        "relativePercent": 2.44,
+        "required": 0,
+        "alternative": 1,
+        "preferred": 0,
+        "context": 0,
+        "qualified": 1,
+        "qualifiedCompanies": 1,
+        "jobIds": [
+          "MI-002"
+        ]
+      },
+      "Honeycomb": {
+        "n": 41,
+        "any": 1,
+        "relativePercent": 2.44,
+        "required": 0,
+        "alternative": 1,
+        "preferred": 0,
+        "context": 0,
+        "qualified": 1,
+        "qualifiedCompanies": 1,
+        "jobIds": [
+          "MI-002"
+        ]
+      },
+      "Insomnia": {
+        "n": 41,
+        "any": 1,
+        "relativePercent": 2.44,
+        "required": 0,
+        "alternative": 1,
+        "preferred": 0,
+        "context": 0,
+        "qualified": 1,
+        "qualifiedCompanies": 1,
+        "jobIds": [
+          "MI-018"
+        ]
+      },
+      "ISTQB": {
+        "n": 41,
+        "any": 1,
+        "relativePercent": 2.44,
+        "required": 0,
+        "alternative": 0,
+        "preferred": 1,
+        "context": 0,
+        "qualified": 1,
+        "qualifiedCompanies": 1,
+        "jobIds": [
+          "MI-039"
+        ]
+      },
+      "Kibana": {
+        "n": 41,
+        "any": 1,
+        "relativePercent": 2.44,
+        "required": 0,
+        "alternative": 1,
+        "preferred": 0,
+        "context": 0,
+        "qualified": 1,
+        "qualifiedCompanies": 1,
+        "jobIds": [
+          "MI-002"
+        ]
+      },
+      "Langtrace": {
+        "n": 41,
+        "any": 1,
+        "relativePercent": 2.44,
+        "required": 0,
+        "alternative": 1,
+        "preferred": 0,
+        "context": 0,
+        "qualified": 1,
+        "qualifiedCompanies": 1,
+        "jobIds": [
+          "MI-004"
+        ]
+      },
+      "Linux": {
+        "n": 41,
+        "any": 1,
+        "relativePercent": 2.44,
+        "required": 0,
+        "alternative": 0,
+        "preferred": 0,
+        "context": 1,
+        "qualified": 0,
+        "qualifiedCompanies": 0,
+        "jobIds": [
+          "MI-002"
+        ]
+      },
+      "LLM": {
+        "n": 41,
+        "any": 1,
+        "relativePercent": 2.44,
+        "required": 0,
+        "alternative": 0,
+        "preferred": 0,
+        "context": 1,
+        "qualified": 0,
+        "qualifiedCompanies": 0,
+        "jobIds": [
+          "MI-007"
+        ]
+      },
+      "Locust": {
+        "n": 41,
+        "any": 1,
+        "relativePercent": 2.44,
+        "required": 0,
+        "alternative": 0,
+        "preferred": 1,
+        "context": 0,
+        "qualified": 1,
+        "qualifiedCompanies": 1,
+        "jobIds": [
+          "MI-014"
+        ]
+      },
+      "Maven": {
+        "n": 41,
+        "any": 1,
+        "relativePercent": 2.44,
+        "required": 0,
+        "alternative": 0,
+        "preferred": 0,
+        "context": 1,
+        "qualified": 0,
+        "qualifiedCompanies": 0,
+        "jobIds": [
+          "MI-002"
+        ]
+      },
+      "MLflow": {
+        "n": 41,
+        "any": 1,
+        "relativePercent": 2.44,
+        "required": 0,
+        "alternative": 1,
+        "preferred": 0,
+        "context": 0,
+        "qualified": 1,
+        "qualifiedCompanies": 1,
+        "jobIds": [
+          "MI-040"
+        ]
+      },
+      "Modal": {
+        "n": 41,
+        "any": 1,
+        "relativePercent": 2.44,
+        "required": 0,
+        "alternative": 0,
+        "preferred": 0,
+        "context": 1,
+        "qualified": 0,
+        "qualifiedCompanies": 0,
+        "jobIds": [
+          "MI-023"
+        ]
+      },
+      "MongoDB": {
+        "n": 41,
+        "any": 1,
+        "relativePercent": 2.44,
+        "required": 0,
+        "alternative": 1,
+        "preferred": 0,
+        "context": 0,
+        "qualified": 1,
+        "qualifiedCompanies": 1,
+        "jobIds": [
+          "MI-035"
+        ]
+      },
+      "NeoLoad": {
+        "n": 41,
+        "any": 1,
+        "relativePercent": 2.44,
+        "required": 0,
+        "alternative": 1,
+        "preferred": 0,
+        "context": 0,
+        "qualified": 1,
+        "qualifiedCompanies": 1,
+        "jobIds": [
+          "MI-035"
+        ]
+      },
+      "NoSQL": {
+        "n": 41,
+        "any": 1,
+        "relativePercent": 2.44,
+        "required": 0,
+        "alternative": 1,
+        "preferred": 0,
+        "context": 0,
+        "qualified": 1,
+        "qualifiedCompanies": 1,
+        "jobIds": [
+          "MI-008"
+        ]
+      },
+      "OkHttp": {
+        "n": 41,
+        "any": 1,
+        "relativePercent": 2.44,
+        "required": 0,
+        "alternative": 0,
+        "preferred": 0,
+        "context": 1,
+        "qualified": 0,
+        "qualifiedCompanies": 0,
+        "jobIds": [
+          "MI-002"
+        ]
+      },
+      "Oracle Database": {
+        "n": 41,
+        "any": 1,
+        "relativePercent": 2.44,
+        "required": 0,
+        "alternative": 1,
+        "preferred": 0,
+        "context": 0,
+        "qualified": 1,
+        "qualifiedCompanies": 1,
+        "jobIds": [
+          "MI-035"
+        ]
+      },
+      "PHP": {
+        "n": 41,
+        "any": 1,
+        "relativePercent": 2.44,
+        "required": 0,
+        "alternative": 0,
+        "preferred": 1,
+        "context": 0,
+        "qualified": 1,
+        "qualifiedCompanies": 1,
+        "jobIds": [
+          "MI-013"
+        ]
+      },
+      "Protractor": {
+        "n": 41,
+        "any": 1,
+        "relativePercent": 2.44,
+        "required": 0,
+        "alternative": 0,
+        "preferred": 0,
+        "context": 1,
+        "qualified": 0,
+        "qualifiedCompanies": 0,
+        "jobIds": [
+          "MI-035"
+        ]
+      },
+      "React": {
+        "n": 41,
+        "any": 1,
+        "relativePercent": 2.44,
+        "required": 1,
+        "alternative": 0,
+        "preferred": 0,
+        "context": 0,
+        "qualified": 1,
+        "qualifiedCompanies": 1,
+        "jobIds": [
+          "MI-023"
+        ]
+      },
+      "React Native": {
+        "n": 41,
+        "any": 1,
+        "relativePercent": 2.44,
+        "required": 0,
+        "alternative": 0,
+        "preferred": 1,
+        "context": 0,
+        "qualified": 1,
+        "qualifiedCompanies": 1,
+        "jobIds": [
+          "MI-007"
+        ]
+      },
+      "ReadyAPI": {
+        "n": 41,
+        "any": 1,
+        "relativePercent": 2.44,
+        "required": 0,
+        "alternative": 0,
+        "preferred": 0,
+        "context": 1,
+        "qualified": 0,
+        "qualifiedCompanies": 0,
+        "jobIds": [
+          "MI-035"
+        ]
+      },
+      "Ruby": {
+        "n": 41,
+        "any": 1,
+        "relativePercent": 2.44,
+        "required": 0,
+        "alternative": 0,
+        "preferred": 1,
+        "context": 0,
+        "qualified": 1,
+        "qualifiedCompanies": 1,
+        "jobIds": [
+          "MI-013"
+        ]
+      },
+      "SAFe": {
+        "n": 41,
+        "any": 1,
+        "relativePercent": 2.44,
+        "required": 0,
+        "alternative": 0,
+        "preferred": 1,
+        "context": 0,
+        "qualified": 1,
+        "qualifiedCompanies": 1,
+        "jobIds": [
+          "MI-039"
+        ]
+      },
+      "SonarQube": {
+        "n": 41,
+        "any": 1,
+        "relativePercent": 2.44,
+        "required": 0,
+        "alternative": 1,
+        "preferred": 0,
+        "context": 0,
+        "qualified": 1,
+        "qualifiedCompanies": 1,
+        "jobIds": [
+          "MI-037"
+        ]
+      },
+      "Spring Boot": {
+        "n": 41,
+        "any": 1,
+        "relativePercent": 2.44,
+        "required": 0,
+        "alternative": 0,
+        "preferred": 0,
+        "context": 1,
+        "qualified": 0,
+        "qualifiedCompanies": 0,
+        "jobIds": [
+          "MI-012"
+        ]
+      },
+      "SQL Server": {
+        "n": 41,
+        "any": 1,
+        "relativePercent": 2.44,
+        "required": 0,
+        "alternative": 1,
+        "preferred": 0,
+        "context": 0,
+        "qualified": 1,
+        "qualifiedCompanies": 1,
+        "jobIds": [
+          "MI-035"
+        ]
+      },
+      "SumoLogic": {
+        "n": 41,
+        "any": 1,
+        "relativePercent": 2.44,
+        "required": 0,
+        "alternative": 1,
+        "preferred": 0,
+        "context": 1,
+        "qualified": 1,
+        "qualifiedCompanies": 1,
+        "jobIds": [
+          "MI-002"
+        ]
+      },
+      "Swagger": {
+        "n": 41,
+        "any": 1,
+        "relativePercent": 2.44,
+        "required": 0,
+        "alternative": 1,
+        "preferred": 0,
+        "context": 0,
+        "qualified": 1,
+        "qualifiedCompanies": 1,
+        "jobIds": [
+          "MI-005"
+        ]
+      },
+      "Terraform": {
+        "n": 41,
+        "any": 1,
+        "relativePercent": 2.44,
+        "required": 0,
+        "alternative": 0,
+        "preferred": 0,
+        "context": 1,
+        "qualified": 0,
+        "qualifiedCompanies": 0,
+        "jobIds": [
+          "MI-008"
+        ]
+      },
+      "TruLens": {
+        "n": 41,
+        "any": 1,
+        "relativePercent": 2.44,
+        "required": 0,
+        "alternative": 0,
+        "preferred": 1,
+        "context": 0,
+        "qualified": 1,
+        "qualifiedCompanies": 1,
+        "jobIds": [
+          "MI-006"
+        ]
+      },
+      "UFT": {
+        "n": 41,
+        "any": 1,
+        "relativePercent": 2.44,
+        "required": 0,
+        "alternative": 1,
+        "preferred": 0,
+        "context": 0,
+        "qualified": 1,
+        "qualifiedCompanies": 1,
+        "jobIds": [
+          "MI-037"
+        ]
+      },
+      "UiAutomator2": {
+        "n": 41,
+        "any": 1,
+        "relativePercent": 2.44,
+        "required": 1,
+        "alternative": 0,
+        "preferred": 0,
+        "context": 0,
+        "qualified": 1,
+        "qualifiedCompanies": 1,
+        "jobIds": [
+          "MI-010"
+        ]
+      },
+      "Virtualize": {
+        "n": 41,
+        "any": 1,
+        "relativePercent": 2.44,
+        "required": 0,
+        "alternative": 1,
+        "preferred": 0,
+        "context": 0,
+        "qualified": 1,
+        "qualifiedCompanies": 1,
+        "jobIds": [
+          "MI-038"
+        ]
+      },
+      "XCUITest": {
+        "n": 41,
+        "any": 1,
+        "relativePercent": 2.44,
+        "required": 1,
+        "alternative": 0,
+        "preferred": 0,
+        "context": 0,
+        "qualified": 1,
+        "qualifiedCompanies": 1,
+        "jobIds": [
+          "MI-010"
+        ]
+      }
+    },
+    "competencies": {
+      "CI/CD": 22,
+      "Test architecture": 20,
+      "Observability": 16,
+      "LLM evaluation": 14,
+      "Performance analysis": 14,
+      "API testing": 13,
+      "SQL and data validation": 11,
+      "Testing de integraciones": 11,
+      "Risk-based testing": 10,
+      "Agent orchestration": 9,
+      "Test data management": 8,
+      "API contracts": 7,
+      "Agent reliability": 6,
+      "Agent security": 6,
+      "Automatización UI": 6,
+      "Human-in-the-loop": 6,
+      "Quality gates": 6,
+      "Shift-left": 6,
+      "Automatización mobile": 4,
+      "Context engineering": 4,
+      "Cost optimization": 4,
+      "Fault tolerance": 4,
+      "State management": 4,
+      "Containerized test environments": 3,
+      "Design patterns": 3,
+      "Cloud testing": 2,
+      "Distributed systems testing": 1,
+      "Multi-agent communication": 1
+    },
+    "selectedCombinations": [
+      {
+        "pair": [
+          "Playwright",
+          "TypeScript"
+        ],
+        "all": 11,
+        "recent": 7
+      },
+      {
+        "pair": [
+          "Playwright",
+          "Selenium"
+        ],
+        "all": 11,
+        "recent": 6
+      },
+      {
+        "pair": [
+          "Selenium",
+          "Java"
+        ],
+        "all": 5,
+        "recent": 1
+      },
+      {
+        "pair": [
+          "Playwright",
+          "JavaScript"
+        ],
+        "all": 7,
+        "recent": 3
+      },
+      {
+        "pair": [
+          "Python",
+          "LangGraph"
+        ],
+        "all": 2,
+        "recent": 1
+      },
+      {
+        "pair": [
+          "k6",
+          "JMeter"
+        ],
+        "all": 4,
+        "recent": 2
+      },
+      {
+        "pair": [
+          "Playwright",
+          "Postman"
+        ],
+        "all": 9,
+        "recent": 5
+      },
+      {
+        "pair": [
+          "Appium",
+          "Python"
+        ],
+        "all": 3,
+        "recent": 2
+      },
+      {
+        "pair": [
+          "Java",
+          "REST Assured"
+        ],
+        "all": 5,
+        "recent": 1
+      },
+      {
+        "pair": [
+          "Java",
+          "JUnit"
+        ],
+        "all": 2,
+        "recent": 1
+      }
+    ]
+  }
+}
