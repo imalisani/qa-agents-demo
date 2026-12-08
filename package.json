@@ -34,6 +34,9 @@
     "evidence:generate": "node scripts/generate-qa-evidence.mjs",
     "build": "tsc --noEmit",
     "typecheck": "tsc --noEmit",
+    "typecheck:foundation": "tsc -p foundation/tsconfig.json",
+    "test:foundation": "node --test foundation/typescript/infrastructure.test.ts",
+    "conformance:foundation": "node foundation/typescript/run-lab.ts",
     "lint": "eslint .",
     "validate": "npm run lint && npm run typecheck && npm run test:evidence && npm run evidence:prepare && npm run test:unit && npm run test:functional && npm run test:integration && npm run test:security && cross-env REQUIRED_EVIDENCE=unit,functional,integration,security npm run evidence:generate"
   },
@@ -46,6 +49,7 @@
     "@playwright/test": "^1.55.0",
     "@types/node": "^22.0.0",
     "@types/pg": "^8.23.1",
+    "ajv": "8.18.0",
     "allure-commandline": "^2.43.0",
     "allure-playwright": "^3.11.0",
     "cross-env": "^10.1.0",
