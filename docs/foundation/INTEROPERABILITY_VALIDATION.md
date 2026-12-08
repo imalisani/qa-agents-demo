@@ -1,10 +1,10 @@
 # Interoperability Validation
 
-Desde un checkout propio con Node 24.13.0, CPython 3.13.12, JDK 17 y Maven 3.9.13 en PATH:
+Desde un checkout propio x64 con Node 24.22.3, CPython 3.14.10, JDK 17 y Maven 3.9.13 en PATH:
 
 ```text
 npm ci
-python -m pip install --requirement foundation/python/requirements.txt
+python -m pip install --only-binary=:all: --require-hashes --requirement foundation/python/requirements.txt
 mvn -B -ntp -f foundation/java/pom.xml clean compile dependency:copy-dependencies
 npm run typecheck:foundation
 npm run test:foundation

@@ -51,6 +51,7 @@ public final class Conformance {
             String message = error.getOriginalMessage();
             if (message.startsWith("Duplicate field")) throw new IllegalArgumentException("DUPLICATE_KEY");
             if (message.contains("nesting depth")) throw new IllegalArgumentException("DEPTH");
+            if (message.startsWith("Number value length")) throw new IllegalArgumentException("NUMBER");
             throw new IllegalArgumentException("JSON");
         }
         if (value == null || value.isMissingNode()) throw new IllegalArgumentException("JSON");
@@ -180,9 +181,13 @@ public final class Conformance {
     private static String invocation(JsonNode d, JsonNode c) {
         JsonNode ref = d.path("authorizationRef");
         if (!validReference(ref, c)) return "REFERENCE";
+        JsonNode authority = c.path("references").path(text(ref,"id"));
+        if (!equal(authority, "taskId", d, "taskId") || !equal(authority, "correlationId", d, "correlationId")) {
+            return "REFERENCE";
+        }
         ObjectNode logical = JSON.createObjectNode().put("algorithm", "jcs-integer-v1");
         for (String key : List.of("toolId","toolVersion","capability","scope","input")) logical.set(key,d.get(key));
-        String expected = text(c.path("references").path(text(ref,"id")), "fingerprint");
+        String expected = text(authority, "fingerprint");
         return digest(logical).equals(expected) ? "OK" : "AUTHORITY";
     }
 

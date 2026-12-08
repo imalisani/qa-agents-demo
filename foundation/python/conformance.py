@@ -139,8 +139,11 @@ def semantic(name, d, c):
         ref = d["authorizationRef"]
         if not valid_refs([ref]):
             return "REFERENCE"
+        authority = c["references"][ref["id"]]
+        if authority.get("taskId") != d["taskId"] or authority.get("correlationId") != d["correlationId"]:
+            return "REFERENCE"
         logical = {key: d[key] for key in ("toolId", "toolVersion", "capability", "scope", "input")}
-        if c["references"][ref["id"]].get("fingerprint") != digest({"algorithm": "jcs-integer-v1", **logical}):
+        if authority.get("fingerprint") != digest({"algorithm": "jcs-integer-v1", **logical}):
             return "AUTHORITY"
     if name == "execution-receipt":
         return receipt(d, c)

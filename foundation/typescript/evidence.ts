@@ -1,10 +1,12 @@
-import { readFile, writeFile, lstat } from 'node:fs/promises';
+import { constants } from 'node:fs';
+import { writeFile, lstat, open } from 'node:fs/promises';
 import { join } from 'node:path';
 import { validate, type ValidationContext } from './contracts.ts';
 import { canonical, sha256, type JsonObject } from './json.ts';
 import type { Artifact, EvidenceStore, IdGenerator, ReceiptWriter } from './ports.ts';
 
-const fileId = /^[a-zA-Z0-9-]{1,80}$/;
+const fileId = /^[a-zA-Z0-9-]{1,80}(?![\s\S])/;
+const maxArtifactBytes = 1048576;
 const safeName = (id: string, suffix: string) => {
   if (!fileId.test(id)) throw new Error('EVIDENCE_ID');
   return id + suffix;
@@ -22,6 +24,7 @@ export class LocalEvidence implements EvidenceStore, ReceiptWriter {
   }
 
   async write(bytes: Buffer, mediaType: Artifact['mediaType']): Promise<Artifact> {
+    if (bytes.length > maxArtifactBytes) throw new Error('EVIDENCE_SIZE');
     const id = this.#ids.next();
     await writeFile(join(this.#directory, safeName(id, '.data')), bytes, { flag: 'wx' });
     return { id, bytes: bytes.length, sha256: sha256(bytes), mediaType };
@@ -29,10 +32,27 @@ export class LocalEvidence implements EvidenceStore, ReceiptWriter {
 
   async verify(ref: Artifact): Promise<boolean> {
     try {
+      if (!Number.isSafeInteger(ref.bytes) || ref.bytes < 0 || ref.bytes > maxArtifactBytes) return false;
       const path = join(this.#directory, safeName(ref.id, '.data'));
-      const stat = await lstat(path);
-      if (!stat.isFile() || stat.size !== ref.bytes || stat.size > 1048576) return false;
-      return sha256(await readFile(path)) === ref.sha256;
+      const before = await lstat(path);
+      if (!before.isFile() || before.size !== ref.bytes) return false;
+      const noFollow = process.platform === 'win32' ? 0 : constants.O_NOFOLLOW | constants.O_NONBLOCK;
+      const file = await open(path, constants.O_RDONLY | noFollow);
+      try {
+        const opened = await file.stat();
+        if (!opened.isFile() || opened.dev !== before.dev || opened.ino !== before.ino ||
+            opened.size !== ref.bytes) return false;
+        const buffer = Buffer.alloc(ref.bytes + 1);
+        let offset = 0;
+        while (offset < buffer.length) {
+          const { bytesRead } = await file.read(buffer, offset, buffer.length - offset, offset);
+          if (bytesRead === 0) break;
+          offset += bytesRead;
+        }
+        return offset === ref.bytes && sha256(buffer.subarray(0, offset)) === ref.sha256;
+      } finally {
+        await file.close();
+      }
     } catch {
       return false;
     }

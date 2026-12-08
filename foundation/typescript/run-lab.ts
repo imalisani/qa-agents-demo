@@ -1,8 +1,9 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { delimiter, resolve } from 'node:path';
-import { compare, type Language } from './compare.ts';
+import { compare, conformanceObservation, type Language } from './compare.ts';
 import type { Corpus } from './conformance.ts';
 import { LocalEvidence } from './evidence.ts';
+import { parseJson } from './json.ts';
 import { runChild } from './process.ts';
 import { checkoutProvenance, hostClock, randomIds, runDirectory, saveObservation } from './receipts.ts';
 import type { TrustedExecutionContext } from './ports.ts';
@@ -28,7 +29,7 @@ const observed = await Promise.all(languages.map(async (language) => {
     { timeoutMs:30000, maxInputBytes:1, maxOutputBytes:262144, maxAttempts:1 }, hostClock);
   let report: unknown;
   if (child.state === 'COMPLETED') {
-    try { report = JSON.parse(new TextDecoder('utf-8',{ fatal:true }).decode(child.stdout)) as unknown; }
+    try { report = parseJson(new TextDecoder('utf-8',{ fatal:true }).decode(child.stdout)); }
     catch { /* The comparison reports all cases blocked. */ }
   }
   return { language, child, report };
@@ -39,10 +40,8 @@ const receipts = [];
 for (const [index,{ language, child }] of observed.entries()) {
   const summary = comparison.results[index];
   const producer = { id:language, version:summary.version?.replace(/[^a-zA-Z0-9._-]/g,'-') ?? 'unknown' };
-  const code = child.state !== 'COMPLETED' ? child.reason : summary.blocked || summary.unexpected ? 'REPORT_INVALID' :
-    summary.failed ? 'CONFORMANCE_FAIL' : 'OK';
-  const { receipt } = await saveObservation(evidence, context, randomIds.next(), producer, child,
-    code, { executedCases:summary.executed, passed:summary.passed, failed:summary.failed });
+  const { result, counts, code } = conformanceObservation(child, summary);
+  const { receipt } = await saveObservation(evidence, context, randomIds.next(), producer, result, code, counts);
   receipts.push(receipt.receiptId);
 }
 const result = { ...comparison, ...provenance, runId:context.runId, receiptIds:receipts };

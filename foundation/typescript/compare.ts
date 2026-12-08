@@ -1,4 +1,5 @@
 import type { Corpus } from './conformance.ts';
+import type { ChildResult } from './ports.ts';
 
 export type Language = 'typescript' | 'python' | 'java';
 const languages: Language[] = ['typescript', 'python', 'java'];
@@ -18,7 +19,9 @@ export function compare(corpus: Corpus, reports: ReadonlyMap<Language, unknown>)
   const results = languages.map(language => {
     const actual = reports.get(language);
     const report = actual && typeof actual === 'object' ? actual as { language?: unknown; version?: unknown; rows?: unknown } : undefined;
-    const rows = report?.language === language && typeof report.version === 'string' && Array.isArray(report.rows) ? report.rows : [];
+    const version = report?.language === language && typeof report.version === 'string' &&
+      /^[A-Za-z0-9][A-Za-z0-9._+-]{0,127}(?![\s\S])/.test(report.version) ? report.version : null;
+    const rows = version && Array.isArray(report?.rows) ? report.rows : [];
     const seen = new Map<string, string>();
     let unexpected = 0;
     for (const row of rows) {
@@ -33,7 +36,7 @@ export function compare(corpus: Corpus, reports: ReadonlyMap<Language, unknown>)
     outcomes.set(language, seen);
     const failures = [...cases].filter(([id, expected]) => seen.has(id) && seen.get(id) !== signature(expected)).map(([id]) => id);
     const missing = [...cases.keys()].filter(id => !seen.has(id));
-    return { language, version: typeof report?.version === 'string' ? report.version : null,
+    return { language, version,
       planned: cases.size, executed: seen.size, passed: seen.size - failures.length, failed: failures.length,
       blocked: missing.length, unexpected, failures, missing };
   });
@@ -45,4 +48,14 @@ export function compare(corpus: Corpus, reports: ReadonlyMap<Language, unknown>)
 
 function signature(row: { stage: string; code: string; digest?: string }): string {
   return JSON.stringify([row.stage, row.code, row.digest ?? null]);
+}
+
+export function conformanceObservation(child: ChildResult, summary: ReturnType<typeof compare>['results'][number]) {
+  const invalid = child.state === 'COMPLETED' && (summary.blocked > 0 || summary.unexpected > 0);
+  const result: ChildResult = invalid ? { ...child, state: 'FAILED', reason: 'REPORT_INVALID' } : child;
+  const counts = result.state === 'COMPLETED'
+    ? { executedCases: summary.executed, passed: summary.passed, failed: summary.failed }
+    : { executedCases: 0, passed: 0, failed: 0 };
+  const code = result.state !== 'COMPLETED' ? result.reason : summary.failed ? 'CONFORMANCE_FAIL' : 'OK';
+  return { result, counts, code };
 }

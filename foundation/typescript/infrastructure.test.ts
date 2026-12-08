@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile, unlink, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import test from 'node:test';
-import { compare, type Language } from './compare.ts';
+import { compare, conformanceObservation, type Language } from './compare.ts';
 import type { Corpus } from './conformance.ts';
 import { compile, fingerprint, toolShapes } from './contracts.ts';
 import { LocalEvidence } from './evidence.ts';
@@ -72,6 +72,28 @@ test('LAB-001 control detects an empty report, a missing negative and a false ac
   assert.equal(mismatch.verdict,'FAIL');
   assert.deepEqual(mismatch.discrepancies,[negative.id]);
   assert.throws(() => compare({ ...corpus,cases:[] }, reports), /CORPUS_INCOMPLETE/);
+});
+
+test('partial, duplicate and invalid-metadata runner reports cannot yield approved receipts', () => {
+  const rows = corpus.cases.map(row => ({ id: row.id, ...row.expected }));
+  for (const [version, invalid] of [['fixture', rows.slice(1)], ['fixture', [...rows, rows[0]]], ['', rows], ['a'.repeat(129), rows]] as const) {
+    const reports = new Map<Language, unknown>([['typescript', { language: 'typescript', version, rows: invalid }]]);
+    const comparison = compare(corpus, reports);
+    assert.equal(comparison.verdict, 'FAIL');
+    const stdout = Buffer.from(JSON.stringify(invalid));
+    const observation = conformanceObservation({ state: 'COMPLETED', exitCode: 0, stdout, reason: 'OK' }, comparison.results[0]);
+    assert.equal(observation.result.state, 'FAILED');
+    assert.equal(observation.result.exitCode, 0);
+    assert.equal(observation.result.stdout, stdout);
+    assert.equal(observation.code, 'REPORT_INVALID');
+    assert.deepEqual(observation.counts, zero);
+  }
+});
+
+test('scratch directories and evidence writes enforce local bounds', async () => {
+  await assert.rejects(runDirectory('prefix with spaces'), /SCRATCH_PREFIX/);
+  const store = new LocalEvidence(await runDirectory('artifact-limit'), randomIds);
+  await assert.rejects(store.write(Buffer.alloc(1048577), 'text/plain'), /EVIDENCE_SIZE/);
 });
 
 test('logical action fingerprint is stable across input ordering and changes with scope', () => {

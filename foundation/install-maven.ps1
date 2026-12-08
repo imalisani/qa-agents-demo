@@ -8,7 +8,7 @@ if (Test-Path -LiteralPath $target) { throw "Maven destination already exists: $
 New-Item -ItemType Directory -Force -Path $Destination | Out-Null
 $zip = Join-Path $Destination $archive
 Invoke-WebRequest -Uri "$base/$archive" -OutFile $zip
-$expected = (Invoke-WebRequest -Uri "$base/$archive.sha512").Content.Trim().Split(' ')[0]
+$expected = '43f82fc40a65079528c0037856c95b8aa04bd74c9851b01225c61c5debeb5e3b7d2acd1266979b4ea359887dfc26f176932b5f10eb47d684add97d262a821592'
 if ((Get-FileHash -LiteralPath $zip -Algorithm SHA512).Hash -ne $expected) {
     throw 'Maven archive failed SHA-512 verification'
 }

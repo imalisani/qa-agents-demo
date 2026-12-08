@@ -81,8 +81,10 @@ function semantic(name: string, d: JsonObject, c: ValidationContext): string {
   if (name === 'tool-invocation') {
     const reference = asObject(d.authorizationRef);
     if (!validRefs([reference])) return 'REFERENCE';
+    const authority = c.references?.[String(reference.id)];
+    if (!authority || authority.taskId !== d.taskId || authority.correlationId !== d.correlationId) return 'REFERENCE';
     const { toolId, toolVersion, capability, scope, input } = d;
-    if (c.references?.[String(reference.id)]?.fingerprint !== fingerprint({ toolId,toolVersion,capability,scope,input })) return 'AUTHORITY';
+    if (authority.fingerprint !== fingerprint({ toolId,toolVersion,capability,scope,input })) return 'AUTHORITY';
   }
   if (name === 'execution-receipt') {
     const inv = c.invocation;
