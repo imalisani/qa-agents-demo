@@ -97,7 +97,12 @@
         "cost": 5,
         "maintainability": 4
       },
-      "weighted": 4.95
+      "weighted": 4.95,
+      "strategy": {
+        "depth": "Deep implementation",
+        "adoptionCondition": "Evolucionar por riesgos con evidencia reproducible y compatibilidad con el contrato v2.",
+        "strategicException": null
+      }
     },
     {
       "id": "TECH-002",
@@ -174,7 +179,12 @@
         "cost": 4,
         "maintainability": 4
       },
-      "weighted": 4.4
+      "weighted": 4.4,
+      "strategy": {
+        "depth": "Applied competency",
+        "adoptionCondition": "Caso delimitado con resultados trazables y una brecha o competencia distinta.",
+        "strategicException": null
+      }
     },
     {
       "id": "TECH-003",
@@ -195,8 +205,8 @@
       "infrastructure": "Node y navegador; ejecución local/CI",
       "credentialsAndCost": "Runner local sin cuenta; Cloud opcional",
       "risks": "Duplicación con Playwright; servicio opcional para colaboración",
-      "decision": "DEFERRED",
-      "decisionRationale": "Retomar si la comparación de componentes o migración es objetivo",
+      "decision": "MARKET-DRIVEN",
+      "decisionRationale": "Suite aplicada y acotada para contrastar fixtures, interceptación, restauración de estado y semántica con Playwright.",
       "confidence": {
         "market": "MEDIA (muestra dirigida)",
         "technical": "ALTA para metadata oficial; compatibilidad aplicada pendiente"
@@ -249,7 +259,12 @@
         "cost": 4,
         "maintainability": 4
       },
-      "weighted": 3.55
+      "weighted": 3.55,
+      "strategy": {
+        "depth": "Applied competency",
+        "adoptionCondition": "Un recorrido y una falla controlada, con comparación semántica y evidencia local.",
+        "strategicException": null
+      }
     },
     {
       "id": "TECH-004",
@@ -270,8 +285,8 @@
       "infrastructure": "Node; navegador o servidor Appium",
       "credentialsAndCost": "Sin cuenta local; grids opcionales",
       "risks": "Mantener dos runners JS aumenta superficie",
-      "decision": "DEFERRED",
-      "decisionRationale": "Retomar si se justifica un cliente JS común entre web y mobile",
+      "decision": "INNOVATION",
+      "decisionRationale": "Exploración de cliente y runner WebDriver en un escenario. La señal es acotada y no fundamenta una suite adicional.",
       "confidence": {
         "market": "MEDIA (muestra dirigida)",
         "technical": "ALTA para metadata oficial; compatibilidad aplicada pendiente"
@@ -313,7 +328,12 @@
         "cost": 4,
         "maintainability": 3
       },
-      "weighted": 2.6
+      "weighted": 2.6,
+      "strategy": {
+        "depth": "Technology exploration",
+        "adoptionCondition": "Reutilizar un journey, fijar navegador, comparar sincronización, arquitectura, ergonomía y reporting.",
+        "strategicException": null
+      }
     },
     {
       "id": "TECH-005",
@@ -393,7 +413,12 @@
         "cost": 5,
         "maintainability": 5
       },
-      "weighted": 5
+      "weighted": 5,
+      "strategy": {
+        "depth": "Deep implementation",
+        "adoptionCondition": "Evolucionar por riesgos con evidencia reproducible y compatibilidad con el contrato v2.",
+        "strategicException": null
+      }
     },
     {
       "id": "TECH-006",
@@ -462,7 +487,12 @@
         "cost": 5,
         "maintainability": 5
       },
-      "weighted": 4.75
+      "weighted": 4.75,
+      "strategy": {
+        "depth": "Deep implementation",
+        "adoptionCondition": "Evolucionar por riesgos con evidencia reproducible y compatibilidad con el contrato v2.",
+        "strategicException": null
+      }
     },
     {
       "id": "TECH-007",
@@ -528,7 +558,12 @@
         "cost": 4,
         "maintainability": 4
       },
-      "weighted": 4.35
+      "weighted": 4.35,
+      "strategy": {
+        "depth": "Applied competency",
+        "adoptionCondition": "Caso delimitado con resultados trazables y una brecha o competencia distinta.",
+        "strategicException": null
+      }
     },
     {
       "id": "TECH-008",
@@ -603,7 +638,12 @@
         "cost": 5,
         "maintainability": 4
       },
-      "weighted": 4.95
+      "weighted": 4.95,
+      "strategy": {
+        "depth": "Applied competency",
+        "adoptionCondition": "Caso delimitado con resultados trazables y una brecha o competencia distinta.",
+        "strategicException": null
+      }
     },
     {
       "id": "TECH-009",
@@ -664,7 +704,12 @@
         "cost": 4,
         "maintainability": 4
       },
-      "weighted": 2.75
+      "weighted": 2.75,
+      "strategy": {
+        "depth": null,
+        "adoptionCondition": "Reabrir solo si se confirma un caso distinto, con costo y mantenimiento justificados.",
+        "strategicException": null
+      }
     },
     {
       "id": "TECH-010",
@@ -725,7 +770,12 @@
         "cost": 4,
         "maintainability": 3
       },
-      "weighted": null
+      "weighted": null,
+      "strategy": {
+        "depth": null,
+        "adoptionCondition": "Reabrir solo si se confirma un caso distinto, con costo y mantenimiento justificados.",
+        "strategicException": null
+      }
     },
     {
       "id": "TECH-011",
@@ -790,7 +840,12 @@
         "cost": 5,
         "maintainability": 5
       },
-      "weighted": null
+      "weighted": null,
+      "strategy": {
+        "depth": "Deep implementation",
+        "adoptionCondition": "Evolucionar por riesgos con evidencia reproducible y compatibilidad con el contrato v2.",
+        "strategicException": "La adopción o exploración propuesta responde al caso técnico y conserva UNKNOWN como evidencia de demanda."
+      }
     },
     {
       "id": "TECH-012",
@@ -811,8 +866,8 @@
       "infrastructure": "Servicio Postman o trabajo local según edición",
       "credentialsAndCost": "Cuenta/planes según flujo",
       "risks": "Dependencia de formatos, política de sincronización y secretos",
-      "decision": "DEFERRED",
-      "decisionRationale": "Retomar si existe una necesidad explícita de colaboración mediante colecciones",
+      "decision": "MARKET-DRIVEN",
+      "decisionRationale": "La señal del aviso es Postman. Se propone una sola colección HTTP versionada y parametrizada como experiencia aplicada.",
       "confidence": {
         "market": "MEDIA (muestra dirigida)",
         "technical": "MEDIA; versión exacta sin verificar"
@@ -861,7 +916,12 @@
         "cost": 3,
         "maintainability": 3
       },
-      "weighted": 3.4
+      "weighted": 3.4,
+      "strategy": {
+        "depth": "Applied competency",
+        "adoptionCondition": "Colección v2.1 con casos positivos y negativos, sin secretos ni dependencia de un workspace remoto.",
+        "strategicException": null
+      }
     },
     {
       "id": "TECH-013",
@@ -882,8 +942,8 @@
       "infrastructure": "Node y colección exportada compatible",
       "credentialsAndCost": "Sin cuenta para artefactos locales",
       "risks": "Comprobar compatibilidad de formato de colección y evolución del ecosistema",
-      "decision": "DEFERRED",
-      "decisionRationale": "Comparar solo si se decide mantener colecciones versionadas",
+      "decision": "MARKET-DRIVEN",
+      "decisionRationale": "Elección técnica para ejecutar localmente la colección v2.1. La muestra no aporta señal propia de Newman y su demanda queda UNKNOWN.",
       "confidence": {
         "market": "BAJA",
         "technical": "ALTA para metadata oficial; compatibilidad aplicada pendiente"
@@ -922,7 +982,12 @@
         "cost": 4,
         "maintainability": 3
       },
-      "weighted": null
+      "weighted": null,
+      "strategy": {
+        "depth": "Applied competency",
+        "adoptionCondition": "Comprobar compatibilidad v2.1, salida no exitosa ante aserciones fallidas y recibos JSON/JUnit reproducibles en CLI.",
+        "strategicException": "La adopción o exploración propuesta responde al caso técnico y conserva UNKNOWN como evidencia de demanda."
+      }
     },
     {
       "id": "TECH-014",
@@ -992,7 +1057,12 @@
         "cost": 4,
         "maintainability": 4
       },
-      "weighted": 4.1
+      "weighted": 4.1,
+      "strategy": {
+        "depth": "Applied competency",
+        "adoptionCondition": "Caso delimitado con resultados trazables y una brecha o competencia distinta.",
+        "strategicException": null
+      }
     },
     {
       "id": "TECH-015",
@@ -1053,7 +1123,12 @@
         "cost": 5,
         "maintainability": 4
       },
-      "weighted": null
+      "weighted": null,
+      "strategy": {
+        "depth": "Applied competency",
+        "adoptionCondition": "Caso delimitado con resultados trazables y una brecha o competencia distinta.",
+        "strategicException": "La adopción o exploración propuesta responde al caso técnico y conserva UNKNOWN como evidencia de demanda."
+      }
     },
     {
       "id": "TECH-016",
@@ -1122,7 +1197,12 @@
         "cost": 3,
         "maintainability": 3
       },
-      "weighted": 4.2
+      "weighted": 4.2,
+      "strategy": {
+        "depth": "Applied competency",
+        "adoptionCondition": "Caso delimitado con resultados trazables y una brecha o competencia distinta.",
+        "strategicException": null
+      }
     },
     {
       "id": "TECH-017",
@@ -1183,7 +1263,12 @@
         "cost": 3,
         "maintainability": 3
       },
-      "weighted": null
+      "weighted": null,
+      "strategy": {
+        "depth": null,
+        "adoptionCondition": "Reabrir solo si se confirma un caso distinto, con costo y mantenimiento justificados.",
+        "strategicException": null
+      }
     },
     {
       "id": "TECH-018",
@@ -1249,7 +1334,12 @@
         "cost": 5,
         "maintainability": 4
       },
-      "weighted": 4.35
+      "weighted": 4.35,
+      "strategy": {
+        "depth": "Deep implementation",
+        "adoptionCondition": "Evolucionar por riesgos con evidencia reproducible y compatibilidad con el contrato v2.",
+        "strategicException": null
+      }
     },
     {
       "id": "TECH-019",
@@ -1321,7 +1411,12 @@
         "cost": 4,
         "maintainability": 3
       },
-      "weighted": 4.05
+      "weighted": 4.05,
+      "strategy": {
+        "depth": "Applied competency",
+        "adoptionCondition": "Caso delimitado con resultados trazables y una brecha o competencia distinta.",
+        "strategicException": null
+      }
     },
     {
       "id": "TECH-020",
@@ -1384,7 +1479,12 @@
         "cost": 3,
         "maintainability": 3
       },
-      "weighted": null
+      "weighted": null,
+      "strategy": {
+        "depth": null,
+        "adoptionCondition": "Reabrir solo si se confirma un caso distinto, con costo y mantenimiento justificados.",
+        "strategicException": null
+      }
     },
     {
       "id": "TECH-021",
@@ -1447,7 +1547,12 @@
         "cost": 4,
         "maintainability": 4
       },
-      "weighted": null
+      "weighted": null,
+      "strategy": {
+        "depth": null,
+        "adoptionCondition": "Reabrir solo si se confirma un caso distinto, con costo y mantenimiento justificados.",
+        "strategicException": null
+      }
     },
     {
       "id": "TECH-022",
@@ -1469,7 +1574,7 @@
       "credentialsAndCost": "Sin cuenta",
       "risks": "Variabilidad del host y emulación; distinguir datos de campo",
       "decision": "INNOVATION",
-      "decisionRationale": "Exploración breve de frontend con repeticiones y configuración fija",
+      "decisionRationale": "Explorar rendimiento frontend sobre la página propia con configuración fija.",
       "confidence": {
         "market": "BAJA",
         "technical": "ALTA para metadata oficial; compatibilidad aplicada pendiente"
@@ -1508,7 +1613,12 @@
         "cost": 4,
         "maintainability": 4
       },
-      "weighted": null
+      "weighted": null,
+      "strategy": {
+        "depth": "Technology exploration",
+        "adoptionCondition": "Recorrido inicial repetible y reporte JSON. Comparar dispersión con idéntico dispositivo y configuración.",
+        "strategicException": "La adopción o exploración propuesta responde al caso técnico y conserva UNKNOWN como evidencia de demanda."
+      }
     },
     {
       "id": "TECH-023",
@@ -1529,8 +1639,8 @@
       "infrastructure": "Node y configuración Vite si corresponde",
       "credentialsAndCost": "Sin cuenta",
       "risks": "Duplicación con Node test actual; dependencia del frontend",
-      "decision": "DEFERRED",
-      "decisionRationale": "Retomar si existe un dashboard con stack Vite",
+      "decision": "INNOVATION",
+      "decisionRationale": "Explorar únicamente un componente o función pura del futuro dashboard que tenga un contrato concreto.",
       "confidence": {
         "market": "BAJA",
         "technical": "ALTA para metadata oficial; compatibilidad aplicada pendiente"
@@ -1572,7 +1682,12 @@
         "cost": 4,
         "maintainability": 3
       },
-      "weighted": null
+      "weighted": null,
+      "strategy": {
+        "depth": "Technology exploration",
+        "adoptionCondition": "Elegir una transformación agregada con prueba de estados y reportar el aporte frente a node:test.",
+        "strategicException": "La adopción o exploración propuesta responde al caso técnico y conserva UNKNOWN como evidencia de demanda."
+      }
     },
     {
       "id": "TECH-024",
@@ -1636,7 +1751,12 @@
         "cost": 4,
         "maintainability": 4
       },
-      "weighted": 2.4
+      "weighted": 2.4,
+      "strategy": {
+        "depth": null,
+        "adoptionCondition": "Reabrir solo si se confirma un caso distinto, con costo y mantenimiento justificados.",
+        "strategicException": null
+      }
     },
     {
       "id": "TECH-025",
@@ -1700,7 +1820,12 @@
         "cost": 4,
         "maintainability": 5
       },
-      "weighted": 3.3
+      "weighted": 3.3,
+      "strategy": {
+        "depth": "Applied competency",
+        "adoptionCondition": "Caso delimitado con resultados trazables y una brecha o competencia distinta.",
+        "strategicException": null
+      }
     },
     {
       "id": "TECH-026",
@@ -1765,7 +1890,12 @@
         "cost": 4,
         "maintainability": 4
       },
-      "weighted": 2.4
+      "weighted": 2.4,
+      "strategy": {
+        "depth": null,
+        "adoptionCondition": "Reabrir solo si se confirma un caso distinto, con costo y mantenimiento justificados.",
+        "strategicException": null
+      }
     },
     {
       "id": "TECH-027",
@@ -1827,7 +1957,12 @@
         "cost": 4,
         "maintainability": 5
       },
-      "weighted": 4
+      "weighted": 4,
+      "strategy": {
+        "depth": "Deep implementation",
+        "adoptionCondition": "Evolucionar por riesgos con evidencia reproducible y compatibilidad con el contrato v2.",
+        "strategicException": null
+      }
     },
     {
       "id": "TECH-028",
@@ -1894,7 +2029,12 @@
         "cost": 3,
         "maintainability": 3
       },
-      "weighted": null
+      "weighted": null,
+      "strategy": {
+        "depth": null,
+        "adoptionCondition": "Reabrir solo si se confirma un caso distinto, con costo y mantenimiento justificados.",
+        "strategicException": null
+      }
     },
     {
       "id": "TECH-029",
@@ -1951,7 +2091,12 @@
         "cost": 2,
         "maintainability": 3
       },
-      "weighted": null
+      "weighted": null,
+      "strategy": {
+        "depth": null,
+        "adoptionCondition": "Reabrir solo si se confirma un caso distinto, con costo y mantenimiento justificados.",
+        "strategicException": null
+      }
     },
     {
       "id": "TECH-030",
@@ -2012,7 +2157,12 @@
         "cost": 4,
         "maintainability": 3
       },
-      "weighted": null
+      "weighted": null,
+      "strategy": {
+        "depth": "Applied competency",
+        "adoptionCondition": "Caso delimitado con resultados trazables y una brecha o competencia distinta.",
+        "strategicException": "La adopción o exploración propuesta responde al caso técnico y conserva UNKNOWN como evidencia de demanda."
+      }
     },
     {
       "id": "TECH-031",
@@ -2073,7 +2223,12 @@
         "cost": 3,
         "maintainability": 4
       },
-      "weighted": null
+      "weighted": null,
+      "strategy": {
+        "depth": "Applied competency",
+        "adoptionCondition": "Caso delimitado con resultados trazables y una brecha o competencia distinta.",
+        "strategicException": "La adopción o exploración propuesta responde al caso técnico y conserva UNKNOWN como evidencia de demanda."
+      }
     },
     {
       "id": "TECH-032",
@@ -2141,7 +2296,12 @@
         "cost": 4,
         "maintainability": 4
       },
-      "weighted": 4.3
+      "weighted": 4.3,
+      "strategy": {
+        "depth": "Deep implementation",
+        "adoptionCondition": "Evolucionar por riesgos con evidencia reproducible y compatibilidad con el contrato v2.",
+        "strategicException": null
+      }
     },
     {
       "id": "TECH-033",
@@ -2208,7 +2368,12 @@
         "cost": 2,
         "maintainability": 2
       },
-      "weighted": 2.65
+      "weighted": 2.65,
+      "strategy": {
+        "depth": null,
+        "adoptionCondition": "Reabrir solo si se confirma un caso distinto, con costo y mantenimiento justificados.",
+        "strategicException": null
+      }
     },
     {
       "id": "TECH-034",
@@ -2268,7 +2433,12 @@
         "cost": 2,
         "maintainability": 3
       },
-      "weighted": 2.15
+      "weighted": 2.15,
+      "strategy": {
+        "depth": null,
+        "adoptionCondition": "Reabrir solo si se confirma un caso distinto, con costo y mantenimiento justificados.",
+        "strategicException": null
+      }
     },
     {
       "id": "TECH-035",
@@ -2340,7 +2510,12 @@
         "cost": 4,
         "maintainability": 4
       },
-      "weighted": 4
+      "weighted": 4,
+      "strategy": {
+        "depth": "Deep implementation",
+        "adoptionCondition": "Evolucionar por riesgos con evidencia reproducible y compatibilidad con el contrato v2.",
+        "strategicException": null
+      }
     },
     {
       "id": "TECH-036",
@@ -2405,7 +2580,12 @@
         "cost": 2,
         "maintainability": 2
       },
-      "weighted": 2.45
+      "weighted": 2.45,
+      "strategy": {
+        "depth": null,
+        "adoptionCondition": "Reabrir solo si se confirma un caso distinto, con costo y mantenimiento justificados.",
+        "strategicException": null
+      }
     },
     {
       "id": "TECH-037",
@@ -2474,7 +2654,12 @@
         "cost": 1,
         "maintainability": 3
       },
-      "weighted": 3.3
+      "weighted": 3.3,
+      "strategy": {
+        "depth": null,
+        "adoptionCondition": "Reabrir solo si se confirma un caso distinto, con costo y mantenimiento justificados.",
+        "strategicException": null
+      }
     },
     {
       "id": "TECH-038",
@@ -2535,7 +2720,12 @@
         "cost": 1,
         "maintainability": 3
       },
-      "weighted": 2.05
+      "weighted": 2.05,
+      "strategy": {
+        "depth": null,
+        "adoptionCondition": "Reabrir solo si se confirma un caso distinto, con costo y mantenimiento justificados.",
+        "strategicException": null
+      }
     },
     {
       "id": "TECH-039",
@@ -2597,7 +2787,12 @@
         "cost": 1,
         "maintainability": 3
       },
-      "weighted": 2.35
+      "weighted": 2.35,
+      "strategy": {
+        "depth": null,
+        "adoptionCondition": "Reabrir solo si se confirma un caso distinto, con costo y mantenimiento justificados.",
+        "strategicException": null
+      }
     },
     {
       "id": "TECH-040",
@@ -2658,7 +2853,12 @@
         "cost": 4,
         "maintainability": 3
       },
-      "weighted": null
+      "weighted": null,
+      "strategy": {
+        "depth": "Technology exploration",
+        "adoptionCondition": "Experimento con hipótesis y criterio de salida antes de escalar.",
+        "strategicException": "La adopción o exploración propuesta responde al caso técnico y conserva UNKNOWN como evidencia de demanda."
+      }
     },
     {
       "id": "TECH-041",
@@ -2721,7 +2921,12 @@
         "cost": 4,
         "maintainability": 4
       },
-      "weighted": null
+      "weighted": null,
+      "strategy": {
+        "depth": "Technology exploration",
+        "adoptionCondition": "Experimento con hipótesis y criterio de salida antes de escalar.",
+        "strategicException": "La adopción o exploración propuesta responde al caso técnico y conserva UNKNOWN como evidencia de demanda."
+      }
     },
     {
       "id": "TECH-042",
@@ -2782,7 +2987,12 @@
         "cost": 4,
         "maintainability": 4
       },
-      "weighted": null
+      "weighted": null,
+      "strategy": {
+        "depth": "Technology exploration",
+        "adoptionCondition": "Experimento con hipótesis y criterio de salida antes de escalar.",
+        "strategicException": "La adopción o exploración propuesta responde al caso técnico y conserva UNKNOWN como evidencia de demanda."
+      }
     },
     {
       "id": "TECH-043",
@@ -2839,7 +3049,12 @@
         "cost": 1,
         "maintainability": 3
       },
-      "weighted": null
+      "weighted": null,
+      "strategy": {
+        "depth": null,
+        "adoptionCondition": "Reabrir solo si se confirma un caso distinto, con costo y mantenimiento justificados.",
+        "strategicException": null
+      }
     },
     {
       "id": "TECH-044",
@@ -2861,7 +3076,7 @@
       "credentialsAndCost": "Sin cuenta en PoC offline; modelos/hosting opcionales",
       "risks": "Semántica de replay y migraciones de estado; versiones fijadas",
       "decision": "INNOVATION",
-      "decisionRationale": "Candidato principal para PoC de grafo, no decisión definitiva",
+      "decisionRationale": "Candidato a PoC temprana en fase 06. El runtime JS/TypeScript o Python se decidirá mediante criterios simétricos.",
       "confidence": {
         "market": "MEDIA (muestra dirigida)",
         "technical": "ALTA para metadata oficial; compatibilidad aplicada pendiente"
@@ -2909,7 +3124,12 @@
         "cost": 4,
         "maintainability": 3
       },
-      "weighted": 4.2
+      "weighted": 4.2,
+      "strategy": {
+        "depth": "Technology exploration",
+        "adoptionCondition": "Mismo dataset, proveedor simulado, grafo, recuperación, permisos y evidencia bajo ambos runtimes.",
+        "strategicException": null
+      }
     },
     {
       "id": "TECH-045",
@@ -2974,7 +3194,12 @@
         "cost": 3,
         "maintainability": 3
       },
-      "weighted": null
+      "weighted": null,
+      "strategy": {
+        "depth": null,
+        "adoptionCondition": "Reabrir solo si se confirma un caso distinto, con costo y mantenimiento justificados.",
+        "strategicException": null
+      }
     },
     {
       "id": "TECH-046",
@@ -3039,7 +3264,12 @@
         "cost": 3,
         "maintainability": 3
       },
-      "weighted": 3.05
+      "weighted": 3.05,
+      "strategy": {
+        "depth": null,
+        "adoptionCondition": "Reabrir solo si se confirma un caso distinto, con costo y mantenimiento justificados.",
+        "strategicException": null
+      }
     },
     {
       "id": "TECH-047",
@@ -3104,7 +3334,12 @@
         "cost": 3,
         "maintainability": 2
       },
-      "weighted": null
+      "weighted": null,
+      "strategy": {
+        "depth": null,
+        "adoptionCondition": "Revisar la decisión solo ante nueva evidencia o un cambio de restricciones.",
+        "strategicException": null
+      }
     },
     {
       "id": "TECH-048",
@@ -3169,7 +3404,12 @@
         "cost": 2,
         "maintainability": 3
       },
-      "weighted": 2.7
+      "weighted": 2.7,
+      "strategy": {
+        "depth": null,
+        "adoptionCondition": "Reabrir solo si se confirma un caso distinto, con costo y mantenimiento justificados.",
+        "strategicException": null
+      }
     },
     {
       "id": "TECH-049",
@@ -3233,7 +3473,12 @@
         "cost": 4,
         "maintainability": 3
       },
-      "weighted": 3.45
+      "weighted": 3.45,
+      "strategy": {
+        "depth": "Technology exploration",
+        "adoptionCondition": "Experimento con hipótesis y criterio de salida antes de escalar.",
+        "strategicException": null
+      }
     },
     {
       "id": "TECH-050",
@@ -3297,7 +3542,12 @@
         "cost": 3,
         "maintainability": 3
       },
-      "weighted": 3.05
+      "weighted": 3.05,
+      "strategy": {
+        "depth": null,
+        "adoptionCondition": "Reabrir solo si se confirma un caso distinto, con costo y mantenimiento justificados.",
+        "strategicException": null
+      }
     },
     {
       "id": "TECH-051",
@@ -3361,7 +3611,12 @@
         "cost": 3,
         "maintainability": 3
       },
-      "weighted": 3.05
+      "weighted": 3.05,
+      "strategy": {
+        "depth": null,
+        "adoptionCondition": "Reabrir solo si se confirma un caso distinto, con costo y mantenimiento justificados.",
+        "strategicException": null
+      }
     },
     {
       "id": "TECH-052",
@@ -3422,7 +3677,12 @@
         "cost": 4,
         "maintainability": 3
       },
-      "weighted": null
+      "weighted": null,
+      "strategy": {
+        "depth": null,
+        "adoptionCondition": "Reabrir solo si se confirma un caso distinto, con costo y mantenimiento justificados.",
+        "strategicException": null
+      }
     },
     {
       "id": "TECH-053",
@@ -3483,7 +3743,12 @@
         "cost": 5,
         "maintainability": 4
       },
-      "weighted": null
+      "weighted": null,
+      "strategy": {
+        "depth": "Deep implementation",
+        "adoptionCondition": "Evolucionar por riesgos con evidencia reproducible y compatibilidad con el contrato v2.",
+        "strategicException": "La adopción o exploración propuesta responde al caso técnico y conserva UNKNOWN como evidencia de demanda."
+      }
     },
     {
       "id": "TECH-054",
@@ -3540,7 +3805,12 @@
         "cost": 5,
         "maintainability": 4
       },
-      "weighted": null
+      "weighted": null,
+      "strategy": {
+        "depth": "Technology exploration",
+        "adoptionCondition": "Experimento con hipótesis y criterio de salida antes de escalar.",
+        "strategicException": "La adopción o exploración propuesta responde al caso técnico y conserva UNKNOWN como evidencia de demanda."
+      }
     },
     {
       "id": "TECH-055",
@@ -3603,7 +3873,12 @@
         "cost": 5,
         "maintainability": 4
       },
-      "weighted": null
+      "weighted": null,
+      "strategy": {
+        "depth": "Deep implementation",
+        "adoptionCondition": "Evolucionar por riesgos con evidencia reproducible y compatibilidad con el contrato v2.",
+        "strategicException": "La adopción o exploración propuesta responde al caso técnico y conserva UNKNOWN como evidencia de demanda."
+      }
     },
     {
       "id": "TECH-056",
@@ -3664,7 +3939,12 @@
         "cost": 1,
         "maintainability": 3
       },
-      "weighted": 2.05
+      "weighted": 2.05,
+      "strategy": {
+        "depth": null,
+        "adoptionCondition": "Reabrir solo si se confirma un caso distinto, con costo y mantenimiento justificados.",
+        "strategicException": null
+      }
     },
     {
       "id": "TECH-057",
@@ -3726,7 +4006,5110 @@
         "cost": 1,
         "maintainability": 3
       },
-      "weighted": 2.15
+      "weighted": 2.15,
+      "strategy": {
+        "depth": null,
+        "adoptionCondition": "Revisar la decisión solo ante nueva evidencia o un cambio de restricciones.",
+        "strategicException": null
+      }
     }
-  ]
+  ],
+  "segmentedMarket": {
+    "total": {
+      "n": 41,
+      "technologies": {
+        "ADK": {
+          "any": 1,
+          "relativePercent": 2.44,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "Agent security testing": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "AgentOps": {
+          "any": 1,
+          "relativePercent": 2.44,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "Allure": {
+          "any": 1,
+          "relativePercent": 2.44,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 1
+        },
+        "Amazon Bedrock": {
+          "any": 2,
+          "relativePercent": 4.88,
+          "required": 2,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "APICA": {
+          "any": 1,
+          "relativePercent": 2.44,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "AppDynamics": {
+          "any": 1,
+          "relativePercent": 2.44,
+          "required": 1,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Appium": {
+          "any": 7,
+          "relativePercent": 17.07,
+          "required": 2,
+          "alternative": 2,
+          "preferred": 3,
+          "context": 0
+        },
+        "ArgoCD": {
+          "any": 1,
+          "relativePercent": 2.44,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "AutoGen": {
+          "any": 2,
+          "relativePercent": 4.88,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 1,
+          "context": 0
+        },
+        "AWS": {
+          "any": 11,
+          "relativePercent": 26.83,
+          "required": 3,
+          "alternative": 3,
+          "preferred": 5,
+          "context": 0
+        },
+        "axe-core": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Azure": {
+          "any": 4,
+          "relativePercent": 9.76,
+          "required": 0,
+          "alternative": 2,
+          "preferred": 2,
+          "context": 0
+        },
+        "Azure DevOps": {
+          "any": 2,
+          "relativePercent": 4.88,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 2,
+          "context": 0
+        },
+        "BigQuery": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "BlazeMeter": {
+          "any": 1,
+          "relativePercent": 2.44,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "Braintrust": {
+          "any": 1,
+          "relativePercent": 2.44,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 1,
+          "context": 0
+        },
+        "BrowserStack": {
+          "any": 3,
+          "relativePercent": 7.32,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 2,
+          "context": 0
+        },
+        "C#": {
+          "any": 3,
+          "relativePercent": 7.32,
+          "required": 1,
+          "alternative": 1,
+          "preferred": 1,
+          "context": 0
+        },
+        "Charles Proxy": {
+          "any": 1,
+          "relativePercent": 2.44,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "Claude Code": {
+          "any": 5,
+          "relativePercent": 12.2,
+          "required": 0,
+          "alternative": 4,
+          "preferred": 0,
+          "context": 1
+        },
+        "CloudWatch": {
+          "any": 1,
+          "relativePercent": 2.44,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 1,
+          "context": 0
+        },
+        "Code Inspector": {
+          "any": 1,
+          "relativePercent": 2.44,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "CrewAI": {
+          "any": 3,
+          "relativePercent": 7.32,
+          "required": 0,
+          "alternative": 2,
+          "preferred": 1,
+          "context": 0
+        },
+        "Cucumber": {
+          "any": 1,
+          "relativePercent": 2.44,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 1,
+          "context": 0
+        },
+        "Cursor": {
+          "any": 4,
+          "relativePercent": 9.76,
+          "required": 0,
+          "alternative": 4,
+          "preferred": 0,
+          "context": 0
+        },
+        "Cypress": {
+          "any": 13,
+          "relativePercent": 31.71,
+          "required": 1,
+          "alternative": 12,
+          "preferred": 0,
+          "context": 0
+        },
+        "Datadog": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Daytona": {
+          "any": 1,
+          "relativePercent": 2.44,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 1
+        },
+        "DB2": {
+          "any": 1,
+          "relativePercent": 2.44,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 1,
+          "context": 0
+        },
+        "DeepEval": {
+          "any": 2,
+          "relativePercent": 4.88,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 1,
+          "context": 0
+        },
+        "Django": {
+          "any": 1,
+          "relativePercent": 2.44,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "Docker": {
+          "any": 6,
+          "relativePercent": 14.63,
+          "required": 3,
+          "alternative": 1,
+          "preferred": 1,
+          "context": 2
+        },
+        "DSPy": {
+          "any": 1,
+          "relativePercent": 2.44,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 1,
+          "context": 0
+        },
+        "E2B": {
+          "any": 1,
+          "relativePercent": 2.44,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 1
+        },
+        "FastAPI": {
+          "any": 1,
+          "relativePercent": 2.44,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "Flutter": {
+          "any": 1,
+          "relativePercent": 2.44,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 1,
+          "context": 0
+        },
+        "Gatling": {
+          "any": 1,
+          "relativePercent": 2.44,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 1
+        },
+        "Git": {
+          "any": 2,
+          "relativePercent": 4.88,
+          "required": 1,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 1
+        },
+        "GitHub Actions": {
+          "any": 10,
+          "relativePercent": 24.39,
+          "required": 1,
+          "alternative": 4,
+          "preferred": 4,
+          "context": 2
+        },
+        "GitHub Copilot": {
+          "any": 4,
+          "relativePercent": 9.76,
+          "required": 0,
+          "alternative": 3,
+          "preferred": 0,
+          "context": 1
+        },
+        "GitLab CI": {
+          "any": 2,
+          "relativePercent": 4.88,
+          "required": 1,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "Go": {
+          "any": 1,
+          "relativePercent": 2.44,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 1,
+          "context": 0
+        },
+        "Google Cloud": {
+          "any": 3,
+          "relativePercent": 7.32,
+          "required": 0,
+          "alternative": 2,
+          "preferred": 1,
+          "context": 0
+        },
+        "Grafana": {
+          "any": 1,
+          "relativePercent": 2.44,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "Honeycomb": {
+          "any": 1,
+          "relativePercent": 2.44,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "Insomnia": {
+          "any": 1,
+          "relativePercent": 2.44,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "ISTQB": {
+          "any": 1,
+          "relativePercent": 2.44,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 1,
+          "context": 0
+        },
+        "Java": {
+          "any": 8,
+          "relativePercent": 19.51,
+          "required": 1,
+          "alternative": 5,
+          "preferred": 1,
+          "context": 1
+        },
+        "JavaScript": {
+          "any": 11,
+          "relativePercent": 26.83,
+          "required": 1,
+          "alternative": 10,
+          "preferred": 0,
+          "context": 0
+        },
+        "Jenkins": {
+          "any": 5,
+          "relativePercent": 12.2,
+          "required": 0,
+          "alternative": 3,
+          "preferred": 2,
+          "context": 0
+        },
+        "Jest": {
+          "any": 2,
+          "relativePercent": 4.88,
+          "required": 1,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "Jira": {
+          "any": 3,
+          "relativePercent": 7.32,
+          "required": 0,
+          "alternative": 3,
+          "preferred": 0,
+          "context": 0
+        },
+        "JMeter": {
+          "any": 10,
+          "relativePercent": 24.39,
+          "required": 2,
+          "alternative": 3,
+          "preferred": 5,
+          "context": 0
+        },
+        "JUnit": {
+          "any": 2,
+          "relativePercent": 4.88,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 1,
+          "context": 0
+        },
+        "k6": {
+          "any": 4,
+          "relativePercent": 9.76,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 4,
+          "context": 0
+        },
+        "Kibana": {
+          "any": 1,
+          "relativePercent": 2.44,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "Kubernetes": {
+          "any": 3,
+          "relativePercent": 7.32,
+          "required": 0,
+          "alternative": 2,
+          "preferred": 0,
+          "context": 1
+        },
+        "LangChain": {
+          "any": 4,
+          "relativePercent": 9.76,
+          "required": 0,
+          "alternative": 3,
+          "preferred": 1,
+          "context": 0
+        },
+        "LangGraph": {
+          "any": 4,
+          "relativePercent": 9.76,
+          "required": 0,
+          "alternative": 3,
+          "preferred": 1,
+          "context": 0
+        },
+        "LangSmith": {
+          "any": 3,
+          "relativePercent": 7.32,
+          "required": 0,
+          "alternative": 2,
+          "preferred": 2,
+          "context": 0
+        },
+        "Langtrace": {
+          "any": 1,
+          "relativePercent": 2.44,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "Lighthouse": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Linux": {
+          "any": 1,
+          "relativePercent": 2.44,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 1
+        },
+        "LlamaIndex": {
+          "any": 2,
+          "relativePercent": 4.88,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 1,
+          "context": 0
+        },
+        "LLM": {
+          "any": 1,
+          "relativePercent": 2.44,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 1
+        },
+        "LoadRunner": {
+          "any": 3,
+          "relativePercent": 7.32,
+          "required": 0,
+          "alternative": 2,
+          "preferred": 1,
+          "context": 0
+        },
+        "Locust": {
+          "any": 1,
+          "relativePercent": 2.44,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 1,
+          "context": 0
+        },
+        "Maestro": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Maven": {
+          "any": 1,
+          "relativePercent": 2.44,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 1
+        },
+        "MCP": {
+          "any": 4,
+          "relativePercent": 9.76,
+          "required": 2,
+          "alternative": 1,
+          "preferred": 1,
+          "context": 0
+        },
+        "MLflow": {
+          "any": 1,
+          "relativePercent": 2.44,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "Modal": {
+          "any": 1,
+          "relativePercent": 2.44,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 1
+        },
+        "MongoDB": {
+          "any": 1,
+          "relativePercent": 2.44,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "NeoLoad": {
+          "any": 1,
+          "relativePercent": 2.44,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "Newman": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Node.js": {
+          "any": 2,
+          "relativePercent": 4.88,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 1,
+          "context": 0
+        },
+        "NoSQL": {
+          "any": 1,
+          "relativePercent": 2.44,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "OkHttp": {
+          "any": 1,
+          "relativePercent": 2.44,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 1
+        },
+        "OpenAI Agents SDK": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "OpenTelemetry": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Oracle Database": {
+          "any": 1,
+          "relativePercent": 2.44,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "OWASP ZAP": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Pact": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "PHP": {
+          "any": 1,
+          "relativePercent": 2.44,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 1,
+          "context": 0
+        },
+        "Playwright": {
+          "any": 20,
+          "relativePercent": 48.78,
+          "required": 6,
+          "alternative": 14,
+          "preferred": 2,
+          "context": 0
+        },
+        "Playwright API": {
+          "any": 3,
+          "relativePercent": 7.32,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 2
+        },
+        "PostgreSQL": {
+          "any": 4,
+          "relativePercent": 9.76,
+          "required": 0,
+          "alternative": 2,
+          "preferred": 0,
+          "context": 2
+        },
+        "Postman": {
+          "any": 13,
+          "relativePercent": 31.71,
+          "required": 1,
+          "alternative": 8,
+          "preferred": 3,
+          "context": 1
+        },
+        "Prometheus": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Promptfoo": {
+          "any": 2,
+          "relativePercent": 4.88,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 2,
+          "context": 0
+        },
+        "Protractor": {
+          "any": 1,
+          "relativePercent": 2.44,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 1
+        },
+        "Pytest": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Python": {
+          "any": 17,
+          "relativePercent": 41.46,
+          "required": 7,
+          "alternative": 6,
+          "preferred": 4,
+          "context": 0
+        },
+        "Qase": {
+          "any": 2,
+          "relativePercent": 4.88,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 1
+        },
+        "RAG": {
+          "any": 2,
+          "relativePercent": 4.88,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 2
+        },
+        "Ragas": {
+          "any": 2,
+          "relativePercent": 4.88,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 1,
+          "context": 0
+        },
+        "React": {
+          "any": 1,
+          "relativePercent": 2.44,
+          "required": 1,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "React Native": {
+          "any": 1,
+          "relativePercent": 2.44,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 1,
+          "context": 0
+        },
+        "ReadyAPI": {
+          "any": 1,
+          "relativePercent": 2.44,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 1
+        },
+        "REST Assured": {
+          "any": 8,
+          "relativePercent": 19.51,
+          "required": 0,
+          "alternative": 4,
+          "preferred": 3,
+          "context": 1
+        },
+        "Ruby": {
+          "any": 1,
+          "relativePercent": 2.44,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 1,
+          "context": 0
+        },
+        "SAFe": {
+          "any": 1,
+          "relativePercent": 2.44,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 1,
+          "context": 0
+        },
+        "Scala": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Selenium": {
+          "any": 15,
+          "relativePercent": 36.59,
+          "required": 3,
+          "alternative": 12,
+          "preferred": 0,
+          "context": 0
+        },
+        "Semantic Kernel": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "SonarQube": {
+          "any": 1,
+          "relativePercent": 2.44,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "Spring Boot": {
+          "any": 1,
+          "relativePercent": 2.44,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 1
+        },
+        "SQL": {
+          "any": 12,
+          "relativePercent": 29.27,
+          "required": 10,
+          "alternative": 0,
+          "preferred": 1,
+          "context": 2
+        },
+        "SQL Server": {
+          "any": 1,
+          "relativePercent": 2.44,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "SumoLogic": {
+          "any": 1,
+          "relativePercent": 2.44,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 1
+        },
+        "Swagger": {
+          "any": 1,
+          "relativePercent": 2.44,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "Terraform": {
+          "any": 1,
+          "relativePercent": 2.44,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 1
+        },
+        "Testcontainers": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "TestNG": {
+          "any": 3,
+          "relativePercent": 7.32,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 1,
+          "context": 1
+        },
+        "TestRail": {
+          "any": 4,
+          "relativePercent": 9.76,
+          "required": 0,
+          "alternative": 3,
+          "preferred": 1,
+          "context": 0
+        },
+        "TruLens": {
+          "any": 1,
+          "relativePercent": 2.44,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 1,
+          "context": 0
+        },
+        "TypeScript": {
+          "any": 18,
+          "relativePercent": 43.9,
+          "required": 6,
+          "alternative": 9,
+          "preferred": 3,
+          "context": 0
+        },
+        "UFT": {
+          "any": 1,
+          "relativePercent": 2.44,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "UiAutomator2": {
+          "any": 1,
+          "relativePercent": 2.44,
+          "required": 1,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Virtualize": {
+          "any": 1,
+          "relativePercent": 2.44,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "Vitest": {
+          "any": 2,
+          "relativePercent": 4.88,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 2
+        },
+        "WebdriverIO": {
+          "any": 2,
+          "relativePercent": 4.88,
+          "required": 0,
+          "alternative": 2,
+          "preferred": 0,
+          "context": 0
+        },
+        "XCUITest": {
+          "any": 1,
+          "relativePercent": 2.44,
+          "required": 1,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Xray": {
+          "any": 3,
+          "relativePercent": 7.32,
+          "required": 0,
+          "alternative": 2,
+          "preferred": 1,
+          "context": 0
+        },
+        "Zephyr": {
+          "any": 2,
+          "relativePercent": 4.88,
+          "required": 0,
+          "alternative": 2,
+          "preferred": 0,
+          "context": 0
+        }
+      }
+    },
+    "recent90": {
+      "n": 23,
+      "technologies": {
+        "ADK": {
+          "any": 1,
+          "relativePercent": 4.35,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "Agent security testing": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "AgentOps": {
+          "any": 1,
+          "relativePercent": 4.35,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "Allure": {
+          "any": 1,
+          "relativePercent": 4.35,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 1
+        },
+        "Amazon Bedrock": {
+          "any": 2,
+          "relativePercent": 8.7,
+          "required": 2,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "APICA": {
+          "any": 1,
+          "relativePercent": 4.35,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "AppDynamics": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Appium": {
+          "any": 6,
+          "relativePercent": 26.09,
+          "required": 2,
+          "alternative": 1,
+          "preferred": 3,
+          "context": 0
+        },
+        "ArgoCD": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "AutoGen": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "AWS": {
+          "any": 7,
+          "relativePercent": 30.43,
+          "required": 2,
+          "alternative": 0,
+          "preferred": 5,
+          "context": 0
+        },
+        "axe-core": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Azure": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Azure DevOps": {
+          "any": 2,
+          "relativePercent": 8.7,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 2,
+          "context": 0
+        },
+        "BigQuery": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "BlazeMeter": {
+          "any": 1,
+          "relativePercent": 4.35,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "Braintrust": {
+          "any": 1,
+          "relativePercent": 4.35,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 1,
+          "context": 0
+        },
+        "BrowserStack": {
+          "any": 2,
+          "relativePercent": 8.7,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 2,
+          "context": 0
+        },
+        "C#": {
+          "any": 2,
+          "relativePercent": 8.7,
+          "required": 1,
+          "alternative": 0,
+          "preferred": 1,
+          "context": 0
+        },
+        "Charles Proxy": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Claude Code": {
+          "any": 4,
+          "relativePercent": 17.39,
+          "required": 0,
+          "alternative": 4,
+          "preferred": 0,
+          "context": 0
+        },
+        "CloudWatch": {
+          "any": 1,
+          "relativePercent": 4.35,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 1,
+          "context": 0
+        },
+        "Code Inspector": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "CrewAI": {
+          "any": 1,
+          "relativePercent": 4.35,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "Cucumber": {
+          "any": 1,
+          "relativePercent": 4.35,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 1,
+          "context": 0
+        },
+        "Cursor": {
+          "any": 4,
+          "relativePercent": 17.39,
+          "required": 0,
+          "alternative": 4,
+          "preferred": 0,
+          "context": 0
+        },
+        "Cypress": {
+          "any": 6,
+          "relativePercent": 26.09,
+          "required": 0,
+          "alternative": 6,
+          "preferred": 0,
+          "context": 0
+        },
+        "Datadog": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Daytona": {
+          "any": 1,
+          "relativePercent": 4.35,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 1
+        },
+        "DB2": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "DeepEval": {
+          "any": 2,
+          "relativePercent": 8.7,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 1,
+          "context": 0
+        },
+        "Django": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Docker": {
+          "any": 3,
+          "relativePercent": 13.04,
+          "required": 1,
+          "alternative": 1,
+          "preferred": 1,
+          "context": 0
+        },
+        "DSPy": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "E2B": {
+          "any": 1,
+          "relativePercent": 4.35,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 1
+        },
+        "FastAPI": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Flutter": {
+          "any": 1,
+          "relativePercent": 4.35,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 1,
+          "context": 0
+        },
+        "Gatling": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Git": {
+          "any": 1,
+          "relativePercent": 4.35,
+          "required": 1,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "GitHub Actions": {
+          "any": 8,
+          "relativePercent": 34.78,
+          "required": 1,
+          "alternative": 3,
+          "preferred": 3,
+          "context": 2
+        },
+        "GitHub Copilot": {
+          "any": 3,
+          "relativePercent": 13.04,
+          "required": 0,
+          "alternative": 3,
+          "preferred": 0,
+          "context": 0
+        },
+        "GitLab CI": {
+          "any": 1,
+          "relativePercent": 4.35,
+          "required": 1,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Go": {
+          "any": 1,
+          "relativePercent": 4.35,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 1,
+          "context": 0
+        },
+        "Google Cloud": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Grafana": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Honeycomb": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Insomnia": {
+          "any": 1,
+          "relativePercent": 4.35,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "ISTQB": {
+          "any": 1,
+          "relativePercent": 4.35,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 1,
+          "context": 0
+        },
+        "Java": {
+          "any": 3,
+          "relativePercent": 13.04,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 1,
+          "context": 1
+        },
+        "JavaScript": {
+          "any": 4,
+          "relativePercent": 17.39,
+          "required": 0,
+          "alternative": 4,
+          "preferred": 0,
+          "context": 0
+        },
+        "Jenkins": {
+          "any": 1,
+          "relativePercent": 4.35,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 1,
+          "context": 0
+        },
+        "Jest": {
+          "any": 1,
+          "relativePercent": 4.35,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "Jira": {
+          "any": 2,
+          "relativePercent": 8.7,
+          "required": 0,
+          "alternative": 2,
+          "preferred": 0,
+          "context": 0
+        },
+        "JMeter": {
+          "any": 3,
+          "relativePercent": 13.04,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 2,
+          "context": 0
+        },
+        "JUnit": {
+          "any": 1,
+          "relativePercent": 4.35,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 1,
+          "context": 0
+        },
+        "k6": {
+          "any": 2,
+          "relativePercent": 8.7,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 2,
+          "context": 0
+        },
+        "Kibana": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Kubernetes": {
+          "any": 1,
+          "relativePercent": 4.35,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "LangChain": {
+          "any": 2,
+          "relativePercent": 8.7,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 1,
+          "context": 0
+        },
+        "LangGraph": {
+          "any": 2,
+          "relativePercent": 8.7,
+          "required": 0,
+          "alternative": 2,
+          "preferred": 0,
+          "context": 0
+        },
+        "LangSmith": {
+          "any": 3,
+          "relativePercent": 13.04,
+          "required": 0,
+          "alternative": 2,
+          "preferred": 2,
+          "context": 0
+        },
+        "Langtrace": {
+          "any": 1,
+          "relativePercent": 4.35,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "Lighthouse": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Linux": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "LlamaIndex": {
+          "any": 1,
+          "relativePercent": 4.35,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 1,
+          "context": 0
+        },
+        "LLM": {
+          "any": 1,
+          "relativePercent": 4.35,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 1
+        },
+        "LoadRunner": {
+          "any": 1,
+          "relativePercent": 4.35,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "Locust": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Maestro": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Maven": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "MCP": {
+          "any": 2,
+          "relativePercent": 8.7,
+          "required": 1,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "MLflow": {
+          "any": 1,
+          "relativePercent": 4.35,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "Modal": {
+          "any": 1,
+          "relativePercent": 4.35,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 1
+        },
+        "MongoDB": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "NeoLoad": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Newman": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Node.js": {
+          "any": 1,
+          "relativePercent": 4.35,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 1,
+          "context": 0
+        },
+        "NoSQL": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "OkHttp": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "OpenAI Agents SDK": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "OpenTelemetry": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Oracle Database": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "OWASP ZAP": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Pact": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "PHP": {
+          "any": 1,
+          "relativePercent": 4.35,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 1,
+          "context": 0
+        },
+        "Playwright": {
+          "any": 13,
+          "relativePercent": 56.52,
+          "required": 5,
+          "alternative": 8,
+          "preferred": 2,
+          "context": 0
+        },
+        "Playwright API": {
+          "any": 3,
+          "relativePercent": 13.04,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 2
+        },
+        "PostgreSQL": {
+          "any": 3,
+          "relativePercent": 13.04,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 2
+        },
+        "Postman": {
+          "any": 5,
+          "relativePercent": 21.74,
+          "required": 0,
+          "alternative": 3,
+          "preferred": 2,
+          "context": 0
+        },
+        "Prometheus": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Promptfoo": {
+          "any": 2,
+          "relativePercent": 8.7,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 2,
+          "context": 0
+        },
+        "Protractor": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Pytest": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Python": {
+          "any": 10,
+          "relativePercent": 43.48,
+          "required": 5,
+          "alternative": 2,
+          "preferred": 3,
+          "context": 0
+        },
+        "Qase": {
+          "any": 1,
+          "relativePercent": 4.35,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 1
+        },
+        "RAG": {
+          "any": 1,
+          "relativePercent": 4.35,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 1
+        },
+        "Ragas": {
+          "any": 2,
+          "relativePercent": 8.7,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 1,
+          "context": 0
+        },
+        "React": {
+          "any": 1,
+          "relativePercent": 4.35,
+          "required": 1,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "React Native": {
+          "any": 1,
+          "relativePercent": 4.35,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 1,
+          "context": 0
+        },
+        "ReadyAPI": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "REST Assured": {
+          "any": 3,
+          "relativePercent": 13.04,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 2,
+          "context": 0
+        },
+        "Ruby": {
+          "any": 1,
+          "relativePercent": 4.35,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 1,
+          "context": 0
+        },
+        "SAFe": {
+          "any": 1,
+          "relativePercent": 4.35,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 1,
+          "context": 0
+        },
+        "Scala": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Selenium": {
+          "any": 7,
+          "relativePercent": 30.43,
+          "required": 2,
+          "alternative": 5,
+          "preferred": 0,
+          "context": 0
+        },
+        "Semantic Kernel": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "SonarQube": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Spring Boot": {
+          "any": 1,
+          "relativePercent": 4.35,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 1
+        },
+        "SQL": {
+          "any": 6,
+          "relativePercent": 26.09,
+          "required": 6,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 1
+        },
+        "SQL Server": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "SumoLogic": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Swagger": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Terraform": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Testcontainers": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "TestNG": {
+          "any": 1,
+          "relativePercent": 4.35,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 1,
+          "context": 0
+        },
+        "TestRail": {
+          "any": 2,
+          "relativePercent": 8.7,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 1,
+          "context": 0
+        },
+        "TruLens": {
+          "any": 1,
+          "relativePercent": 4.35,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 1,
+          "context": 0
+        },
+        "TypeScript": {
+          "any": 11,
+          "relativePercent": 47.83,
+          "required": 4,
+          "alternative": 4,
+          "preferred": 3,
+          "context": 0
+        },
+        "UFT": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "UiAutomator2": {
+          "any": 1,
+          "relativePercent": 4.35,
+          "required": 1,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Virtualize": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Vitest": {
+          "any": 2,
+          "relativePercent": 8.7,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 2
+        },
+        "WebdriverIO": {
+          "any": 2,
+          "relativePercent": 8.7,
+          "required": 0,
+          "alternative": 2,
+          "preferred": 0,
+          "context": 0
+        },
+        "XCUITest": {
+          "any": 1,
+          "relativePercent": 4.35,
+          "required": 1,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Xray": {
+          "any": 2,
+          "relativePercent": 8.7,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 1,
+          "context": 0
+        },
+        "Zephyr": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        }
+      }
+    },
+    "qaSdet": {
+      "n": 22,
+      "technologies": {
+        "ADK": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Agent security testing": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "AgentOps": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Allure": {
+          "any": 1,
+          "relativePercent": 4.55,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 1
+        },
+        "Amazon Bedrock": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "APICA": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "AppDynamics": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Appium": {
+          "any": 7,
+          "relativePercent": 31.82,
+          "required": 2,
+          "alternative": 2,
+          "preferred": 3,
+          "context": 0
+        },
+        "ArgoCD": {
+          "any": 1,
+          "relativePercent": 4.55,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "AutoGen": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "AWS": {
+          "any": 3,
+          "relativePercent": 13.64,
+          "required": 1,
+          "alternative": 0,
+          "preferred": 2,
+          "context": 0
+        },
+        "axe-core": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Azure": {
+          "any": 1,
+          "relativePercent": 4.55,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 1,
+          "context": 0
+        },
+        "Azure DevOps": {
+          "any": 1,
+          "relativePercent": 4.55,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 1,
+          "context": 0
+        },
+        "BigQuery": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "BlazeMeter": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Braintrust": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "BrowserStack": {
+          "any": 2,
+          "relativePercent": 9.09,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 2,
+          "context": 0
+        },
+        "C#": {
+          "any": 2,
+          "relativePercent": 9.09,
+          "required": 1,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "Charles Proxy": {
+          "any": 1,
+          "relativePercent": 4.55,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "Claude Code": {
+          "any": 3,
+          "relativePercent": 13.64,
+          "required": 0,
+          "alternative": 2,
+          "preferred": 0,
+          "context": 1
+        },
+        "CloudWatch": {
+          "any": 1,
+          "relativePercent": 4.55,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 1,
+          "context": 0
+        },
+        "Code Inspector": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "CrewAI": {
+          "any": 1,
+          "relativePercent": 4.55,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "Cucumber": {
+          "any": 1,
+          "relativePercent": 4.55,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 1,
+          "context": 0
+        },
+        "Cursor": {
+          "any": 2,
+          "relativePercent": 9.09,
+          "required": 0,
+          "alternative": 2,
+          "preferred": 0,
+          "context": 0
+        },
+        "Cypress": {
+          "any": 11,
+          "relativePercent": 50,
+          "required": 1,
+          "alternative": 10,
+          "preferred": 0,
+          "context": 0
+        },
+        "Datadog": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Daytona": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "DB2": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "DeepEval": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Django": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Docker": {
+          "any": 3,
+          "relativePercent": 13.64,
+          "required": 2,
+          "alternative": 0,
+          "preferred": 1,
+          "context": 1
+        },
+        "DSPy": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "E2B": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "FastAPI": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Flutter": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Gatling": {
+          "any": 1,
+          "relativePercent": 4.55,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 1
+        },
+        "Git": {
+          "any": 2,
+          "relativePercent": 9.09,
+          "required": 1,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 1
+        },
+        "GitHub Actions": {
+          "any": 9,
+          "relativePercent": 40.91,
+          "required": 1,
+          "alternative": 3,
+          "preferred": 4,
+          "context": 2
+        },
+        "GitHub Copilot": {
+          "any": 2,
+          "relativePercent": 9.09,
+          "required": 0,
+          "alternative": 2,
+          "preferred": 0,
+          "context": 0
+        },
+        "GitLab CI": {
+          "any": 2,
+          "relativePercent": 9.09,
+          "required": 1,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "Go": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Google Cloud": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Grafana": {
+          "any": 1,
+          "relativePercent": 4.55,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "Honeycomb": {
+          "any": 1,
+          "relativePercent": 4.55,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "Insomnia": {
+          "any": 1,
+          "relativePercent": 4.55,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "ISTQB": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Java": {
+          "any": 6,
+          "relativePercent": 27.27,
+          "required": 1,
+          "alternative": 4,
+          "preferred": 0,
+          "context": 1
+        },
+        "JavaScript": {
+          "any": 8,
+          "relativePercent": 36.36,
+          "required": 0,
+          "alternative": 8,
+          "preferred": 0,
+          "context": 0
+        },
+        "Jenkins": {
+          "any": 4,
+          "relativePercent": 18.18,
+          "required": 0,
+          "alternative": 2,
+          "preferred": 2,
+          "context": 0
+        },
+        "Jest": {
+          "any": 2,
+          "relativePercent": 9.09,
+          "required": 1,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "Jira": {
+          "any": 3,
+          "relativePercent": 13.64,
+          "required": 0,
+          "alternative": 3,
+          "preferred": 0,
+          "context": 0
+        },
+        "JMeter": {
+          "any": 6,
+          "relativePercent": 27.27,
+          "required": 1,
+          "alternative": 0,
+          "preferred": 5,
+          "context": 0
+        },
+        "JUnit": {
+          "any": 2,
+          "relativePercent": 9.09,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 1,
+          "context": 0
+        },
+        "k6": {
+          "any": 4,
+          "relativePercent": 18.18,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 4,
+          "context": 0
+        },
+        "Kibana": {
+          "any": 1,
+          "relativePercent": 4.55,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "Kubernetes": {
+          "any": 1,
+          "relativePercent": 4.55,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "LangChain": {
+          "any": 1,
+          "relativePercent": 4.55,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "LangGraph": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "LangSmith": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Langtrace": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Lighthouse": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Linux": {
+          "any": 1,
+          "relativePercent": 4.55,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 1
+        },
+        "LlamaIndex": {
+          "any": 1,
+          "relativePercent": 4.55,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "LLM": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "LoadRunner": {
+          "any": 1,
+          "relativePercent": 4.55,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 1,
+          "context": 0
+        },
+        "Locust": {
+          "any": 1,
+          "relativePercent": 4.55,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 1,
+          "context": 0
+        },
+        "Maestro": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Maven": {
+          "any": 1,
+          "relativePercent": 4.55,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 1
+        },
+        "MCP": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "MLflow": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Modal": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "MongoDB": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "NeoLoad": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Newman": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Node.js": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "NoSQL": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "OkHttp": {
+          "any": 1,
+          "relativePercent": 4.55,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 1
+        },
+        "OpenAI Agents SDK": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "OpenTelemetry": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Oracle Database": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "OWASP ZAP": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Pact": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "PHP": {
+          "any": 1,
+          "relativePercent": 4.55,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 1,
+          "context": 0
+        },
+        "Playwright": {
+          "any": 18,
+          "relativePercent": 81.82,
+          "required": 6,
+          "alternative": 12,
+          "preferred": 2,
+          "context": 0
+        },
+        "Playwright API": {
+          "any": 2,
+          "relativePercent": 9.09,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 2
+        },
+        "PostgreSQL": {
+          "any": 2,
+          "relativePercent": 9.09,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 2
+        },
+        "Postman": {
+          "any": 11,
+          "relativePercent": 50,
+          "required": 1,
+          "alternative": 7,
+          "preferred": 3,
+          "context": 0
+        },
+        "Prometheus": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Promptfoo": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Protractor": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Pytest": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Python": {
+          "any": 7,
+          "relativePercent": 31.82,
+          "required": 2,
+          "alternative": 4,
+          "preferred": 1,
+          "context": 0
+        },
+        "Qase": {
+          "any": 2,
+          "relativePercent": 9.09,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 1
+        },
+        "RAG": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Ragas": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "React": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "React Native": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "ReadyAPI": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "REST Assured": {
+          "any": 8,
+          "relativePercent": 36.36,
+          "required": 0,
+          "alternative": 4,
+          "preferred": 3,
+          "context": 1
+        },
+        "Ruby": {
+          "any": 1,
+          "relativePercent": 4.55,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 1,
+          "context": 0
+        },
+        "SAFe": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Scala": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Selenium": {
+          "any": 12,
+          "relativePercent": 54.55,
+          "required": 2,
+          "alternative": 10,
+          "preferred": 0,
+          "context": 0
+        },
+        "Semantic Kernel": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "SonarQube": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Spring Boot": {
+          "any": 1,
+          "relativePercent": 4.55,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 1
+        },
+        "SQL": {
+          "any": 9,
+          "relativePercent": 40.91,
+          "required": 7,
+          "alternative": 0,
+          "preferred": 1,
+          "context": 2
+        },
+        "SQL Server": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "SumoLogic": {
+          "any": 1,
+          "relativePercent": 4.55,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 1
+        },
+        "Swagger": {
+          "any": 1,
+          "relativePercent": 4.55,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "Terraform": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Testcontainers": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "TestNG": {
+          "any": 3,
+          "relativePercent": 13.64,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 1,
+          "context": 1
+        },
+        "TestRail": {
+          "any": 4,
+          "relativePercent": 18.18,
+          "required": 0,
+          "alternative": 3,
+          "preferred": 1,
+          "context": 0
+        },
+        "TruLens": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "TypeScript": {
+          "any": 12,
+          "relativePercent": 54.55,
+          "required": 4,
+          "alternative": 7,
+          "preferred": 1,
+          "context": 0
+        },
+        "UFT": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "UiAutomator2": {
+          "any": 1,
+          "relativePercent": 4.55,
+          "required": 1,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Virtualize": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Vitest": {
+          "any": 2,
+          "relativePercent": 9.09,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 2
+        },
+        "WebdriverIO": {
+          "any": 2,
+          "relativePercent": 9.09,
+          "required": 0,
+          "alternative": 2,
+          "preferred": 0,
+          "context": 0
+        },
+        "XCUITest": {
+          "any": 1,
+          "relativePercent": 4.55,
+          "required": 1,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Xray": {
+          "any": 3,
+          "relativePercent": 13.64,
+          "required": 0,
+          "alternative": 2,
+          "preferred": 1,
+          "context": 0
+        },
+        "Zephyr": {
+          "any": 2,
+          "relativePercent": 9.09,
+          "required": 0,
+          "alternative": 2,
+          "preferred": 0,
+          "context": 0
+        }
+      }
+    },
+    "aiHarness": {
+      "n": 15,
+      "technologies": {
+        "ADK": {
+          "any": 1,
+          "relativePercent": 6.67,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "Agent security testing": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "AgentOps": {
+          "any": 1,
+          "relativePercent": 6.67,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "Allure": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Amazon Bedrock": {
+          "any": 2,
+          "relativePercent": 13.33,
+          "required": 2,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "APICA": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "AppDynamics": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Appium": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "ArgoCD": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "AutoGen": {
+          "any": 2,
+          "relativePercent": 13.33,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 1,
+          "context": 0
+        },
+        "AWS": {
+          "any": 8,
+          "relativePercent": 53.33,
+          "required": 2,
+          "alternative": 3,
+          "preferred": 3,
+          "context": 0
+        },
+        "axe-core": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Azure": {
+          "any": 3,
+          "relativePercent": 20,
+          "required": 0,
+          "alternative": 2,
+          "preferred": 1,
+          "context": 0
+        },
+        "Azure DevOps": {
+          "any": 1,
+          "relativePercent": 6.67,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 1,
+          "context": 0
+        },
+        "BigQuery": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "BlazeMeter": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Braintrust": {
+          "any": 1,
+          "relativePercent": 6.67,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 1,
+          "context": 0
+        },
+        "BrowserStack": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "C#": {
+          "any": 1,
+          "relativePercent": 6.67,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 1,
+          "context": 0
+        },
+        "Charles Proxy": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Claude Code": {
+          "any": 2,
+          "relativePercent": 13.33,
+          "required": 0,
+          "alternative": 2,
+          "preferred": 0,
+          "context": 0
+        },
+        "CloudWatch": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Code Inspector": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "CrewAI": {
+          "any": 2,
+          "relativePercent": 13.33,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 1,
+          "context": 0
+        },
+        "Cucumber": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Cursor": {
+          "any": 2,
+          "relativePercent": 13.33,
+          "required": 0,
+          "alternative": 2,
+          "preferred": 0,
+          "context": 0
+        },
+        "Cypress": {
+          "any": 2,
+          "relativePercent": 13.33,
+          "required": 0,
+          "alternative": 2,
+          "preferred": 0,
+          "context": 0
+        },
+        "Datadog": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Daytona": {
+          "any": 1,
+          "relativePercent": 6.67,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 1
+        },
+        "DB2": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "DeepEval": {
+          "any": 2,
+          "relativePercent": 13.33,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 1,
+          "context": 0
+        },
+        "Django": {
+          "any": 1,
+          "relativePercent": 6.67,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "Docker": {
+          "any": 3,
+          "relativePercent": 20,
+          "required": 1,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 1
+        },
+        "DSPy": {
+          "any": 1,
+          "relativePercent": 6.67,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 1,
+          "context": 0
+        },
+        "E2B": {
+          "any": 1,
+          "relativePercent": 6.67,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 1
+        },
+        "FastAPI": {
+          "any": 1,
+          "relativePercent": 6.67,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "Flutter": {
+          "any": 1,
+          "relativePercent": 6.67,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 1,
+          "context": 0
+        },
+        "Gatling": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Git": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "GitHub Actions": {
+          "any": 1,
+          "relativePercent": 6.67,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "GitHub Copilot": {
+          "any": 1,
+          "relativePercent": 6.67,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "GitLab CI": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Go": {
+          "any": 1,
+          "relativePercent": 6.67,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 1,
+          "context": 0
+        },
+        "Google Cloud": {
+          "any": 3,
+          "relativePercent": 20,
+          "required": 0,
+          "alternative": 2,
+          "preferred": 1,
+          "context": 0
+        },
+        "Grafana": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Honeycomb": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Insomnia": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "ISTQB": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Java": {
+          "any": 2,
+          "relativePercent": 13.33,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 1,
+          "context": 0
+        },
+        "JavaScript": {
+          "any": 3,
+          "relativePercent": 20,
+          "required": 1,
+          "alternative": 2,
+          "preferred": 0,
+          "context": 0
+        },
+        "Jenkins": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Jest": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Jira": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "JMeter": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "JUnit": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "k6": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Kibana": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Kubernetes": {
+          "any": 2,
+          "relativePercent": 13.33,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 1
+        },
+        "LangChain": {
+          "any": 3,
+          "relativePercent": 20,
+          "required": 0,
+          "alternative": 2,
+          "preferred": 1,
+          "context": 0
+        },
+        "LangGraph": {
+          "any": 4,
+          "relativePercent": 26.67,
+          "required": 0,
+          "alternative": 3,
+          "preferred": 1,
+          "context": 0
+        },
+        "LangSmith": {
+          "any": 3,
+          "relativePercent": 20,
+          "required": 0,
+          "alternative": 2,
+          "preferred": 2,
+          "context": 0
+        },
+        "Langtrace": {
+          "any": 1,
+          "relativePercent": 6.67,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "Lighthouse": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Linux": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "LlamaIndex": {
+          "any": 1,
+          "relativePercent": 6.67,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 1,
+          "context": 0
+        },
+        "LLM": {
+          "any": 1,
+          "relativePercent": 6.67,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 1
+        },
+        "LoadRunner": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Locust": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Maestro": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Maven": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "MCP": {
+          "any": 4,
+          "relativePercent": 26.67,
+          "required": 2,
+          "alternative": 1,
+          "preferred": 1,
+          "context": 0
+        },
+        "MLflow": {
+          "any": 1,
+          "relativePercent": 6.67,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "Modal": {
+          "any": 1,
+          "relativePercent": 6.67,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 1
+        },
+        "MongoDB": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "NeoLoad": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Newman": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Node.js": {
+          "any": 2,
+          "relativePercent": 13.33,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 1,
+          "context": 0
+        },
+        "NoSQL": {
+          "any": 1,
+          "relativePercent": 6.67,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "OkHttp": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "OpenAI Agents SDK": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "OpenTelemetry": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Oracle Database": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "OWASP ZAP": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Pact": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "PHP": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Playwright": {
+          "any": 2,
+          "relativePercent": 13.33,
+          "required": 0,
+          "alternative": 2,
+          "preferred": 0,
+          "context": 0
+        },
+        "Playwright API": {
+          "any": 1,
+          "relativePercent": 6.67,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "PostgreSQL": {
+          "any": 2,
+          "relativePercent": 13.33,
+          "required": 0,
+          "alternative": 2,
+          "preferred": 0,
+          "context": 0
+        },
+        "Postman": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Prometheus": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Promptfoo": {
+          "any": 2,
+          "relativePercent": 13.33,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 2,
+          "context": 0
+        },
+        "Protractor": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Pytest": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Python": {
+          "any": 9,
+          "relativePercent": 60,
+          "required": 5,
+          "alternative": 2,
+          "preferred": 2,
+          "context": 0
+        },
+        "Qase": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "RAG": {
+          "any": 2,
+          "relativePercent": 13.33,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 2
+        },
+        "Ragas": {
+          "any": 2,
+          "relativePercent": 13.33,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 1,
+          "context": 0
+        },
+        "React": {
+          "any": 1,
+          "relativePercent": 6.67,
+          "required": 1,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "React Native": {
+          "any": 1,
+          "relativePercent": 6.67,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 1,
+          "context": 0
+        },
+        "ReadyAPI": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "REST Assured": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Ruby": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "SAFe": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Scala": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Selenium": {
+          "any": 1,
+          "relativePercent": 6.67,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "Semantic Kernel": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "SonarQube": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Spring Boot": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "SQL": {
+          "any": 1,
+          "relativePercent": 6.67,
+          "required": 1,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "SQL Server": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "SumoLogic": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Swagger": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Terraform": {
+          "any": 1,
+          "relativePercent": 6.67,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 1
+        },
+        "Testcontainers": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "TestNG": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "TestRail": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "TruLens": {
+          "any": 1,
+          "relativePercent": 6.67,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 1,
+          "context": 0
+        },
+        "TypeScript": {
+          "any": 6,
+          "relativePercent": 40,
+          "required": 2,
+          "alternative": 2,
+          "preferred": 2,
+          "context": 0
+        },
+        "UFT": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "UiAutomator2": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Virtualize": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Vitest": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "WebdriverIO": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "XCUITest": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Xray": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Zephyr": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        }
+      }
+    },
+    "performance": {
+      "n": 4,
+      "technologies": {
+        "ADK": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Agent security testing": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "AgentOps": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Allure": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Amazon Bedrock": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "APICA": {
+          "any": 1,
+          "relativePercent": 25,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "AppDynamics": {
+          "any": 1,
+          "relativePercent": 25,
+          "required": 1,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Appium": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "ArgoCD": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "AutoGen": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "AWS": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "axe-core": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Azure": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Azure DevOps": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "BigQuery": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "BlazeMeter": {
+          "any": 1,
+          "relativePercent": 25,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "Braintrust": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "BrowserStack": {
+          "any": 1,
+          "relativePercent": 25,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "C#": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Charles Proxy": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Claude Code": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "CloudWatch": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Code Inspector": {
+          "any": 1,
+          "relativePercent": 25,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "CrewAI": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Cucumber": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Cursor": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Cypress": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Datadog": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Daytona": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "DB2": {
+          "any": 1,
+          "relativePercent": 25,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 1,
+          "context": 0
+        },
+        "DeepEval": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Django": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Docker": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "DSPy": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "E2B": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "FastAPI": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Flutter": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Gatling": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Git": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "GitHub Actions": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "GitHub Copilot": {
+          "any": 1,
+          "relativePercent": 25,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 1
+        },
+        "GitLab CI": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Go": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Google Cloud": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Grafana": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Honeycomb": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Insomnia": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "ISTQB": {
+          "any": 1,
+          "relativePercent": 25,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 1,
+          "context": 0
+        },
+        "Java": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "JavaScript": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Jenkins": {
+          "any": 1,
+          "relativePercent": 25,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "Jest": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Jira": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "JMeter": {
+          "any": 4,
+          "relativePercent": 100,
+          "required": 1,
+          "alternative": 3,
+          "preferred": 0,
+          "context": 0
+        },
+        "JUnit": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "k6": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Kibana": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Kubernetes": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "LangChain": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "LangGraph": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "LangSmith": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Langtrace": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Lighthouse": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Linux": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "LlamaIndex": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "LLM": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "LoadRunner": {
+          "any": 2,
+          "relativePercent": 50,
+          "required": 0,
+          "alternative": 2,
+          "preferred": 0,
+          "context": 0
+        },
+        "Locust": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Maestro": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Maven": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "MCP": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "MLflow": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Modal": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "MongoDB": {
+          "any": 1,
+          "relativePercent": 25,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "NeoLoad": {
+          "any": 1,
+          "relativePercent": 25,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "Newman": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Node.js": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "NoSQL": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "OkHttp": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "OpenAI Agents SDK": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "OpenTelemetry": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Oracle Database": {
+          "any": 1,
+          "relativePercent": 25,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "OWASP ZAP": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Pact": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "PHP": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Playwright": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Playwright API": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "PostgreSQL": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Postman": {
+          "any": 2,
+          "relativePercent": 50,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 1
+        },
+        "Prometheus": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Promptfoo": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Protractor": {
+          "any": 1,
+          "relativePercent": 25,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 1
+        },
+        "Pytest": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Python": {
+          "any": 1,
+          "relativePercent": 25,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 1,
+          "context": 0
+        },
+        "Qase": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "RAG": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Ragas": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "React": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "React Native": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "ReadyAPI": {
+          "any": 1,
+          "relativePercent": 25,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 1
+        },
+        "REST Assured": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Ruby": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "SAFe": {
+          "any": 1,
+          "relativePercent": 25,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 1,
+          "context": 0
+        },
+        "Scala": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Selenium": {
+          "any": 2,
+          "relativePercent": 50,
+          "required": 1,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "Semantic Kernel": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "SonarQube": {
+          "any": 1,
+          "relativePercent": 25,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "Spring Boot": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "SQL": {
+          "any": 2,
+          "relativePercent": 50,
+          "required": 2,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "SQL Server": {
+          "any": 1,
+          "relativePercent": 25,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "SumoLogic": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Swagger": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Terraform": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Testcontainers": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "TestNG": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "TestRail": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "TruLens": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "TypeScript": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "UFT": {
+          "any": 1,
+          "relativePercent": 25,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "UiAutomator2": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Virtualize": {
+          "any": 1,
+          "relativePercent": 25,
+          "required": 0,
+          "alternative": 1,
+          "preferred": 0,
+          "context": 0
+        },
+        "Vitest": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "WebdriverIO": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "XCUITest": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Xray": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        },
+        "Zephyr": {
+          "any": 0,
+          "relativePercent": 0,
+          "required": 0,
+          "alternative": 0,
+          "preferred": 0,
+          "context": 0
+        }
+      }
+    }
+  },
+  "strategicCapabilities": [
+    {
+      "name": "SQL",
+      "decision": "CORE",
+      "depth": "Deep implementation",
+      "researchKey": "SQL",
+      "condition": "Reconciliar invariantes de reembolso con PostgreSQL aislado y SQL parametrizado."
+    },
+    {
+      "name": "Maven",
+      "decision": "MARKET-DRIVEN",
+      "depth": "Applied competency",
+      "researchKey": "Maven",
+      "condition": "Build local reproducible con JDK, plugins versionados y reportes JUnit. Se documenta fuera del scoring original."
+    }
+  ],
+  "strategicAlignment": {
+    "runtimeDecision": "PENDING",
+    "runtimeCandidates": [
+      "LangGraph.js con TypeScript",
+      "LangGraph con Python"
+    ],
+    "exploratoryPhase": "06",
+    "demandRule": "Se conservan los puntajes originales. Bajo la condición de dos publicadores calificados, los niveles evaluables son 2 a 5, y la clase teórica 1 no se asigna.",
+    "supplementalSources": {
+      "maven": "https://maven.apache.org/docs/history.html",
+      "newman": "https://learning.postman.com/docs/use/use-collections/collections-schemas",
+      "langGraphJsPersistence": "https://docs.langchain.com/oss/javascript/langgraph/persistence",
+      "langGraphPythonPersistence": "https://docs.langchain.com/oss/python/langgraph/persistence"
+    }
+  }
 }

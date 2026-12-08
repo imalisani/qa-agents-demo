@@ -73,6 +73,43 @@ La frecuencia total cuenta cada vacante una vez por tecnología en la unión de 
 
 Playwright y Selenium suelen compartir un conjunto de alternativas. En los 23 avisos con fecha reciente se observaron Playwright 13/23, TypeScript 11/23, Python 10/23, Selenium 7/23, Cypress 6/23, Java 3/23, JMeter 3/23, k6 2/23, LangGraph 2/23. La base de performance dedicado es pequeña. Las cifras favorecen Playwright/TS y justifican un caso acotado en Java, Python y JMeter, con los costos y oportunidades de reutilización explicados en la propuesta.
 
+## Segmentación de Entrega 02B
+
+Se reutilizó el dataset cerrado, con el mismo corte y las mismas codificaciones. Los grupos por familia son excluyentes y suman 41. La ventana reciente es un subconjunto transversal de 23 avisos fechados. Las celdas muestran **T/O/A/D/C**: menciones únicas totales, requisito individual, alternativa, deseable y contexto. Cada columna usa el denominador de su encabezado. T es la unión y las categorías pueden solaparse.
+
+| Tecnología | Total (41) | 90 días (23) | QA/SDET (22) | IA/eval/harness (15) | Performance (4) |
+| --- | --- | --- | --- | --- | --- |
+| Playwright | 20/6/14/2/0 | 13/5/8/2/0 | 18/6/12/2/0 | 2/0/2/0/0 | 0/0/0/0/0 |
+| TypeScript | 18/6/9/3/0 | 11/4/4/3/0 | 12/4/7/1/0 | 6/2/2/2/0 | 0/0/0/0/0 |
+| JavaScript | 11/1/10/0/0 | 4/0/4/0/0 | 8/0/8/0/0 | 3/1/2/0/0 | 0/0/0/0/0 |
+| Playwright API | 3/0/1/0/2 | 3/0/1/0/2 | 2/0/0/0/2 | 1/0/1/0/0 | 0/0/0/0/0 |
+| Selenium | 15/3/12/0/0 | 7/2/5/0/0 | 12/2/10/0/0 | 1/0/1/0/0 | 2/1/1/0/0 |
+| Cypress | 13/1/12/0/0 | 6/0/6/0/0 | 11/1/10/0/0 | 2/0/2/0/0 | 0/0/0/0/0 |
+| WebdriverIO | 2/0/2/0/0 | 2/0/2/0/0 | 2/0/2/0/0 | 0/0/0/0/0 | 0/0/0/0/0 |
+| Postman | 13/1/8/3/1 | 5/0/3/2/0 | 11/1/7/3/0 | 0/0/0/0/0 | 2/0/1/0/1 |
+| Newman | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 |
+| Java | 8/1/5/1/1 | 3/0/1/1/1 | 6/1/4/0/1 | 2/0/1/1/0 | 0/0/0/0/0 |
+| Maven | 1/0/0/0/1 | 0/0/0/0/0 | 1/0/0/0/1 | 0/0/0/0/0 | 0/0/0/0/0 |
+| JUnit | 2/0/1/1/0 | 1/0/0/1/0 | 2/0/1/1/0 | 0/0/0/0/0 | 0/0/0/0/0 |
+| REST Assured | 8/0/4/3/1 | 3/0/1/2/0 | 8/0/4/3/1 | 0/0/0/0/0 | 0/0/0/0/0 |
+| Python | 17/7/6/4/0 | 10/5/2/3/0 | 7/2/4/1/0 | 9/5/2/2/0 | 1/0/0/1/0 |
+| Pytest | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 |
+| Appium | 7/2/2/3/0 | 6/2/1/3/0 | 7/2/2/3/0 | 0/0/0/0/0 | 0/0/0/0/0 |
+| SQL | 12/10/0/1/2 | 6/6/0/0/1 | 9/7/0/1/2 | 1/1/0/0/0 | 2/2/0/0/0 |
+| PostgreSQL | 4/0/2/0/2 | 3/0/1/0/2 | 2/0/0/0/2 | 2/0/2/0/0 | 0/0/0/0/0 |
+| JMeter | 10/2/3/5/0 | 3/0/1/2/0 | 6/1/0/5/0 | 0/0/0/0/0 | 4/1/3/0/0 |
+| k6 | 4/0/0/4/0 | 2/0/0/2/0 | 4/0/0/4/0 | 0/0/0/0/0 | 0/0/0/0/0 |
+| Docker | 6/3/1/1/2 | 3/1/1/1/0 | 3/2/0/1/1 | 3/1/1/0/1 | 0/0/0/0/0 |
+| GitHub Actions | 10/1/4/4/2 | 8/1/3/3/2 | 9/1/3/4/2 | 1/0/1/0/0 | 0/0/0/0/0 |
+| Pact | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 |
+| Testcontainers | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 |
+| LangGraph | 4/0/3/1/0 | 2/0/2/0/0 | 0/0/0/0/0 | 4/0/3/1/0 | 0/0/0/0/0 |
+| Promptfoo | 2/0/1/2/0 | 2/0/1/2/0 | 0/0/0/0/0 | 2/0/1/2/0 | 0/0/0/0/0 |
+| Vitest | 2/0/1/0/2 | 2/0/1/0/2 | 2/0/1/0/2 | 0/0/0/0/0 | 0/0/0/0/0 |
+| Lighthouse | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 | 0/0/0/0/0 |
+
+La matriz JSON incluye el detalle y porcentajes por grupo de todas las tecnologías codificadas y de los candidatos evaluados. El denominador reciente excluye 7 avisos anteriores y 11 sin fecha verificable. Performance tiene solo cuatro casos. JMeter figura en los cuatro, con una exigencia individual y tres alternativas. k6 aparece como deseable en cuatro avisos de QA/SDET. WebdriverIO figura en dos avisos, ambos como alternativa en QA/SDET. La aplicación técnica de Newman conserva cero menciones propias. Las co-menciones de un aviso pueden reflejar opciones dentro del mismo requisito. [Segmentos completos](technology-matrix.json)
+
 ## Reproducción y límites
 
 `any(t) = Σ 1[t ∈ required ∪ flatten(requiredAlternatives) ∪ preferred ∪ roleContext]`. La frecuencia relativa es `any(t) / N × 100`. O, A, D y C se calculan sobre sus columnas por separado. Una co-mención cuenta si la unión contiene ambos términos. Para sensibilidad se filtran las fechas verificadas dentro de la ventana. Los denominadores son 41 y 23.

@@ -47,3 +47,14 @@ OOP y prompt engineering se consideran capacidades a investigar a mayor profundi
 | Recursos y confiabilidad de agentes | Aislar intentos y diagnosticar costo, latencia y falta de evidencia | Presupuesto por tarea, checklist de independencia y medidas correlacionadas por corrida | MI-023, MI-029, MI-040 |
 
 Los nombres de producto conservan sus conteos en la investigación de mercado. El mapa usa el riesgo y el criterio de aceptación como unidad de demostración.
+
+## Alineación de alcance
+
+| Competencia | Aplicación propuesta | Evidencia y límite |
+| --- | --- | --- |
+| Portabilidad en UI | Comparar un recorrido de Playwright con fixtures, interceptación y restauración de estado en Cypress. Explorar sincronización y diagnóstico de un escenario en WebdriverIO. | Mismo identificador lógico y expectativas comparables, con resultados por runner y una decisión de alcance. |
+| Portabilidad HTTP | Versionar una colección Postman v2.1 y ejecutar casos positivos y negativos con Newman local. | JSON/JUnit normalizados mediante un recibo separado. La señal de Postman corresponde a la muestra. Newman cubre ejecución CLI. |
+| Build JVM reproducible | Fijar JDK, Maven y plugins para la suite de contratos Java y sus fixtures. | Comando reproducible y test report verificable. Maven conserva su mención de contexto y carece de puntaje original. |
+| Evaluación y gobierno del harness | Comparar TypeScript y Python con el mismo dataset, mock LLM, políticas y criterios deterministas. | Reanudación, validación de contratos y evaluación independiente en fase 06. Los contratos se acuerdan en fases 03–04 y su evolución continúa en 13–17. |
+
+[Roadmap y condiciones de incorporación](PORTFOLIO_STACK_PROPOSAL.md) · [Frecuencias segmentadas](MARKET_RESEARCH.md#segmentación-de-entrega-02b)
