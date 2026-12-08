@@ -39,3 +39,9 @@ En fase 15, un evaluador semántico podrá registrar calidad explicativa, incert
 | Fase siguiente | Prerrequisito incompleto, contratos sin acuerdo o riesgo crítico pendiente. Registrar brecha y responsable. |
 
 Triage identifica fallos del producto, prueba, datos, entorno, infraestructura, evidencia o requisito. Se reporta defecto de producto solo con comportamiento esperado confirmado y evidencia de la desviación. Documentos y reportes preservan hechos observados, inferencias y propuestas por separado. [Amenazas](SECURITY_AND_THREAT_MODEL.md) · [Roadmap](ROADMAP.md)
+
+## Revisión de seguridad de entregas
+
+Registrar revisión de código sobre el SHA definitivo. Usar Codex Code Review cuando esté disponible. Exigir revisión especializada para cambios cuyo alcance lo amerite, incluidos ejecución, permisos, fronteras de confianza e integridad de evidencia. Si el servicio de revisión especializada elegido no está disponible, realizar una revisión alternativa independiente, con evidencia reproducible, alcance, controles ejecutados, herramientas, hallazgos, limitaciones y riesgos residuales. Registrar el mecanismo que efectivamente se ejecutó y vincular sus resultados al SHA aprobado.
+
+Un control obligatorio pendiente o un hallazgo crítico o alto abierto bloquea la integración. Documentar el cierre o tratamiento de hallazgos medios y bajos. La aceptación humana queda registrada para riesgos residuales y decisiones críticas. Los cambios posteriores deben revisarse sobre el nuevo SHA y los controles obligatorios requieren una resolución explícita antes de continuar.

@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "platforms": [
+    "ubuntu-24.04",
+    "windows-latest"
+  ],
+  "runtime": {
+    "typescript": "24.22.3",
+    "python": "3.14.10",
+    "java": "17.0.21.1"
+  },
+  "contracts": [
+    "workflow-state",
+    "agent-message",
+    "tool-invocation",
+    "execution-receipt",
+    "human-approval",
+    "evaluation-result"
+  ],
+  "contractCaseCount": 96,
+  "contractCases": {
+    "expiredApproval": "grant-expiry",
+    "simulatedMismatch": "simulated-mislabel"
+  },
+  "receiptGroups": {
+    "conformance": [
+      "OK",
+      "OK",
+      "OK"
+    ],
+    "operations": [
+      "OK",
+      "OK"
+    ],
+    "denials": [
+      "ATTEMPT_LIMIT",
+      "ENVIRONMENT",
+      "INPUT_INVALID",
+      "INPUT_INVALID",
+      "INPUT_LIMIT",
+      "PERMISSION",
+      "UNKNOWN_CAPABILITY"
+    ],
+    "resilience": [
+      "CANCELLED",
+      "EXIT",
+      "OUTPUT_LIMIT",
+      "TIMEOUT"
+    ],
+    "invalid-output": [
+      "OUTPUT_INVALID",
+      "OUTPUT_INVALID"
+    ]
+  },
+  "limits": {
+    "fileBytes": 262144,
+    "filesPerPlatform": 64,
+    "dirsPerPlatform": 12
+  },
+  "limitations": [
+    "Foundation receipts are unsigned. Run and attempt depend on the trusted CI artifact channel.",
+    "Receipt observations cannot establish OS-wide process cleanup or independently attest the runner.",
+    "Repeated INPUT_INVALID denials have no stable scenario ID in Foundation receipts. Their count is corroborated, their individual identity is unverified.",
+    "Approval expiry is evaluated on a local contract fixture. Human acceptance remains external."
+  ]
+}

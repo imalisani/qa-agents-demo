@@ -37,6 +37,8 @@
     "typecheck:foundation": "tsc -p foundation/tsconfig.json",
     "test:foundation": "node --test foundation/typescript/infrastructure.test.ts",
     "conformance:foundation": "node foundation/typescript/run-lab.ts",
+    "test:lab-quality": "node --test lab-quality/audit.test.mjs",
+    "audit:lab-quality": "node lab-quality/cli.mjs",
     "lint": "eslint .",
     "validate": "npm run lint && npm run typecheck && npm run test:evidence && npm run evidence:prepare && npm run test:unit && npm run test:functional && npm run test:integration && npm run test:security && cross-env REQUIRED_EVIDENCE=unit,functional,integration,security npm run evidence:generate"
   },
