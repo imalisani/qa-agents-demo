@@ -4,9 +4,10 @@ import { join } from 'node:path';
 import test from 'node:test';
 import { compare, type Language } from './compare.ts';
 import type { Corpus } from './conformance.ts';
-import { fingerprint } from './contracts.ts';
+import { compile, fingerprint, toolShapes } from './contracts.ts';
 import { LocalEvidence } from './evidence.ts';
-import { dispatch } from './registry.ts';
+import { dispatch, validateAdapterOutput } from './registry.ts';
+import { runChild } from './process.ts';
 import { checkoutProvenance, hostClock, randomIds, runDirectory, saveObservation } from './receipts.ts';
 import type { TrustedExecutionContext } from './ports.ts';
 
@@ -16,6 +17,41 @@ const context: TrustedExecutionContext = { ...checkoutProvenance(), runId:random
   permissions:new Set(['READ_ONLY','LOCAL_EXECUTION']) };
 const producer = { id:'foundation-node', version:process.versions.node };
 const zero = { executedCases:0, passed:0, failed:0 };
+
+for (const [name, stdout] of [
+  ['malformed JSON', '{"sum":}'],
+  ['JSON incompatible with the output schema', '{"sum":"6"}'],
+] as const) {
+  test('LAB-007 rejects exit 0 with ' + name, async () => {
+    const directory = await runDirectory('invalid-output');
+    const store = new LocalEvidence(directory, randomIds);
+    const observed = await runChild({
+      program: process.execPath,
+      args: ['-e', 'process.stdout.write(process.argv[1])', stdout],
+    }, Buffer.alloc(0), directory, {
+      timeoutMs: 5000, maxInputBytes: 1, maxOutputBytes: 256, maxAttempts: 1,
+    }, hostClock);
+    assert.equal(observed.state, 'COMPLETED');
+    assert.equal(observed.exitCode, 0);
+    assert.equal(observed.stdout.toString('utf8'), stdout);
+    const { result, output } = validateAdapterOutput(observed, compile(toolShapes.execute.output));
+    assert.equal(output, undefined);
+    assert.equal(result.state, 'FAILED');
+    assert.equal(result.reason, 'OUTPUT_INVALID');
+    const fixtureProducer = { ...producer, id: 'lab-007-fixture' };
+    const { receipt, proof } = await saveObservation(
+      store, context, randomIds.next(), fixtureProducer, result, result.reason, zero,
+    );
+    assert.equal(receipt.executionStatus, 'FAILED');
+    assert.equal(receipt.exitCode, 0);
+    assert.deepEqual(receipt.resultSummary, { ...zero, validationCode: 'OUTPUT_INVALID' });
+    const persisted = JSON.parse(await readFile(join(directory, receipt.receiptId + '.receipt.json'), 'utf8'));
+    assert.deepEqual(persisted, receipt);
+    await assert.rejects(store.record({ ...receipt, resultSummary: {
+      executedCases: 1, passed: 1, failed: 0, validationCode: 'OK',
+    } }, proof), /COUNTS/);
+  });
+}
 
 test('LAB-001 control detects an empty report, a missing negative and a false acceptance', () => {
   const expected = corpus.cases.map(row => ({ id:row.id, ...row.expected }));

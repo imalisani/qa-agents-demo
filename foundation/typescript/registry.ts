@@ -4,7 +4,7 @@ import { relative, sep } from 'node:path';
 import { compile, fingerprint, toolShapes, validate } from './contracts.ts';
 import { canonical, parseJson, type Json, type JsonObject } from './json.ts';
 import { runChild } from './process.ts';
-import type { Clock, Effect, ExecutionAdapter, Limits, PolicyDecisionPort, TrustedExecutionContext } from './ports.ts';
+import type { ChildResult, Clock, Effect, ExecutionAdapter, Limits, PolicyDecisionPort, TrustedExecutionContext } from './ports.ts';
 
 const nodeWorker = fileURLToPath(new URL('./worker.ts', import.meta.url));
 const scratchRoot = fileURLToPath(new URL('../../test-results/lab-foundation/', import.meta.url));
@@ -60,7 +60,9 @@ export const defaultPolicy: PolicyDecisionPort = {
 };
 
 export async function dispatch(capability: string, rawInput: string, context: TrustedExecutionContext,
-  cwd: string, clock: Clock, invocationId: string, signal?: AbortSignal) {
+  cwd: string, clock: Clock, invocationId: string, signal?: AbortSignal): Promise<{
+    decision: string; result?: ChildResult; invocation?: JsonObject; output?: JsonObject;
+  }> {
   const policy = defaultPolicy.decide({ capability, context });
   if (!policy.allowed) return { decision: policy.reason, result: undefined };
   try {
@@ -98,12 +100,16 @@ export async function dispatch(capability: string, rawInput: string, context: Tr
     return { decision:'INVOCATION_INVALID', result:undefined };
   }
   const result = await candidate.adapter.execute(input, cwd, candidate.limits, clock, signal);
-  if (result.state !== 'COMPLETED') return { decision: 'OK', result, invocation };
-  let output: JsonObject | undefined;
+  return { decision: 'OK', ...validateAdapterOutput(result, candidate.output), invocation };
+}
+
+export function validateAdapterOutput(result: ChildResult, outputSchema: ReturnType<typeof compile>): {
+  result: ChildResult; output?: JsonObject;
+} {
+  if (result.state !== 'COMPLETED') return { result };
   try {
     const decoded = parseJson(new TextDecoder('utf-8', { fatal: true }).decode(result.stdout));
-    if (candidate.output(decoded)) output = decoded as JsonObject;
+    if (outputSchema(decoded)) return { result, output: decoded as JsonObject };
   } catch { /* An invalid result is a failed infrastructure outcome. */ }
-  if (output === undefined) return { decision: 'OK', result: { ...result, state: 'FAILED' as const, reason: 'OUTPUT_INVALID' }, invocation };
-  return { decision: 'OK', result, output, invocation };
+  return { result: { ...result, state: 'FAILED', reason: 'OUTPUT_INVALID' } };
 }
