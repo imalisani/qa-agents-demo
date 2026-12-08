@@ -1,0 +1,271 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "receiptId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:@/-]{0,127}(?![\\s\\S])"
+    },
+    "runId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:@/-]{0,127}(?![\\s\\S])"
+    },
+    "invocationId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:@/-]{0,127}(?![\\s\\S])"
+    },
+    "producer": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:@/-]{0,127}(?![\\s\\S])"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:@/-]{0,127}(?![\\s\\S])"
+        }
+      },
+      "required": [
+        "id",
+        "version"
+      ],
+      "additionalProperties": false
+    },
+    "commitSha": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}(?![\\s\\S])"
+    },
+    "environmentRef": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:@/-]{0,127}(?![\\s\\S])"
+    },
+    "logicalScenarioId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:@/-]{0,127}(?![\\s\\S])"
+    },
+    "runnerTestId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:@/-]{0,127}(?![\\s\\S])"
+    },
+    "attempt": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "recordedAt": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z(?![\\s\\S])"
+    },
+    "startedAt": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z(?![\\s\\S])"
+    },
+    "endedAt": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z(?![\\s\\S])"
+    },
+    "durationMs": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "executionStatus": {
+      "enum": [
+        "COMPLETED",
+        "FAILED",
+        "TIMED_OUT",
+        "CANCELLED",
+        "DENIED",
+        "NOT_RUN",
+        "EFFECT_UNKNOWN"
+      ]
+    },
+    "exitCode": {
+      "type": "integer",
+      "minimum": -2147483648,
+      "maximum": 4294967295
+    },
+    "resultSummary": {
+      "type": "object",
+      "properties": {
+        "executedCases": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "passed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "failed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "caseStatus": {
+          "enum": [
+            "PASSED",
+            "FAILED",
+            "FLAKY",
+            "SKIPPED",
+            "NOT_RUN",
+            "INVALID_EVIDENCE"
+          ]
+        },
+        "validationCode": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:@/-]{0,127}(?![\\s\\S])"
+        }
+      },
+      "required": [
+        "executedCases",
+        "passed",
+        "failed",
+        "validationCode"
+      ],
+      "additionalProperties": false
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:@/-]{0,127}(?![\\s\\S])"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}(?![\\s\\S])"
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "mediaType": {
+            "enum": [
+              "application/json",
+              "text/plain"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "sha256",
+          "bytes",
+          "mediaType"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 32
+    },
+    "mode": {
+      "enum": [
+        "REAL_EXECUTION",
+        "SIMULATED_EXECUTION",
+        "NOT_DISPATCHED"
+      ]
+    },
+    "dataClass": {
+      "enum": [
+        "SYNTHETIC",
+        "OBSERVED",
+        "NOT_APPLICABLE"
+      ]
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2048
+      },
+      "maxItems": 16
+    },
+    "workingTreeDirty": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "receiptId",
+    "runId",
+    "invocationId",
+    "producer",
+    "commitSha",
+    "environmentRef",
+    "attempt",
+    "recordedAt",
+    "executionStatus",
+    "resultSummary",
+    "artifacts",
+    "mode",
+    "dataClass",
+    "limitations",
+    "workingTreeDirty"
+  ],
+  "additionalProperties": false,
+  "dependencies": {
+    "logicalScenarioId": [
+      "runnerTestId"
+    ],
+    "runnerTestId": [
+      "logicalScenarioId"
+    ],
+    "endedAt": [
+      "startedAt",
+      "durationMs"
+    ],
+    "durationMs": [
+      "startedAt",
+      "endedAt"
+    ]
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "executionStatus": {
+            "enum": [
+              "DENIED",
+              "NOT_RUN"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "mode": {
+            "const": "NOT_DISPATCHED"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "executionStatus": {
+            "const": "COMPLETED"
+          },
+          "mode": {
+            "const": "REAL_EXECUTION"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "startedAt",
+          "endedAt",
+          "durationMs",
+          "exitCode"
+        ]
+      }
+    }
+  ]
+}

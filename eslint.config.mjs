@@ -11,7 +11,7 @@ export default tseslint.config(
     languageOptions: { globals: globals.node },
   },
   {
-    files: ['tests/**/*.ts', 'playwright.config.ts'],
+    files: ['tests/**/*.ts', 'playwright.config.ts', 'foundation/typescript/**/*.ts'],
     languageOptions: { globals: globals.node },
   },
   {

@@ -1,0 +1,75 @@
+{
+  "read": {
+    "input": {
+      "type": "object",
+      "properties": {
+        "document": {
+          "enum": [
+            "registry"
+          ]
+        }
+      },
+      "required": [
+        "document"
+      ],
+      "additionalProperties": false
+    },
+    "output": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "contracts": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "version",
+        "contracts"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "execute": {
+    "input": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "scenario": {
+          "enum": [
+            "sum",
+            "failure",
+            "timeout",
+            "overflow"
+          ]
+        }
+      },
+      "required": [
+        "value",
+        "scenario"
+      ],
+      "additionalProperties": false
+    },
+    "output": {
+      "type": "object",
+      "properties": {
+        "sum": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "sum"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
