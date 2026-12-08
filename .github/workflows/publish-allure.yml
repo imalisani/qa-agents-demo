@@ -132,9 +132,64 @@ jobs:
           name: github-pages-${{ steps.evidence.outputs.attempt }}
           path: reports/allure-current
 
+  foundation:
+    name: Lab Foundation (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.0.0
+        with:
+          node-version: '24.13.0'
+          cache: npm
+      - uses: actions/setup-python@v6.2.0
+        with:
+          python-version: '3.13.12'
+          cache: pip
+          cache-dependency-path: foundation/python/requirements.txt
+      - uses: actions/setup-java@v6.0.1
+        with:
+          distribution: temurin
+          java-version: '17.0.18+8'
+          cache: maven
+          cache-dependency-path: foundation/java/pom.xml
+      - name: Install pinned Maven
+        shell: pwsh
+        run: |
+          $maven = & ./foundation/install-maven.ps1 -Destination "$env:RUNNER_TEMP/foundation-tools"
+          $maven | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+      - name: Install dependencies and build Java adapter
+        shell: bash
+        run: |
+          npm ci
+          python -m pip install --requirement foundation/python/requirements.txt
+          mvn --version | tee "$RUNNER_TEMP/foundation-maven-version.txt"
+          grep -q 'Apache Maven 3\.9\.13' "$RUNNER_TEMP/foundation-maven-version.txt"
+          mvn -B -ntp -f foundation/java/pom.xml clean compile dependency:copy-dependencies
+      - name: Validate lab contracts and infrastructure
+        shell: bash
+        run: |
+          npm run typecheck:foundation
+          npm run test:foundation
+      - name: Compare all runtime conformance reports
+        if: ${{ !cancelled() }}
+        run: npm run conformance:foundation
+      - name: Save lab namespace diagnostics
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7.0.1
+        with:
+          name: lab-foundation-${{ matrix.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: test-results/lab-foundation/
+          if-no-files-found: warn
+          retention-days: 14
+
   deploy:
     name: Publish verified report
-    needs: quality
+    needs: [quality, foundation]
     if: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
     permissions:
       pages: write

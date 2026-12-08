@@ -13,7 +13,7 @@
 | [ADR-007 · Permisos y autonomía](ADR-007.md) | ACCEPTED |
 | [ADR-008 · Evaluación determinista y semántica](ADR-008.md) | ACCEPTED |
 | [ADR-009 · Profundidad tecnológica](ADR-009.md) | ACCEPTED |
-| [ADR-010 · Identidad, versionado y correlación](ADR-010.md) | PROPOSED |
+| [ADR-010 · Identidad, versionado y correlación](ADR-010.md) | ACCEPTED |
 | [ADR-011 · Selección del runtime LangGraph](ADR-011.md) | PROPOSED |
 
 [Arquitectura](../ARCHITECTURE.md) · [Roadmap](../ROADMAP.md)
