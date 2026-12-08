@@ -1,0 +1,12 @@
+{
+  "dialect": "http://json-schema.org/draft-07/schema#",
+  "version": 1,
+  "contracts": {
+    "workflow-state": "schemas/workflow-state.v1.json",
+    "agent-message": "schemas/agent-message.v1.json",
+    "tool-invocation": "schemas/tool-invocation.v1.json",
+    "execution-receipt": "schemas/execution-receipt.v1.json",
+    "human-approval": "schemas/human-approval.v1.json",
+    "evaluation-result": "schemas/evaluation-result.v1.json"
+  }
+}
