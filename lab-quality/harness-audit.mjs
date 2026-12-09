@@ -76,7 +76,7 @@ async function runAudit(runtime, commit) {
   const names = new Set(list.map(row => row.caseId));
   const runIds = new Set(list.map(row => row.runId));
   const capacity = report.toolchainStatus === 'VERIFIED' && report.schemaVersion === 1 && report.runtime === runtime && report.platform === process.platform &&
-    list.length === 27 && names.size === list.length && runIds.size === list.length &&
+    list.length === 28 && names.size === list.length && runIds.size === list.length &&
     oracle.requiredCases.length === list.length && oracle.requiredCases.every(id => names.has(id));
   const byId = {};
   for (const row of list) byId[row.caseId] = await observe(row, runtime);

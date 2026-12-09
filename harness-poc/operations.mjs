@@ -155,6 +155,6 @@ export function operations(env) {
   };
 }
 
-export function afterRecord(db, env, spec) {
-  return crashAt({ ...env, db }, spec, 'after-record');
+export function afterRecord(db, env, spec, where = 'after-record') {
+  return crashAt({ ...env, db }, spec, where);
 }

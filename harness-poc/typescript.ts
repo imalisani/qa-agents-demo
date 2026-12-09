@@ -45,7 +45,7 @@ try {
   const before = await graph.getState(configRun);
   if (options.command !== 'start') ensureRunState(before.values.record, options.runId, identity.fixtureMode);
   const waiting = before.tasks.some(task => task.interrupts.length > 0);
-  const choice = evaluateCommand(options, before.values.record, waiting);
+  const choice = evaluateCommand(options, before.values.record, waiting, before.next);
   if (choice === 'refuse') {
     console.log(JSON.stringify({ code: 'NO_PENDING_APPROVAL', runId: options.runId }));
     process.exitCode = 3;

@@ -144,7 +144,7 @@ export function auditCase(row, observed, commit) {
   if (expected.crash) {
     const recovered = row.calls.at(-1);
     const phases = { crash_before: ['before', 0, 0, null], crash_effect: ['after-effect', 1, 1, 0],
-      crash_record: ['after-record', 1, 1, 1], uncertain: ['after-intent', 1, 0, 0] };
+      crash_record: ['after-record', 1, 1, 1], crash_terminate: ['before-terminate', 1, 1, 1], uncertain: ['after-intent', 1, 0, 0] };
     const [phase, intents, effects, recorded] = phases[row.caseId];
     check(crash?.command === 'resume' && recovered?.command === 'recover' && recovered.exit === 0 &&
       observed.crashPids?.length === 1 && observed.crashPids[0].pid !== snapshot.pid &&

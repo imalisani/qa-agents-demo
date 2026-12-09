@@ -150,10 +150,10 @@ def main():
                     return 3
                 graph.invoke(Command(resume=args["decision"]), config, durability="sync")
                 invoked = True
-            elif command == "recover" and not pending and record["status"] not in TERMINAL:
+            elif command == "recover" and not pending and before.next:
                 graph.invoke(None, config, durability="sync")
                 invoked = True
-            elif command != "inspect" and not (command == "recover" and not pending) and not (command == "resume" and pending):
+            elif command != "inspect" and not (command == "recover" and not pending and not before.next and record["status"] in TERMINAL) and not (command == "resume" and pending):
                 print(json.dumps({"code": "NO_PENDING_APPROVAL", "runId": args["runId"]}))
                 return 3
             current = graph.get_state(config)

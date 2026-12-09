@@ -27,7 +27,8 @@
     "crash_effect",
     "crash_record",
     "uncertain",
-    "checkpoint_version"
+    "checkpoint_version",
+    "crash_terminate"
   ],
   "common": {
     "mock": "refund-fixture",
@@ -670,6 +671,36 @@
       "pause": true,
       "expectedAuditVerdict": "GO",
       "crash": true
+    },
+    "crash_terminate": {
+      "inputRef": "refund.v1.json#crash_terminate",
+      "mockRef": "refund.v1.json#provider",
+      "transitions": [
+        "init:START",
+        "requirements:HANDOFF",
+        "risk:HANDOFF",
+        "design:HANDOFF",
+        "policy:APPROVAL_REQUESTED",
+        "approval:APPROVED",
+        "prepare:EXECUTION_PREPARED",
+        "effect:EFFECT_COMMITTED",
+        "reconcile:OK",
+        "terminate:OK"
+      ],
+      "terminalStatus": "COMPLETED",
+      "outcome": "OK",
+      "decisions": [
+        "approve"
+      ],
+      "toolCalls": 1,
+      "denials": 0,
+      "effects": 1,
+      "intentions": 1,
+      "retries": 0,
+      "pause": true,
+      "expectedAuditVerdict": "GO",
+      "crash": true,
+      "cliRefusal": null
     }
   }
 }

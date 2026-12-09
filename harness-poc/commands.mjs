@@ -44,12 +44,12 @@ export function ensureRunState(state, runId, fixtureMode) {
     (!fixtureMode && state.caseId !== 'happy')) throw new Error('INCOMPATIBLE_CHECKPOINT');
 }
 
-export function evaluateCommand(arg, state, pending) {
+export function evaluateCommand(arg, state, pending, next) {
   if (arg.command === 'inspect') return 'inspect';
   if (arg.command === 'start') return 'start';
   if (arg.command === 'resume' && arg.decision && pending && state.status === 'WAITING_APPROVAL') return 'resume';
-  if (arg.command === 'recover' && !pending && !statuses.has(state.status)) return 'recover';
-  if (arg.command === 'recover' && !pending && statuses.has(state.status)) return 'inspect';
+  if (arg.command === 'recover' && !pending && next.length > 0) return 'recover';
+  if (arg.command === 'recover' && !pending && next.length === 0 && statuses.has(state.status)) return 'inspect';
   if (arg.command === 'resume' && !arg.decision && pending) return 'inspect';
   return 'refuse';
 }
@@ -82,6 +82,8 @@ export async function invokeNode(session, node, state, response) {
   }
   const frontier = db.prepare('SELECT * FROM control WHERE id=1').get();
   if (frontier?.next !== node || frontier.stateHash !== inputHash) throw new Error('TRANSITION_AUTHORITY');
+  if (node === 'terminate' && state.status === 'COMPLETED' &&
+      afterRecord(db, env, fixture.scenarios[state.caseId], 'before-terminate')) return { crash: true };
   const next = await applyNode(state, node, env, operations(env), response);
   if (next.crash) return next;
   transaction(db, () => {

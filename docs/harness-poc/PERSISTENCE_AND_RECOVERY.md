@@ -11,6 +11,7 @@ El harness persiste una intención que vincula clave, fingerprint, grant, invoca
 | Antes de la acción | El checkpoint tiene autorización y todavía carece de intención. Un nuevo proceso puede ejecutar. |
 | Tras registrar intención | Se conserva la intención, con cero efectos. Debe terminar en estado incierto. |
 | Tras producir efecto | Se observa una fila de efecto. Un nuevo proceso reconcilia la misma fila y recibo. |
+| Tras reconciliar con el nodo de cierre pendiente | El proceso nuevo reanuda los nodos pendientes y registra la terminación. La fila y el recibo siguen siendo los mismos. |
 | Tras registrar resultado | El nuevo proceso lee el estado completo y la fila permanece única. |
 
 Los casos de reinicio terminan el proceso con código 86 y registran su PID. El corpus crea un proceso nuevo y el auditor verifica el checkpoint, la marca de interrupción y el conteo independiente de efectos. El fixture también comprueba la denegación ante una versión de checkpoint incompatible. Los stores permanecen locales con nombres generados y rutas fijas. Solo se publican artefactos sintéticos de CI.

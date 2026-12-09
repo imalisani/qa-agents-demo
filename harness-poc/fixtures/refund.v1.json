@@ -136,6 +136,9 @@
     },
     "checkpoint_version": {
       "decision": "bad-checkpoint"
+    },
+    "crash_terminate": {
+      "crash": "before-terminate"
     }
   }
 }
