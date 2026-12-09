@@ -22,3 +22,7 @@ La clasificación se aplica al SHA del [baseline](BASELINE_AUDIT.md). `IMPLEMENT
 | Invocaciones de agentes, estado, contratos, permisos, reintentos, aprobaciones, evaluación y telemetría agéntica | NOT_IMPLEMENTED | Sin runtime versionado para estas funciones | Entradas npm, árbol Git y flujos inspeccionados | Ver el anexo sobre el runtime local en [arquitectura](AGENT_ARCHITECTURE_AS_IS.md) |
 
 Las fuentes de los recuentos y los resultados por ejecución están en [BASELINE_VALIDATION.md](BASELINE_VALIDATION.md).
+
+## Evidencia posterior al baseline
+
+La capacidad de auditoría de Foundation se verifica por corrida. El replay de la Entrega 05 verificó las salidas de Windows y Ubuntu y ejecutó el dataset LAB-001 sobre copias. La referencia de implementación y los resultados son posteriores al SHA de esta matriz. [Resultados de Lab Quality Assurance](../lab-quality/VALIDATION_RESULTS.md)

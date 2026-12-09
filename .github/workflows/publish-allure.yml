@@ -189,9 +189,55 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
 
+  lab_qa:
+    name: Lab Quality Assurance
+    needs: foundation
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: '24.22.3'
+          cache: npm
+      - name: Install locked audit dependencies
+        run: npm ci --ignore-scripts --no-fund
+      - name: Read same-attempt Foundation artifacts
+        id: foundation_download
+        uses: actions/download-artifact@70fc10c6e5e1ce46ad2ea6f2b72d43f7d47b13c3 # v8.0.0
+        continue-on-error: true
+        with:
+          pattern: lab-foundation-*-${{ github.run_id }}-${{ github.run_attempt }}
+          path: test-results/lab-audit-input/
+          digest-mismatch: error
+      - name: Test auditor
+        run: npm run test:lab-quality
+      - name: Audit Foundation and exercise golden dataset
+        if: ${{ !cancelled() }}
+        env:
+          FOUNDATION_STATUS: ${{ needs.foundation.result }}
+          DOWNLOAD_STATUS: ${{ steps.foundation_download.outcome }}
+        run: |
+          if [ "$DOWNLOAD_STATUS" != success ]; then FOUNDATION_STATUS=failure; fi
+          npm run audit:lab-quality -- --input test-results/lab-audit-input --commit "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" --foundation-status "$FOUNDATION_STATUS"
+      - name: Save audit diagnostics
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: lab-qa-${{ github.run_id }}-${{ github.run_attempt }}
+          path: test-results/lab-quality/
+          if-no-files-found: warn
+          retention-days: 14
+
+
   deploy:
     name: Publish verified report
-    needs: [quality, foundation]
+    needs: [quality, foundation, lab_qa]
     if: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
     permissions:
       pages: write

@@ -26,3 +26,7 @@ La secuencia conserva las 18 fases aprobadas en 02B. Las dependencias indican pr
 La **PoC 06** requiere versiones de contrato, estado y transición, validación independiente, registro acotado de herramientas, mock, un backend local comparable, una aprobación y reconciliación. El dashboard, la base de conocimiento profunda, la evaluación semántica y los exporters completos pertenecen a fases posteriores. La evidencia mínima de 06 usa recibos y eventos locales.
 
 Para aceptar **04** se deben acordar el formato canónico para fingerprints, tamaños y unidades de recursos, política de retención/entornos, soluciones de sandbox por host y compatibilidad de esquemas. La prueba cruzada aplica el mismo corpus y estado esperado en los tres lenguajes. La capa nueva conserva su namespace y permite verificar v2 sin cambios. El inicio requiere aprobación arquitectónica de 03. [Especificación de contratos](CONTRACT_SPECIFICATIONS.md) · [ADRs](adr/README.md)
+
+## Evidencia de implementación de la Entrega 05
+
+La implementación de Lab Quality Assurance incorpora el auditor determinista, el dataset versionado y la verificación de falsos verdes de LAB-001. La aceptación técnica se registra sobre el SHA definitivo del PR. [Auditoría y evidencia](../lab-quality/LAB_QUALITY_ASSURANCE.md)
