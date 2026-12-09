@@ -1,0 +1,144 @@
+{
+  "version": 1,
+  "workflowId": "refund-review@1",
+  "userStory": {
+    "id": "REFUND-POC-001",
+    "objective": "Verify a synthetic refund amount before proposing a local QA check",
+    "requirements": [
+      "positive-quanta"
+    ],
+    "requirementsText": {
+      "positive-quanta": "The synthetic adjustment adds one quantum to the supplied refund counter."
+    },
+    "ambiguities": [
+      "referral-refund-window"
+    ],
+    "ambiguityText": {
+      "referral-refund-window": "The allowed window for referral refunds is unspecified."
+    },
+    "amountQuanta": 5
+  },
+  "policy": {
+    "version": "1",
+    "environment": "lab-scratch",
+    "approvalMs": 300000,
+    "wallMs": 15000,
+    "steps": 14,
+    "calls": 5,
+    "invocations": 1,
+    "retries": 1,
+    "contextBytes": 4096
+  },
+  "provider": {
+    "id": "refund-fixture",
+    "model": "refund-rules-v1",
+    "responses": {
+      "requirements": {
+        "confirmed": [
+          "positive-quanta"
+        ],
+        "ambiguities": [
+          "referral-refund-window"
+        ]
+      },
+      "risk": {
+        "basis": "positive-quanta",
+        "id": "wrong-refund-quantum",
+        "severity": "HIGH"
+      },
+      "design": {
+        "basis": "wrong-refund-quantum",
+        "scenario": "refund-quantum-check",
+        "capability": "controlled-increment",
+        "input": {
+          "value": 5,
+          "scenario": "sum"
+        }
+      }
+    }
+  },
+  "scenarios": {
+    "happy": {},
+    "ambiguous": {
+      "fault": "ambiguous"
+    },
+    "malformed": {
+      "fault": "malformed"
+    },
+    "unknown": {
+      "fault": "unknown"
+    },
+    "permission": {
+      "permission": false
+    },
+    "transient": {
+      "fault": "transient"
+    },
+    "retry_exhausted": {
+      "fault": "retry-exhausted"
+    },
+    "timeout": {
+      "fault": "timeout"
+    },
+    "cancelled": {
+      "fault": "cancelled"
+    },
+    "budget": {
+      "steps": 1
+    },
+    "wall_budget": {
+      "fault": "wall-budget"
+    },
+    "context_limit": {
+      "fault": "context-limit"
+    },
+    "contradiction": {
+      "fault": "contradiction"
+    },
+    "invalid_route": {
+      "fault": "invalid-route"
+    },
+    "cycle": {
+      "fault": "cycle"
+    },
+    "reject": {
+      "decision": "reject"
+    },
+    "expired": {
+      "decision": "expired"
+    },
+    "wrong_action": {
+      "decision": "wrong-action"
+    },
+    "wrong_actor": {
+      "decision": "wrong-actor"
+    },
+    "no_approval": {
+      "decision": "missing"
+    },
+    "changed_input": {
+      "decision": "changed-input"
+    },
+    "replay": {
+      "decision": "replay"
+    },
+    "crash_before": {
+      "crash": "before"
+    },
+    "crash_effect": {
+      "crash": "after-effect"
+    },
+    "crash_record": {
+      "crash": "after-record"
+    },
+    "uncertain": {
+      "crash": "after-intent"
+    },
+    "checkpoint_version": {
+      "decision": "bad-checkpoint"
+    },
+    "crash_terminate": {
+      "crash": "before-terminate"
+    }
+  }
+}
