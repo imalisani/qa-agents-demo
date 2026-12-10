@@ -305,9 +305,65 @@ jobs:
           retention-days: 14
 
 
+  java_automation:
+    name: Java Automation (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: '24.22.3'
+          cache: npm
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.14.10'
+          cache: pip
+          cache-dependency-path: foundation/python/requirements.txt
+      - uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6.0.1
+        with:
+          distribution: temurin
+          java-version: '21.0.13+100000002.0.LTS'
+          cache: maven
+          cache-dependency-path: automation/java/pom.xml
+      - name: Install pinned Maven
+        shell: pwsh
+        run: |
+          $maven = & ./foundation/install-maven.ps1 -Destination "$env:RUNNER_TEMP/foundation-tools"
+          $maven | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+      - name: Validate Java evidence controls
+        run: |
+          python -m pip install --only-binary=:all: --require-hashes -r foundation/python/requirements.txt
+          npm ci --ignore-scripts
+          python -B automation/java/test_evidence.py
+      - name: Run fixed Java capability against local refund application
+        run: python -B automation/java/run_suite.py run-refund-java all --approve-local
+      - name: Verify canonical receipt, scenario inventory and audit mutations
+        run: python -B automation/java/verify_run.py
+      - name: Preserve Java diagnostics
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: java-automation-${{ matrix.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: error
+          retention-days: 14
+          path: |
+            test-results/java-automation/*/receipt.json
+            test-results/java-automation/*/cases.json
+            test-results/java-automation/*/audit.json
+            test-results/java-automation/*/TEST-*.xml
+            test-results/java-automation/*/maven.log
+            automation/java/target/diagnostics/
+
   deploy:
     name: Publish verified report
-    needs: [quality, foundation, lab_qa, harness_poc]
+    needs: [quality, foundation, lab_qa, harness_poc, java_automation]
     if: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
     permissions:
       pages: write
