@@ -28,3 +28,5 @@ Las fuentes de los recuentos y los resultados por ejecución están en [BASELINE
 La capacidad de auditoría de Foundation se verifica por corrida. El replay de la Entrega 05 verificó las salidas de Windows y Ubuntu y ejecutó el dataset LAB-001 sobre copias. La referencia de implementación y los resultados son posteriores al SHA de esta matriz. [Resultados de Lab Quality Assurance](../lab-quality/VALIDATION_RESULTS.md)
 
 La PoC de LangGraph documenta el workflow común y conserva la evidencia de los casos ejecutados por cada runtime. [Resultados y límites del alcance](../harness-poc/VALIDATION_RESULTS.md)
+
+La suite Java ejecutó en Windows seis casos sobre la aplicación local, incluidos dos recorridos de Selenium y un reintento idempotente con REST Assured. [Alcance de Java Automation](../java-automation/JAVA_AUTOMATION.md)
