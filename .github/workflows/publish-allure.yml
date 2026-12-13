@@ -361,9 +361,66 @@ jobs:
             test-results/java-automation/*/maven.log
             automation/java/target/diagnostics/
 
+  javascript_automation:
+    name: JavaScript Automation (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: '24.22.3'
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.14.10'
+      - name: Install audited runner trees
+        shell: bash
+        run: |
+          npm ci --ignore-scripts
+          for module in cypress postman webdriverio; do
+            npm ci --prefix "automation/$module" --ignore-scripts --no-audit
+            npm audit --prefix "automation/$module" --audit-level=high
+          done
+      - name: Validate official Postman schema and Cypress TypeScript
+        shell: pwsh
+        run: |
+          $schema = Join-Path $env:RUNNER_TEMP 'postman-collection-v2.1.json'
+          Invoke-WebRequest -Uri 'https://schema.postman.com/collection/json/v2.1.0/draft-07/collection.json' -OutFile $schema
+          node automation/postman/validate-collection.mjs $schema
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node automation/cypress/node_modules/typescript/bin/tsc -p automation/cypress/tsconfig.json
+      - name: Install the pinned Cypress application
+        shell: bash
+        run: |
+          export CYPRESS_CACHE_FOLDER="$PWD/automation/cypress/node_modules/.cache/Cypress"
+          node automation/cypress/node_modules/cypress/bin/cypress install
+      - name: Verify bounded-process and native evidence controls
+        run: python -B automation/javascript/test_evidence.py
+      - name: Execute and audit JavaScript runners and deliberate failures
+        run: python -B automation/javascript/gate.py
+      - name: Preserve sanitized JavaScript reports and receipts
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: lab-javascript-${{ matrix.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            test-results/javascript-automation/*/results.json
+            test-results/javascript-automation/*/results.junit.xml
+            test-results/javascript-automation/*/receipt.json
+            test-results/javascript-automation/*/screenshots.json
+            test-results/javascript-automation/audit.json
+          if-no-files-found: warn
+          retention-days: 14
+
   deploy:
     name: Publish verified report
-    needs: [quality, foundation, lab_qa, harness_poc, java_automation]
+    needs: [quality, foundation, lab_qa, harness_poc, java_automation, javascript_automation]
     if: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
     permissions:
       pages: write

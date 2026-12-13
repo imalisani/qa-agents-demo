@@ -30,3 +30,5 @@ La capacidad de auditoría de Foundation se verifica por corrida. El replay de l
 La PoC de LangGraph documenta el workflow común y conserva la evidencia de los casos ejecutados por cada runtime. [Resultados y límites del alcance](../harness-poc/VALIDATION_RESULTS.md)
 
 La suite Java ejecutó en Windows seis casos sobre la aplicación local, incluidos dos recorridos de Selenium y un reintento idempotente con REST Assured. [Alcance de Java Automation](../java-automation/JAVA_AUTOMATION.md)
+
+La Entrega 08 verifica Cypress y Postman/Newman contra una instancia local del producto en Windows. La exploración WebdriverIO verifica un caso de navegador y su diagnóstico intencional. [Control y evidencia de JavaScript](../javascript-automation/JAVASCRIPT_AUTOMATION.md)
