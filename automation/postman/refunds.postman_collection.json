@@ -1,0 +1,311 @@
+{
+  "info": {
+    "_postman_id": "5ebcebd0-95db-4c38-aed9-70b010315226",
+    "name": "Refunds · local lab",
+    "description": "Synthetic data. Run sequentially against a dedicated local instance. The order response schema is derived from the implementation.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:4173"
+    },
+    {
+      "key": "refund_key",
+      "value": ""
+    },
+    {
+      "key": "first_refund",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Reset isolated order",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/reset",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "reset"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"setup\", function () { pm.expect(pm.response.code).to.equal(200); pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');pm.expect(pm.response.json()).to.deep.equal({reset:true}); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Read initial order",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/order",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "order"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"RF-T18-order\", function () { pm.expect(pm.response.code).to.equal(200); pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');pm.response.to.have.jsonSchema({\"type\":\"object\",\"required\":[\"id\",\"paid\",\"payment\",\"refunded\",\"refundableRemaining\"],\"properties\":{\"id\":{\"type\":\"string\"},\"paid\":{\"type\":\"integer\"},\"payment\":{\"type\":\"object\",\"required\":[\"card\",\"credit\"],\"properties\":{\"card\":{\"type\":\"integer\"},\"credit\":{\"type\":\"integer\"}}},\"refunded\":{\"type\":\"integer\"},\"refundableRemaining\":{\"type\":\"integer\"}}}); pm.expect(pm.response.json()).to.deep.equal({id:'order-refund-demo', paid:12000,payment:{card:9000,credit:3000},refunded:0,refundableRemaining:12000}); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create a partial refund",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{refund_key}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/refunds",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "refunds"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"amount\":4000}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set('refund_key','lab-refund-'+Date.now()+'-'+Math.random().toString(16).slice(2));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"RF-T02-create\", function () { pm.expect(pm.response.code).to.equal(201); pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');const refund=pm.response.json(); pm.expect(refund.id).to.be.a('string').and.not.empty; pm.expect(refund).to.include({amount:4000,status:'PENDING',orderId:'order-refund-demo',idempotencyKey:pm.collectionVariables.get('refund_key')}); pm.expect(refund.allocation).to.deep.equal({card:3000,credit:1000}); pm.collectionVariables.set('first_refund',JSON.stringify(refund)); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Replay the same refund",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{refund_key}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/refunds",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "refunds"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"amount\":4000}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"RF-T04-replay\", function () { pm.expect(pm.response.code).to.equal(200); pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');pm.expect(pm.response.json()).to.deep.equal(JSON.parse(pm.collectionVariables.get('first_refund'))); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reject non-integer amount",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{refund_key}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/refunds",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "refunds"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"amount\":1.5}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"RF-T13-invalid\", function () { pm.expect(pm.response.code).to.equal(400); pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');pm.expect(pm.response.json()).to.deep.equal({error:'Refund amount must be a positive integer in cents.'}); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Check final balance",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/order",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "order"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"RF-T04-balance\", function () { pm.expect(pm.response.code).to.equal(200); pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');pm.expect(pm.response.json()).to.include({refunded:4000,refundableRemaining:8000}); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Check refund history",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/refunds",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "refunds"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"RF-T04-history\", function () { pm.expect(pm.response.code).to.equal(200); pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');pm.expect(pm.response.json()).to.deep.equal([JSON.parse(pm.collectionVariables.get('first_refund'))]); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Restore isolated order",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/reset",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "reset"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"teardown\", function () { pm.expect(pm.response.code).to.equal(200); pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');pm.expect(pm.response.json().reset).to.equal(true); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

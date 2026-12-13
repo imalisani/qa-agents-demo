@@ -1,0 +1,12 @@
+{
+  "name": "refund-webdriverio-exploration",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@wdio/cli": "10.2.0",
+    "@wdio/local-runner": "10.2.0",
+    "@wdio/mocha-framework": "10.2.0",
+    "@wdio/junit-reporter": "10.2.0"
+  }
+}

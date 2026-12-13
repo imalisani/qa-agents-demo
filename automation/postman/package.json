@@ -1,0 +1,1 @@
+{"name":"refund-postman-automation","private":true,"version":"1.0.0","dependencies":{"newman":"6.2.3"},"overrides":{"@faker-js/faker":"10.6.0","flatted":"3.6.1","handlebars":"4.7.10","lodash":"4.18.1","node-forge":"1.4.4","underscore":"1.13.8"}}
