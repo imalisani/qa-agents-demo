@@ -1,0 +1,10 @@
+{
+  "name": "refund-cypress-automation",
+  "version": "1.0.0",
+  "private": true,
+  "devDependencies": {
+    "cypress": "16.5.1",
+    "typescript": "5.9.3",
+    "@types/node": "24.10.1"
+  }
+}
