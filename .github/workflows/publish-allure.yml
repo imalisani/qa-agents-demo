@@ -400,6 +400,8 @@ jobs:
         run: |
           export CYPRESS_CACHE_FOLDER="$PWD/automation/cypress/node_modules/.cache/Cypress"
           node automation/cypress/node_modules/cypress/bin/cypress install
+      - name: Verify selectors with the patched WebdriverIO parsers
+        run: node --test automation/webdriverio/dom-compat.test.mjs
       - name: Verify bounded-process and native evidence controls
         run: python -B automation/javascript/test_evidence.py
       - name: Execute and audit JavaScript runners and deliberate failures

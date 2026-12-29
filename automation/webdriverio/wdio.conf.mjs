@@ -2,6 +2,7 @@ import { browser } from '@wdio/globals'
 
 export const config = {
   runner: 'local',
+  execArgv: ['--import', new URL('./dom-preload.mjs', import.meta.url).href],
   specs: ['./refund.spec.mjs'],
   maxInstances: 1,
   capabilities: [{ browserName: 'chrome', 'goog:chromeOptions': { args: ['--headless=new'] } }],

@@ -80,7 +80,7 @@ def command(runner, mode, node, module, bin_path, out, env, base_url):
                    CYPRESS_COMMERCIAL_RECOMMENDATIONS="0", NO_COLOR="1")
         return args + ["run", "--headless"]
     if runner == "webdriverio":
-        return args + ["run", "wdio.conf.mjs"]
+        return [node, "--import", (module / "dom-preload.mjs").as_uri(), str(binary), "run", "wdio.conf.mjs"]
     args[1:1] = ["--import", (module / "no-dynamic-variables.mjs").as_uri()]
     collection = module / "refunds.postman_collection.json"
     if mode == "negative":
