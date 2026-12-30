@@ -1,6 +1,9 @@
-import { writeFile } from 'node:fs/promises'
+import { spawn } from 'node:child_process'
+import { once } from 'node:events'
+import { readFile, writeFile } from 'node:fs/promises'
+import { resolve } from 'node:path'
+import { setTimeout as delay } from 'node:timers/promises'
 import lighthouse from 'lighthouse'
-import { launch } from 'chrome-launcher'
 import { chromium } from 'playwright'
 
 const origin = process.env.LAB_ORIGIN
@@ -9,14 +12,42 @@ if (!/^http:\/\/127\.0\.0\.1:[1-9][0-9]{0,4}$/.test(origin ?? '') || !/^[a-f0-9]
   throw new Error('Performance runner context required')
 }
 
-const chrome = await launch({
-  chromePath: chromium.executablePath(),
-  chromeFlags: ['--headless=new', '--disable-background-networking',
-    '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'],
-})
+// Keep Chromium in the adapter's process group so its deadline also covers the browser.
+const profile = resolve('chromium-profile')
+const chrome = spawn(chromium.executablePath(), [
+  '--headless=new',
+  '--remote-debugging-address=127.0.0.1',
+  '--remote-debugging-port=0',
+  '--user-data-dir=' + profile,
+  '--disable-breakpad',
+  '--disable-crash-reporter',
+  '--no-first-run',
+  '--no-default-browser-check',
+  '--no-proxy-server',
+  '--disable-background-networking',
+  '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1',
+  'about:blank',
+], { stdio: ['ignore', 'ignore', 'inherit'] })
+
+async function debuggingPort() {
+  const deadline = performance.now() + 10000
+  while (performance.now() < deadline && chrome.exitCode === null && chrome.signalCode === null) {
+    try {
+      const [port] = (await readFile(resolve(profile, 'DevToolsActivePort'), 'utf8')).split('\n')
+      if (/^[1-9][0-9]{0,4}$/.test(port) && Number(port) <= 65535) return Number(port)
+    } catch (error) {
+      if (error.code !== 'ENOENT') throw error
+    }
+    await delay(100)
+  }
+  throw new Error('Chromium did not open its DevTools port')
+}
+
 try {
+  await once(chrome, 'spawn')
   const result = await lighthouse(origin + '/?lab_run=' + run, {
-    port: chrome.port,
+    hostname: '127.0.0.1',
+    port: await debuggingPort(),
     logLevel: 'error',
     output: 'json',
     onlyCategories: ['performance'],
@@ -25,8 +56,9 @@ try {
     throttlingMethod: 'simulate',
     throttling: { rttMs: 40, throughputKbps: 10240, cpuSlowdownMultiplier: 1 },
   })
-  if (!result || result.lhr.runtimeError) throw new Error('Lighthouse did not complete')
+  if (!result) throw new Error('Lighthouse did not produce a report')
   await writeFile('lighthouse.json', result.report)
+  if (result.lhr.runtimeError) throw new Error('Lighthouse failed: ' + result.lhr.runtimeError.code)
 } finally {
-  await chrome.kill()
+  if (chrome.exitCode === null && chrome.signalCode === null) chrome.kill()
 }

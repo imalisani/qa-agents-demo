@@ -2,7 +2,7 @@
 from collections import Counter, defaultdict
 from copy import deepcopy
 import csv
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from hashlib import sha256
 import json
 from math import ceil, isfinite
@@ -33,6 +33,12 @@ def file_bytes(path):
     return data
 
 
+def point_time(value):
+    # k6 writes nanosecond precision, while datetime represents microseconds.
+    micros = re.sub(r"(\.\d{6})\d+", r"\1", value)
+    return datetime.fromisoformat(micros.replace("Z", "+00:00"))
+
+
 def k6_rows(raw, invocation, origin):
     for line in raw.splitlines():
         row = json.loads(line)
@@ -41,7 +47,7 @@ def k6_rows(raw, invocation, origin):
         point = row["data"]
         labels = point["tags"]
         require(labels["invocation"]==invocation and labels["origin"]==origin, "foreign k6 sample")
-        end = int(datetime.fromisoformat(point["time"].replace("Z","+00:00")).timestamp()*1000)
+        end = int(point_time(point["time"]).timestamp()*1000)
         latency = point["value"]
         yield (labels["vu"],int(labels["iteration"]),labels["path"],end-latency,latency,labels["outcome"])
 
@@ -78,7 +84,12 @@ def recompute(iter_rows, negative):
             if i < 12:
                 require(grid[i+1,"order"][0]-refunds[0]-refunds[1] >= 235, "worker pacing differs from 250 ms")
     require(negative or all(s == "ok" for rows in cases.values() for i,p,t,d,s in rows if i<3), "warm-up failed")
-    observations = [(t,d,s) for rows in cases.values() for i,p,t,d,s in rows if i>=3]
+    measured_workers = [[(t,d,s) for i,p,t,d,s in rows if i>=3] for rows in cases.values()]
+    windows = [(min(t for t,_,_ in rows), max(t+d for t,d,_ in rows)) for rows in measured_workers]
+    overlap = min(end for _,end in windows) - max(start for start,_ in windows)
+    shortest = min(end-start for start,end in windows)
+    require(shortest > 0 and 10 * overlap >= 7 * shortest, "worker measurement windows do not overlap sufficiently")
+    observations = measured_workers[0] + measured_workers[1]
     times = sorted(d for _,d,_ in observations)
     span = max(t+d for t,d,_ in observations)-min(t for t,d,_ in observations)
     require(span > 1500, "effective duration disagrees with workload")
@@ -119,9 +130,11 @@ def verify(record, contents, instance, tool, negative, expected_scope):
         lighthouse = json.loads(contents[kind])
         require(lighthouse["finalDisplayedUrl"]==origin+"/?lab_run="+instance and not lighthouse.get("runtimeError"),
                 "Lighthouse report provenance")
-        require(lighthouse["configSettings"]["throttlingMethod"]=="simulate" and
-                lighthouse["configSettings"]["throttling"]["cpuSlowdownMultiplier"]==1 and
-                lighthouse["configSettings"]["formFactor"]=="desktop", "unexpected Lighthouse conditions")
+        settings = lighthouse["configSettings"]
+        expected_throttling = {"cpuSlowdownMultiplier":1, "rttMs":40, "throughputKbps":10240}
+        require(settings["throttlingMethod"]=="simulate" and settings["formFactor"]=="desktop" and
+                all(settings["throttling"].get(k)==v for k,v in expected_throttling.items()),
+                "unexpected Lighthouse conditions")
         require(report["metrics"]=={k:round(lighthouse["audits"][k]["numericValue"]*1000) for k in AUDITS},
                 "Lighthouse metrics mismatch")
         verdict = "PASS"
@@ -180,21 +193,35 @@ def mutate(evidence):
         next(a for a in receipt["artifacts"] if a["id"]=="report.json").update(
             bytes=len(changed),sha256=sha256(changed).hexdigest())
 
+    def replace_k6_points(receipt, files, edit):
+        points = [json.loads(line) for line in files["k6.ndjson"].splitlines()]
+        for point in points:
+            if (point["type"], point["metric"]) == ("Point","lab_wall_ms"):
+                edit(point["data"])
+        blob = "\n".join(json.dumps(point) for point in points).encode("utf-8")
+        files["k6.ndjson"] = blob
+        next(a for a in receipt["artifacts"] if a["id"]=="k6.ndjson").update(
+            bytes=len(blob), sha256=sha256(blob).hexdigest())
+        return blob
+
+    def serialize_workers(receipt, files):
+        def shift_second_worker(data):
+            if data["tags"]["vu"] == "2":
+                timestamp = point_time(data["time"])
+                data["time"] = (timestamp + timedelta(seconds=10)).isoformat()
+
+        replace_k6_points(receipt, files, shift_second_worker)
+
     def above_threshold(r, f):
         report = json.loads(f["report.json"])
         instance, origin = report["scope"]["invocationId"], report["endpoint"]
-        points = [json.loads(line) for line in f["k6.ndjson"].splitlines()]
-        for point in points:
-            if (point["type"], point["metric"]) != ("Point","lab_wall_ms"):
-                continue
-            data = point["data"]
+        def exceed_budget(data):
             labels = data["tags"]
             started = 1_780_000_000 + int(labels["iteration"])*2.5
             started += 1.1 if labels["path"] == "refunds" else 0
             data.update(value=1100, time=datetime.fromtimestamp(started+1.1, timezone.utc).isoformat())
-        blob = "\n".join(json.dumps(point) for point in points).encode("utf-8")
-        f["k6.ndjson"] = blob
-        next(a for a in r["artifacts"] if a["id"]=="k6.ndjson").update(bytes=len(blob),sha256=sha256(blob).hexdigest())
+
+        blob = replace_k6_points(r, f, exceed_budget)
         measured = recompute(k6_rows(blob, instance, origin), False)
         require(measured["p95Ms"] > 1000 and measured["status"]=="FAIL", "invalid threshold control")
         alter_json(r, f, lambda s:s.update(metrics=measured))
@@ -208,6 +235,11 @@ def mutate(evidence):
         "omitted_errors": (-1,lambda r,f:alter_json(r,f,lambda s:s["metrics"].update(errorRatePpm=0))),
         "incomplete_green": (0,lambda r,f:r.update(executionStatus="EFFECT_UNKNOWN")),
         "threshold_green": (0, above_threshold),
+        "serial_workers": (0, serialize_workers),
+    }
+    expected_rejections = {
+        "threshold_green": "unexpected threshold or assertions outcome",
+        "serial_workers": "worker measurement windows do not overlap sufficiently",
     }
     confirmed = []
     for label,(index,operation) in trials.items():
@@ -216,8 +248,8 @@ def mutate(evidence):
         try:
             verify(receipt,files,*args)
         except ValueError as error:
-            if label == "threshold_green":
-                require(str(error) == "unexpected threshold or assertions outcome", "threshold rejected for unrelated reason")
+            if label in expected_rejections:
+                require(str(error) == expected_rejections[label], f"{label} rejected for unrelated reason")
             confirmed.append(label)
     try:
         verify_inventory([item[2] for item in evidence[:-1]])

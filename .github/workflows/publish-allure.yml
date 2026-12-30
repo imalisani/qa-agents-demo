@@ -548,6 +548,19 @@ jobs:
           npx playwright install --with-deps chromium
           jmeter_home="$(python -B performance/experiment/install_jmeter.py)"
           echo "LAB_JMETER_HOME=$jmeter_home" >> "$GITHUB_ENV"
+      - name: Allow the pinned Chromium sandbox to use user namespaces
+        shell: bash
+        run: |
+          policy=/proc/sys/kernel/apparmor_restrict_unprivileged_userns
+          if [[ -r "$policy" ]] && [[ "$(cat "$policy")" == 1 ]]; then
+            chrome="$(node -p "require('playwright').chromium.executablePath()")"
+            [[ "$chrome" =~ ^/home/runner/\.cache/ms-playwright/chromium-[0-9]+/chrome-linux64/chrome$ ]]
+            test -x "$chrome"
+            profile="$(mktemp)"
+            printf 'abi <abi/4.0>,\ninclude <tunables/global>\nprofile qa-performance-chromium "%s" flags=(unconfined) {\n  userns,\n}\n' "$chrome" > "$profile"
+            sudo apparmor_parser --replace "$profile"
+            rm -- "$profile"
+          fi
       - name: Audit JMeter runtime coordinates
         run: python -B performance/experiment/audit_jmeter.py
       - name: Run alternating workloads, Lighthouse and the negative control
