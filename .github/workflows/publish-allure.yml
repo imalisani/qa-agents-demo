@@ -486,11 +486,6 @@ jobs:
           python -m pip install --require-hashes --only-binary=:all: -r automation/python-mobile/requirements-android.txt
           python -m pip install pip-audit==2.10.1
           python -m pip_audit --disable-pip --require-hashes -r automation/python-mobile/requirements-android.txt
-      - name: Compile and sign the lab APK
-        shell: bash
-        run: |
-          sdkmanager 'build-tools;35.0.0' 'platforms;android-35'
-          bash automation/python-mobile/android/build.sh
       - name: Enable access to the hosted runner KVM device
         shell: bash
         run: |
@@ -509,7 +504,9 @@ jobs:
           emulator-boot-timeout: 360
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -no-metrics
           disable-animations: true
-          script: python -B automation/python-mobile/gate.py android --approve-local
+          script: |
+            bash automation/python-mobile/android/build.sh
+            python -B automation/python-mobile/gate.py android --approve-local
       - name: Preserve Android evidence
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1

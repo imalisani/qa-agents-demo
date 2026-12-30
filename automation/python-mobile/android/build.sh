@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 sdk="${ANDROID_HOME:?ANDROID_HOME is required}"
-tools="$sdk/build-tools/35.0.0"
+tools="$sdk/build-tools/37.0.0"
 platform="$sdk/platforms/android-35/android.jar"
 module="$(cd "$(dirname "$0")" && pwd)"
 out="$(realpath -m "$module/../../../test-results/python-mobile-apk")"

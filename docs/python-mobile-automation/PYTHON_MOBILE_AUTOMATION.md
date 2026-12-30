@@ -24,7 +24,7 @@ flowchart LR
 
 ## Toolchain
 
-CI fija CPython 3.14.10, Pytest 9.2.0, Node 24.22.3, Appium Server 4.2.0, Appium Python Client 6.8.3, Selenium 4.55.0 y UiAutomator2 10.13.2. Los requisitos PyPI incluyen hashes y el módulo Appium tiene lockfile npm. El APK se compila con JDK Temurin 17, Android Platform 35 y Build Tools 35.0.0. El job usa Ubuntu 24.04, AVD Pixel 2 API 35 x86_64 AOSP y Android Emulator 36.1.9 build 13823996. Se registra el SHA-256 del APK firmado con una clave efímera de laboratorio. [Instalación de Appium](https://appium.io/docs/en/latest/quickstart/install/) · [UiAutomator2](https://appium.github.io/appium-uiautomator2-driver/v10/getting-started/)
+CI fija CPython 3.14.10, Pytest 9.2.0, Node 24.22.3, Appium Server 4.2.0, Appium Python Client 6.8.3, Selenium 4.55.0 y UiAutomator2 10.13.2. Los requisitos PyPI incluyen hashes y el módulo Appium tiene lockfile npm. El APK se compila con JDK Temurin 17, Android Platform 35 y Build Tools 37.0.0. El job usa Ubuntu 24.04, AVD Pixel 2 API 35 x86_64 AOSP y Android Emulator 36.1.9 build 13823996. Se registra el SHA-256 del APK firmado con una clave efímera de laboratorio. [Instalación de Appium](https://appium.io/docs/en/latest/quickstart/install/) · [UiAutomator2](https://appium.github.io/appium-uiautomator2-driver/v10/getting-started/)
 
 ## Ejecución
 
@@ -37,7 +37,7 @@ python -B automation/python-mobile/test_policy.py
 python -B automation/python-mobile/gate.py python --approve-local
 ```
 
-En Ubuntu con SDK y JDK, instalar `platforms;android-35`, `build-tools;35.0.0` y `system-images;android-35;default;x86_64`. Levantar un emulador nuevo y descartable en el puerto 5554. El script del gate exige que corresponda a un emulador API 35 x86_64 iniciado. El workflow de CI fija los parámetros de arranque, instala las dependencias y termina el emulador al finalizar.
+En Ubuntu con SDK y JDK, instalar `platforms;android-35`, `build-tools;37.0.0` y `system-images;android-35;default;x86_64`. Levantar un emulador nuevo y descartable en el puerto 5554. El script del gate exige que corresponda a un emulador API 35 x86_64 iniciado. El workflow de CI fija los parámetros de arranque, instala las dependencias y termina el emulador al finalizar.
 
 ```text
 npm ci --prefix automation/python-mobile/appium --ignore-scripts
