@@ -1,0 +1,62 @@
+[
+  {
+    "original": "xstream-1.4.20.jar",
+    "coordinate": "com.thoughtworks.xstream:xstream:1.4.21",
+    "sha256": "f56586f3de59ae2a49430acbc9f27942b8c5cebec9245c869fae7136733333ec"
+  },
+  {
+    "original": "jackson-annotations-2.16.1.jar",
+    "coordinate": "com.fasterxml.jackson.core:jackson-annotations:2.23",
+    "sha256": "e5b60c3088e0887b290ff9226394354589a1dad583743944b7f5538661056b4c"
+  },
+  {
+    "original": "jackson-core-2.16.1.jar",
+    "coordinate": "com.fasterxml.jackson.core:jackson-core:2.23.1",
+    "sha256": "1c12e69c46a89eef0d503b7e34bf9c9571e7e1d1b01e700b64bfea6f09c9b0c2"
+  },
+  {
+    "original": "jackson-databind-2.16.1.jar",
+    "coordinate": "com.fasterxml.jackson.core:jackson-databind:2.23.1",
+    "sha256": "cf26cec378c03dd1608031508327240b1c639d12d0a9d1570120ce4c5e3cfb14"
+  },
+  {
+    "original": "json-smart-2.5.0.jar",
+    "coordinate": "net.minidev:json-smart:2.6.1",
+    "sha256": "30f83e94e2ed0fe0e090b5d00fcae8bc0c95aa6883d3b9601ea67fc51418237e"
+  },
+  {
+    "original": "accessors-smart-2.5.0.jar",
+    "coordinate": "net.minidev:accessors-smart:2.6.1",
+    "sha256": "05d0bbc1ca20163b8ed60a45596d95ed526a71732c47e5cc58e6454d6a5c9694"
+  },
+  {
+    "original": "commons-lang3-3.14.0.jar",
+    "coordinate": "org.apache.commons:commons-lang3:3.22.0",
+    "sha256": "2ea88052c8662bf51874f4159467ba24b040b22dfd54d2596e11936896c76192"
+  },
+  {
+    "original": "jsoup-1.17.1.jar",
+    "coordinate": "org.jsoup:jsoup:1.24.1",
+    "sha256": "fabbb4aaf7fb5340aed0613826ecd110427999d765d8e0367cedde2950d7097c"
+  },
+  {
+    "original": "log4j-1.2-api-2.22.1.jar",
+    "coordinate": "org.apache.logging.log4j:log4j-1.2-api:2.26.1",
+    "sha256": "6f063c9c533788cb548d88ddb4bc7c59fbdb830182fc23d19e8d16ed0d8e2986"
+  },
+  {
+    "original": "log4j-api-2.22.1.jar",
+    "coordinate": "org.apache.logging.log4j:log4j-api:2.26.1",
+    "sha256": "f1810a4704ccce019d02bba029dc02a4f2ac0c997f647b465e7d409c1927f822"
+  },
+  {
+    "original": "log4j-core-2.22.1.jar",
+    "coordinate": "org.apache.logging.log4j:log4j-core:2.26.1",
+    "sha256": "2ec8c3bf5a6d7c89be8620116a2fc973f7dda1ad0261ad393c4d4726edfd3dcb"
+  },
+  {
+    "original": "log4j-slf4j-impl-2.22.1.jar",
+    "coordinate": "org.apache.logging.log4j:log4j-slf4j-impl:2.26.1",
+    "sha256": "1afc7b00db35d6bdc309b35cee01dd114b292c2d903975f2987da870b24cea6e"
+  }
+]
