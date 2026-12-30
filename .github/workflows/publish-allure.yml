@@ -420,9 +420,107 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
 
+  python_automation:
+    name: Python Automation (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: '24.22.3'
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.14.10'
+      - name: Install and audit Python Automation dependencies
+        shell: bash
+        run: |
+          npm ci --ignore-scripts
+          python -m pip install --require-hashes --only-binary=:all: -r automation/python-mobile/requirements.txt
+          python -m pip install pip-audit==2.10.1
+          python -m pip_audit --disable-pip --require-hashes -r automation/python-mobile/requirements.txt
+      - name: Execute and validate Python Automation
+        shell: bash
+        run: |
+          python -B automation/python-mobile/test_policy.py
+          python -B automation/python-mobile/gate.py python --approve-local
+      - name: Preserve Python Automation evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: lab-python-${{ matrix.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: test-results/python-mobile/
+          if-no-files-found: warn
+          retention-days: 14
+
+  android_automation:
+    name: Android Mobile Automation (Ubuntu API 35)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: '24.22.3'
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.14.10'
+      - uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6.0.1
+        with:
+          distribution: temurin
+          java-version: '17.0.21+100000002'
+      - name: Install and audit Android Automation dependencies
+        shell: bash
+        run: |
+          npm ci --ignore-scripts
+          npm ci --prefix automation/python-mobile/appium --ignore-scripts
+          npm audit --prefix automation/python-mobile/appium --audit-level=high
+          python -m pip install --require-hashes --only-binary=:all: -r automation/python-mobile/requirements-android.txt
+          python -m pip install pip-audit==2.10.1
+          python -m pip_audit --disable-pip --require-hashes -r automation/python-mobile/requirements-android.txt
+      - name: Enable access to the hosted runner KVM device
+        shell: bash
+        run: |
+          sudo chgrp "$(id -gn)" /dev/kvm
+          sudo chmod g+rw,o-rwx /dev/kvm
+          test -w /dev/kvm
+      - name: Execute Appium on a fresh Android Emulator
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: 35
+          arch: x86_64
+          target: default
+          profile: pixel_2
+          emulator-build: 13823996
+          emulator-port: 5554
+          emulator-boot-timeout: 360
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot -no-metrics
+          disable-animations: true
+          script: |
+            bash automation/python-mobile/android/build.sh
+            python -B automation/python-mobile/gate.py android --approve-local
+      - name: Preserve Android evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: lab-android-ubuntu-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            test-results/python-mobile/
+            test-results/python-mobile-apk/refund-lab.apk
+          if-no-files-found: warn
+          retention-days: 14
+
   deploy:
     name: Publish verified report
-    needs: [quality, foundation, lab_qa, harness_poc, java_automation, javascript_automation]
+    needs: [quality, foundation, lab_qa, harness_poc, java_automation, javascript_automation, python_automation, android_automation]
     if: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
     permissions:
       pages: write
