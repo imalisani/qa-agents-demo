@@ -82,7 +82,8 @@ def recompute(iter_rows, negative):
             order, refunds = grid[i,"order"], grid[i,"refunds"]
             require(refunds[0] >= order[0], "within-iteration request order")
             if i < 12:
-                require(grid[i+1,"order"][0]-refunds[0]-refunds[1] >= 235, "worker pacing differs from 250 ms")
+                pause_ms = grid[i+1,"order"][0] - refunds[0] - refunds[1]
+                require(235 <= pause_ms <= 350, "worker pacing outside 235–350 ms")
     require(negative or all(s == "ok" for rows in cases.values() for i,p,t,d,s in rows if i<3), "warm-up failed")
     measured_workers = [[(t,d,s) for i,p,t,d,s in rows if i>=3] for rows in cases.values()]
     windows = [(min(t for t,_,_ in rows), max(t+d for t,d,_ in rows)) for rows in measured_workers]
@@ -212,6 +213,14 @@ def mutate(evidence):
 
         replace_k6_points(receipt, files, shift_second_worker)
 
+    def slow_workers(receipt, files):
+        def extend_pause(data):
+            timestamp = point_time(data["time"])
+            extra_ms = 750 * int(data["tags"]["iteration"])
+            data["time"] = (timestamp + timedelta(milliseconds=extra_ms)).isoformat()
+
+        replace_k6_points(receipt, files, extend_pause)
+
     def above_threshold(r, f):
         report = json.loads(f["report.json"])
         instance, origin = report["scope"]["invocationId"], report["endpoint"]
@@ -236,10 +245,12 @@ def mutate(evidence):
         "incomplete_green": (0,lambda r,f:r.update(executionStatus="EFFECT_UNKNOWN")),
         "threshold_green": (0, above_threshold),
         "serial_workers": (0, serialize_workers),
+        "slow_workers": (0, slow_workers),
     }
     expected_rejections = {
         "threshold_green": "unexpected threshold or assertions outcome",
         "serial_workers": "worker measurement windows do not overlap sufficiently",
+        "slow_workers": "worker pacing outside 235–350 ms",
     }
     confirmed = []
     for label,(index,operation) in trials.items():
