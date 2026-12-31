@@ -1,0 +1,337 @@
+{
+  "Saxon-HE-11.6.jar": [
+    "net.sf.saxon:Saxon-HE",
+    "11.6",
+    "6e482b8130b362fc38ef5c9dee4bac9b085b3aaa7d5bc91bc1888d765c8696f8"
+  ],
+  "annotations-24.1.0.jar": [
+    "org.jetbrains:annotations",
+    "24.1.0",
+    "27a770dc7ce50500918bb8c3c0660c98290630ec796b5e3cf6b90f403b3033c6"
+  ],
+  "apiguardian-api-1.1.2.jar": [
+    "org.apiguardian:apiguardian-api",
+    "1.1.2",
+    "b509448ac506d607319f182537f0b35d71007582ec741832a1f111e5b5b70b38"
+  ],
+  "asm-9.6.jar": [
+    "org.ow2.asm:asm",
+    "9.6",
+    "3c6fac2424db3d4a853b669f4e3d1d9c3c552235e19a319673f887083c2303a1"
+  ],
+  "bsf-2.4.0.jar": [
+    "bsf:bsf",
+    "2.4.0",
+    "f873773deb91c1a1c12150f6cdb13b8a2e1b496a75ac903c4bbfa103b363a7c7"
+  ],
+  "bsh-2.0b6.jar": [
+    "org.apache-extras.beanshell:bsh",
+    "2.0b6",
+    "a17955976070c0573235ee662f2794a78082758b61accffce8d3f8aedcd91047"
+  ],
+  "caffeine-2.9.3.jar": [
+    "com.github.ben-manes.caffeine:caffeine",
+    "2.9.3",
+    "1e0a7bbef1dd791653143f3f05d0e489934bf5481e58a87c9e619cd46b68729b"
+  ],
+  "checker-qual-3.42.0.jar": [
+    "org.checkerframework:checker-qual",
+    "3.42.0",
+    "ccaedd33af0b7894d9f2f3b644f4d19e43928e32902e61ac4d10777830f5aac7"
+  ],
+  "commons-jvm-4.1.0.jar": [
+    "org.jetbrains.lets-plot:commons-jvm",
+    "4.1.0",
+    "fec8b0335b7e50d0593e1406eeb82eedb8f9b4fcca9bfbcb1c7c008ff08e79a7"
+  ],
+  "darklaf-core-2.7.3.jar": [
+    "com.github.weisj:darklaf-core",
+    "2.7.3",
+    "82180588db345953b399a12a6ed0c7ef6cee08ea5a0dac926a69c0d4029f2b8b"
+  ],
+  "darklaf-extensions-rsyntaxarea-0.3.4.jar": [
+    "com.github.weisj:darklaf-extensions-rsyntaxarea",
+    "0.3.4",
+    "dc9b09fea1a786d8dcd004733fe6b47246719c3fda6e5e5f5baa2ca0d6e776ab"
+  ],
+  "darklaf-macos-2.7.3.jar": [
+    "com.github.weisj:darklaf-macos",
+    "2.7.3",
+    "3401f62733c3e7a92d628ab6bb2c1b280db6288036eec02a69c33c953d4b93d3"
+  ],
+  "darklaf-native-utils-2.7.3.jar": [
+    "com.github.weisj:darklaf-native-utils",
+    "2.7.3",
+    "40d1be883d8d6c66601c4fb1ce0f3cd876932bc13eed8313142cadda8b813e85"
+  ],
+  "darklaf-platform-base-2.7.3.jar": [
+    "com.github.weisj:darklaf-platform-base",
+    "2.7.3",
+    "76a2b1620876b642d5b9457b2583e510f07eb33f857b60f5ba80a5b99a6aceab"
+  ],
+  "darklaf-property-loader-2.7.3.jar": [
+    "com.github.weisj:darklaf-property-loader",
+    "2.7.3",
+    "0593abb3b390c140b0d666c2926207cbcc1b291d6e4be12e28d91a5d1eb2a32e"
+  ],
+  "darklaf-theme-2.7.3.jar": [
+    "com.github.weisj:darklaf-theme",
+    "2.7.3",
+    "5ce297afd186f26bfc2c9aa51584b2a8bdb1dc50c5c7ccd37e171b227cacf084"
+  ],
+  "darklaf-utils-2.7.3.jar": [
+    "com.github.weisj:darklaf-utils",
+    "2.7.3",
+    "b5cdc7d4f719382280c0b5cf010aee2a260cbe5182079bef2042e14d106353b5"
+  ],
+  "darklaf-windows-2.7.3.jar": [
+    "com.github.weisj:darklaf-windows",
+    "2.7.3",
+    "9fc9044f4cb060dd6e64522df594f16f00326e751692fa40ce5047e733cb3aaa"
+  ],
+  "datamodel-jvm-4.1.0.jar": [
+    "org.jetbrains.lets-plot:datamodel-jvm",
+    "4.1.0",
+    "3960e50f5375f14b94b9079860b58ac8e3b00a8f83610c607c4c51c3c7457539"
+  ],
+  "deprecated-in-v4-jvm-4.1.0.jar": [
+    "org.jetbrains.lets-plot:deprecated-in-v4-jvm",
+    "4.1.0",
+    "3823c0b0df151673f767015bba240447a281dce5b7b3a22f8d370c1f243ef94d"
+  ],
+  "freemarker-2.3.32.jar": [
+    "org.freemarker:freemarker",
+    "2.3.32",
+    "04d65ec1bde6cea20e3495d5e78ef96ab774d9936434861d3254bd88e7e94f92"
+  ],
+  "groovy-3.0.20.jar": [
+    "org.codehaus.groovy:groovy",
+    "3.0.20",
+    "1bcdd2fa1f8f062234cb6ed5b8c9c56a5876a9493afef3221f22dd4f92589736"
+  ],
+  "groovy-datetime-3.0.20.jar": [
+    "org.codehaus.groovy:groovy-datetime",
+    "3.0.20",
+    "2de4a2bc1dc5b063d30fc7dd7ddb4650da8ed94176ea2f85e99bb02af44a4d9e"
+  ],
+  "groovy-dateutil-3.0.20.jar": [
+    "org.codehaus.groovy:groovy-dateutil",
+    "3.0.20",
+    "75cae7acdcf46b13cb32768216ef375eca75f1a1dc2dfe06d00a3291961aec91"
+  ],
+  "groovy-jmx-3.0.20.jar": [
+    "org.codehaus.groovy:groovy-jmx",
+    "3.0.20",
+    "bb4100d324923a873eae366266682e55adb182c96de99f815cd0a15bacb3df6d"
+  ],
+  "groovy-json-3.0.20.jar": [
+    "org.codehaus.groovy:groovy-json",
+    "3.0.20",
+    "ea34a860bae73f916c8f4fc3ec6006462ae72e3b67d76ae8fa30db68ec754f7b"
+  ],
+  "groovy-jsr223-3.0.20.jar": [
+    "org.codehaus.groovy:groovy-jsr223",
+    "3.0.20",
+    "f5fd449d8ac64009c569dd6e81b431408b27eda75d6b54db2f9983442d579974"
+  ],
+  "groovy-sql-3.0.20.jar": [
+    "org.codehaus.groovy:groovy-sql",
+    "3.0.20",
+    "3cc75b90719ab516929bbc6b4dbc27a8a8df415ba1f95ce5cf57fb5a7233c842"
+  ],
+  "groovy-templates-3.0.20.jar": [
+    "org.codehaus.groovy:groovy-templates",
+    "3.0.20",
+    "3485ae9cba0bf625ea3f5325833c194a6d59994cf01a28db5a976851b6564f7b"
+  ],
+  "groovy-xml-3.0.20.jar": [
+    "org.codehaus.groovy:groovy-xml",
+    "3.0.20",
+    "45f8fc9e1e392ab902369e03c985e4230b3429e4c2b06c0e3bf09180c3ed5e8e"
+  ],
+  "hamcrest-2.2.jar": [
+    "org.hamcrest:hamcrest",
+    "2.2",
+    "5e62846a89f05cd78cd9c1a553f340d002458380c320455dd1f8fc5497a8a1c1"
+  ],
+  "hamcrest-core-2.2.jar": [
+    "org.hamcrest:hamcrest-core",
+    "2.2",
+    "094f5d92b4b7d9c8a2bf53cc69d356243ae89c3499457bcb4b92f7ed3bf95879"
+  ],
+  "jcharts-0.7.5.jar": [
+    "jcharts:jcharts",
+    "0.7.5",
+    "c0fdb330280ff7223923e399be06b7575c1920451faaeb29333f9c2b0f5d2ddc"
+  ],
+  "jodd-core-5.0.13.jar": [
+    "org.jodd:jodd-core",
+    "5.0.13",
+    "a77cf7400ef90c946a70ffa410920e9b62ac6bf9e0d8b2d6d185e894313b285b"
+  ],
+  "jodd-lagarto-5.0.13.jar": [
+    "org.jodd:jodd-lagarto",
+    "5.0.13",
+    "47b35d8323e8ebc716f6a88d217b438d36dffafbdefa7724c5e9c85ac7c8bff2"
+  ],
+  "jodd-log-5.0.13.jar": [
+    "org.jodd:jodd-log",
+    "5.0.13",
+    "0fdf30d3b6c27ac78545a226a62c9f2f5675d3168ca91561968a5e0db73c232d"
+  ],
+  "jodd-props-5.0.13.jar": [
+    "org.jodd:jodd-props",
+    "5.0.13",
+    "f1029ee3be973df0c4a65dac2d18c718116d83c11a0e2fa526344dc7537a4f45"
+  ],
+  "jorphan.jar": [
+    "org.apache.jmeter:jorphan",
+    "5.6.3",
+    "304d51667db74eb6732676273ae548cce94505db7542989e0b7281b48bd1fc4c"
+  ],
+  "json-path-2.8.0.jar": [
+    "com.jayway.jsonpath:json-path",
+    "2.8.0",
+    "9601707e95cd79fb98570a01ea8cfb857b5cde948744d6e0edf733c11002c95b"
+  ],
+  "junit-4.13.2.jar": [
+    "junit:junit",
+    "4.13.2",
+    "8e495b634469d64fb8acfa3495a065cbacc8a0fff55ce1e31007be4c16dc57d3"
+  ],
+  "kotlin-logging-jvm-2.0.5.jar": [
+    "io.github.microutils:kotlin-logging-jvm",
+    "2.0.5",
+    "c1d9a50adba57d4a948dea6bfa63136c18cb73bab6ae97aa820bff7a44a5903e"
+  ],
+  "kotlin-stdlib-1.9.22.jar": [
+    "org.jetbrains.kotlin:kotlin-stdlib",
+    "1.9.22",
+    "6abe146c27864138b874ccccfe5f534e3eb923c99a1b7b5d45494ee5694f3e0a"
+  ],
+  "kotlin-stdlib-jdk7-1.9.10.jar": [
+    "org.jetbrains.kotlin:kotlin-stdlib-jdk7",
+    "1.9.10",
+    "ac6361bf9ad1ed382c2103d9712c47cdec166232b4903ed596e8876b0681c9b7"
+  ],
+  "kotlin-stdlib-jdk8-1.9.10.jar": [
+    "org.jetbrains.kotlin:kotlin-stdlib-jdk8",
+    "1.9.10",
+    "a4c74d94d64ce1abe53760fe0389dd941f6fc558d0dab35e47c085a11ec80f28"
+  ],
+  "kotlinx-coroutines-core-jvm-1.7.3.jar": [
+    "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm",
+    "1.7.3",
+    "1ab3acc38f3e7355c4f9d1ec62107a46fa73c899f3070d055e5d4373dfe67e12"
+  ],
+  "kotlinx-coroutines-swing-1.7.3.jar": [
+    "org.jetbrains.kotlinx:kotlinx-coroutines-swing",
+    "1.7.3",
+    "3145fd68ad71ec6100924f74f1b6d52d22250dc2771a56b4f164c2a22fb50cac"
+  ],
+  "lets-plot-common-4.1.0.jar": [
+    "org.jetbrains.lets-plot:lets-plot-common",
+    "4.1.0",
+    "bf5c2e4d92bccd91b24126d63be31ae21883ea920e3cc3cd619354baa4a87deb"
+  ],
+  "mongo-java-driver-2.14.3.jar": [
+    "org.mongodb:mongo-java-driver",
+    "2.14.3",
+    "9c749e57cac3c10ad9e6719dc8e8fdeec384b18b8a4644ecbf78863b7576267e"
+  ],
+  "oro-2.0.8.jar": [
+    "oro:oro",
+    "2.0.8",
+    "e00ccdad5df7eb43fdee44232ef64602bf63807c2d133a7be83ba09fd49af26e"
+  ],
+  "platf-awt-jvm-4.1.0.jar": [
+    "org.jetbrains.lets-plot:platf-awt-jvm",
+    "4.1.0",
+    "c5a5055678c0bc3139d1d1f91465e535a76a070ea60c995e7eddce2520f3f04a"
+  ],
+  "plot-base-jvm-4.1.0.jar": [
+    "org.jetbrains.lets-plot:plot-base-jvm",
+    "4.1.0",
+    "444fc9e37f3b8db0ccc91e9d43938d954b0bb379b023b12b89b3d9791b644a23"
+  ],
+  "plot-builder-jvm-4.1.0.jar": [
+    "org.jetbrains.lets-plot:plot-builder-jvm",
+    "4.1.0",
+    "4edf24b72ec64f1b3af5c0abbd7efe18bc25ca1b25a97a64c875600383cb8520"
+  ],
+  "plot-stem-jvm-4.1.0.jar": [
+    "org.jetbrains.lets-plot:plot-stem-jvm",
+    "4.1.0",
+    "94e5a3102d70cc814abf6c5d6f1a76b2d1377dd01310574ad0a92ab71c3bb953"
+  ],
+  "reactive-streams-1.0.4.jar": [
+    "org.reactivestreams:reactive-streams",
+    "1.0.4",
+    "f75ca597789b3dac58f61857b9ac2e1034a68fa672db35055a8fb4509e325f28"
+  ],
+  "rhino-1.7.14.jar": [
+    "org.mozilla:rhino",
+    "1.7.14",
+    "c9290b0d801bf0dbbbc44338e0f769b7650a0c5d04e6bb1aeb85775c0211b003"
+  ],
+  "rsyntaxtextarea-3.3.4.jar": [
+    "com.fifesoft:rsyntaxtextarea",
+    "3.3.4",
+    "cbcd2167afd58ffce616d9bd2d95c94dd3f951e62486b56462ce0abe3ca6f8ec"
+  ],
+  "serializer-2.7.3.jar": [
+    "xalan:serializer",
+    "2.7.3",
+    "5f6804bacdfdb3ccc52d2538536fab8986696d61559b081054a420c653806667"
+  ],
+  "swing-extensions-laf-support-0.1.3.jar": [
+    "com.github.weisj:swing-extensions-laf-support",
+    "0.1.3",
+    "0c8603056c78095e2b015e796d28684cbd0759cd68c8fa010cd891fc269cf7f8"
+  ],
+  "swing-extensions-visual-padding-0.1.3.jar": [
+    "com.github.weisj:swing-extensions-visual-padding",
+    "0.1.3",
+    "5f45461409505b35ede425e31f288e7a67d1196ab04cf5297571fd3515d0fd14"
+  ],
+  "xalan-2.7.3.jar": [
+    "xalan:xalan",
+    "2.7.3",
+    "febd48bb133a96c447282213951a6b74ea7fb45c0d896121296c014316bda6b0"
+  ],
+  "xercesImpl-2.12.2.jar": [
+    "xerces:xercesImpl",
+    "2.12.2",
+    "6fc991829af1708d15aea50c66f0beadcd2cfeb6968e0b2f55c1b0909883fe16"
+  ],
+  "xml-apis-1.4.01.jar": [
+    "xml-apis:xml-apis",
+    "1.4.01",
+    "a840968176645684bb01aed376e067ab39614885f9eee44abe35a5f20ebe7fad"
+  ],
+  "xml-apis-ext-1.3.04.jar": [
+    "xml-apis:xml-apis-ext",
+    "1.3.04",
+    "d0b4887dc34d57de49074a58affad439a013d0baffa1a8034f8ef2a5ea191646"
+  ],
+  "xmlgraphics-commons-2.9.jar": [
+    "org.apache.xmlgraphics:xmlgraphics-commons",
+    "2.9",
+    "2ebd333ab2a624514793c336e3af086608673286fe37ba1e639e0ac3e1b58be2"
+  ],
+  "xmlpull-1.1.3.1.jar": [
+    "xmlpull:xmlpull",
+    "1.1.3.1",
+    "34e08ee62116071cbb69c0ed70d15a7a5b208d62798c59f2120bb8929324cb63"
+  ],
+  "xmlresolver-5.2.1-data.jar": [
+    "org.xmlresolver:xmlresolver",
+    "5.2.1",
+    "101ea528ca9007493b2c3bb2c4aaa8ce75d750fb8d95a0b409518b7b562a99b0"
+  ],
+  "xmlresolver-5.2.1.jar": [
+    "org.xmlresolver:xmlresolver",
+    "5.2.1",
+    "18c7b2d0a99c95d24c2ec9a7566afb88f3dc2bc5086666634d882c679a2037b4"
+  ]
+}

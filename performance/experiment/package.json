@@ -1,0 +1,9 @@
+{
+  "name": "refund-performance-experiment",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "dependencies": {
+    "lighthouse": "13.9.1"
+  }
+}

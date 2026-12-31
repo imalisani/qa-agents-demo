@@ -47,6 +47,21 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - name: Audit root dependencies
+        shell: bash
+        run: |
+          npm audit --package-lock-only --audit-level=high --json --include=dev > "$RUNNER_TEMP/npm-audit-root.json"
+          node scripts/validate-root-npm-audit.mjs "$RUNNER_TEMP/npm-audit-root.json"
+      - name: Preserve root dependency audit
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: root-npm-audit-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/npm-audit-root.json
+          if-no-files-found: error
+          retention-days: 14
+      - name: Verify root audit evidence controls
+        run: node --test scripts/validate-root-npm-audit.test.mjs
       - name: Install dependencies
         id: install
         run: npm ci
@@ -518,9 +533,70 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
 
+  performance_engineering:
+    name: Performance Engineering (Ubuntu)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: '24.22.3'
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.14.10'
+      - uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6.0.1
+        with:
+          distribution: temurin
+          java-version: '17.0.21+100000002'
+      - uses: grafana/setup-k6-action@c47136d33d365efbeb9ae7266908b5dcf98cdece # v1
+        with:
+          k6-version: '2.4.0'
+      - name: Install bounded and audited performance dependencies
+        shell: bash
+        run: |
+          npm ci --ignore-scripts
+          npm ci --prefix performance/experiment --ignore-scripts
+          npm audit --prefix performance/experiment --audit-level=high
+          npx playwright install --with-deps chromium
+          jmeter_home="$(python -B performance/experiment/install_jmeter.py)"
+          echo "LAB_JMETER_HOME=$jmeter_home" >> "$GITHUB_ENV"
+      - name: Allow the pinned Chromium sandbox to use user namespaces
+        shell: bash
+        run: |
+          policy=/proc/sys/kernel/apparmor_restrict_unprivileged_userns
+          if [[ -r "$policy" ]] && [[ "$(cat "$policy")" == 1 ]]; then
+            chrome="$(node -p "require('playwright').chromium.executablePath()")"
+            [[ "$chrome" =~ ^/home/runner/\.cache/ms-playwright/chromium-[0-9]+/chrome-linux64/chrome$ ]]
+            test -x "$chrome"
+            profile="$(mktemp)"
+            printf 'abi <abi/4.0>,\ninclude <tunables/global>\nprofile qa-performance-chromium "%s" flags=(unconfined) {\n  userns,\n}\n' "$chrome" > "$profile"
+            sudo apparmor_parser --replace "$profile"
+            rm -- "$profile"
+          fi
+      - name: Audit JMeter runtime coordinates
+        run: python -B performance/experiment/audit_jmeter.py
+      - name: Run alternating workloads, Lighthouse and the negative control
+        run: python -B performance/experiment/run_lab.py --approve-local
+      - name: Validate receipts, recompute metrics and reject mutations
+        run: python -B lab-quality/performance_profile.py
+      - name: Stage bounded performance evidence
+        if: ${{ !cancelled() }}
+        run: python -B performance/experiment/collect.py
+      - name: Preserve performance evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: lab-performance-${{ github.run_id }}-${{ github.run_attempt }}
+          path: test-results/performance-publish/
+          if-no-files-found: warn
+          retention-days: 14
+
   deploy:
     name: Publish verified report
-    needs: [quality, foundation, lab_qa, harness_poc, java_automation, javascript_automation, python_automation, android_automation]
+    needs: [quality, foundation, lab_qa, harness_poc, java_automation, javascript_automation, python_automation, android_automation, performance_engineering]
     if: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
     permissions:
       pages: write
