@@ -47,6 +47,21 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - name: Audit root dependencies
+        shell: bash
+        run: |
+          npm audit --package-lock-only --audit-level=high --json --include=dev > "$RUNNER_TEMP/npm-audit-root.json"
+          node scripts/validate-root-npm-audit.mjs "$RUNNER_TEMP/npm-audit-root.json"
+      - name: Preserve root dependency audit
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: root-npm-audit-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/npm-audit-root.json
+          if-no-files-found: error
+          retention-days: 14
+      - name: Verify root audit evidence controls
+        run: node --test scripts/validate-root-npm-audit.test.mjs
       - name: Install dependencies
         id: install
         run: npm ci
