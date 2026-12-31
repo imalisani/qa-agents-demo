@@ -4,6 +4,6 @@
   "version": "1.0.0",
   "devDependencies": {
     "appium": "4.2.0",
-    "appium-uiautomator2-driver": "10.13.2"
+    "appium-uiautomator2-driver": "10.13.3"
   }
 }
