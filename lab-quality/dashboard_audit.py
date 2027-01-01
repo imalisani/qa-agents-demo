@@ -99,6 +99,7 @@ def verify_product(data, raw):
     require(product["status"] == pack["status"] and product["gate"] == pack["qualityGate"]["state"]
             and product["complete"] == pack["qualityGate"]["complete"], "altered product verdict")
     require(product["counts"] == {key: pack["tests"][key] for key in PRODUCT_COUNTS}, "incorrect product denominator")
+    require(product["source"] == "qa-evidence", "wrong product evidence")
     require(product["limitations"] == public_limits(pack), "limitations discarded")
     require(len(product["gates"]) == 6, "missing gates")
     for suite, row in zip(SUITES, product["gates"]):
@@ -122,8 +123,9 @@ def verify_product(data, raw):
                 state = {"expected": "PASSED", "unexpected": "FAILED"}.get(test["status"], test["status"].upper())
                 mode = "SIMULATED_PROVIDER" if identity in {f"RF-T{n}" for n in range(26,31)} else "REAL_EXECUTION"
                 require(key not in expected_runs, "duplicated native Playwright identity")
-                expected_runs[key] = (test_id, identity, state, mode, False)
-    actual = {row["id"]: (row["runnerId"], row["logicalId"], row["state"], row["classification"], row["control"])
+                expected_runs[key] = (test_id, identity, state, mode, False, "qa-evidence", "Entorno desconocido", None)
+    actual = {row["id"]: (row["runnerId"], row["logicalId"], row["state"], row["classification"], row["control"],
+                          row["source"], row["platform"], row["receipt"])
               for row in data["executions"] if row["runner"] == "Playwright"}
     require(actual == expected_runs, "Playwright identity or result altered")
     require(product["logicalIds"] == sorted(observed), "logical scenarios counted twice")
@@ -168,7 +170,14 @@ def runners(data, originals):
                      if source.startswith(candidate)), None)
         if not kind or receipt["executionStatus"] != "COMPLETED":
             continue
-        report = read(location.with_name("cases.json" if kind == "java-automation" else "results.json"))
+        path = location.with_name("cases.json" if kind == "java-automation" else "results.json")
+        blob = path.read_bytes()
+        if kind != "java-automation":
+            signed_by_receipt = [entry for entry in receipt["artifacts"] if entry["id"] == "results.json"]
+            require(len(signed_by_receipt) == 1 and signed_by_receipt[0]["bytes"] == len(blob)
+                    and signed_by_receipt[0]["sha256"] == sha256(blob).hexdigest(), "runner report hash mismatch")
+        report = json.loads(blob)
+        platform_name = "Windows" if source.endswith("windows-latest") else "Ubuntu"
         if kind == "java-automation":
             platform = "win32" if source.endswith("windows-latest") else "linux"
             audit_java(location.parent.resolve(), receipt, report, receipt["runId"], receipt["commitSha"],
@@ -179,19 +188,23 @@ def runners(data, originals):
             require(report["scope"]["invocationId"] == receipt["invocationId"], "mixed JS report")
             control = report["suite"] == "negative"
             cases = report["cases"]
+            runner = {"cypress": "Cypress", "newman": "Postman / Newman", "webdriverio": "WebdriverIO"}[report["runner"]]
         else:
             require(report["invocationId"] == receipt["invocationId"], "mixed Python report")
             control = report["profile"] == "android-control"
+            runner = "Python / Pytest" if report["profile"] == "python" else "Appium / Android"
             cases = [dict(row, runnerTestId=test_id) for test_id, row in report["cases"].items()]
         for case in cases:
             test_id = case["runnerTestId"]
             match = re.search(r"\b(?:RF-T\d{2}|MOB\d{2}|JS-[SWN]\d{2})\b", case.get("logicalScenarioId") or "")
             key = f"{identity}:{test_id}"
             require(key not in expected, "duplicate native runner identity")
-            expected[key] = (source, identity, test_id, match[0] if match else None,
+            if kind == "java-automation":
+                runner = "Selenium / JUnit" if test_id.startswith("RefundUiTest.") else "REST Assured / JUnit"
+            expected[key] = (source, identity, test_id, match[0] if match else None, runner, platform_name,
                              "NEGATIVE_CONTROL" if control else case.get("classification", receipt["mode"]),
                              (case.get("result") or case["status"]).upper(), control)
-    actual = {row["id"]: (row["source"], row["receipt"], row["runnerId"], row["logicalId"],
+    actual = {row["id"]: (row["source"], row["receipt"], row["runnerId"], row["logicalId"], row["runner"], row["platform"],
                           row["classification"], row["state"], row["control"])
               for row in data["executions"] if row["source"] != "qa-evidence"}
     require(actual == expected, "runner provenance or simulation altered")
@@ -206,16 +219,28 @@ def verify_perf(data, raw):
         scope, values = native["scope"], native["metrics"]
         require(row["invocation"] == scope["invocationId"] and row["tool"] == native["tool"]
                 and row["negative"] is native["negative"] and row["result"] == native["verdict"], "performance verdict or identity altered")
+        require(row["source"] == "lab-performance", "wrong performance evidence")
+        resources = native["resources"]
+        require(row["cpuMs"] == resources["generatorUserMs"] + resources["generatorSystemMs"]
+                and row["rssKiB"] == resources["generatorPeakRssKiB"], "altered performance resource metric")
         if row["tool"] == "lighthouse":
             lighthouse = read(raw / row["invocation"] / "lighthouse.json")
-            lcp = lighthouse["audits"]["largest-contentful-paint"]["numericValue"]
-            require(abs(row["lcp"] - lcp) <= 0.000501 and row["p95"] is None and row["requests"] is None,
+            metrics = {"lcp": "largest-contentful-paint", "fcp": "first-contentful-paint",
+                       "cls": "cumulative-layout-shift", "tbt": "total-blocking-time"}
+            require(row["version"] == lighthouse["lighthouseVersion"]
+                    and all(abs(row[key] - lighthouse["audits"][name]["numericValue"]) <= 0.000501 for key, name in metrics.items())
+                    and all(row[key] is None for key in ("p50", "p95", "p99", "requests", "failures", "windowMs", "vus", "warmup")),
                     "frontend metric without source")
         else:
             compared = {"p50": "p50Ms", "p95": "p95Ms", "p99": "p99Ms",
                         "requests": "measuredRequests", "windowMs": "durationMs"}
+            workload = native["workload"]
+            version = re.search(r"\d+\.\d+\.\d+", native["versions"][row["tool"]])[0]
             require(all(row[key] == values[source] for key, source in compared.items())
-                    and row["failures"] == sum(values["errors"].values()), "altered performance metric")
+                    and row["failures"] == sum(values["errors"].values())
+                    and row["vus"] == workload["vus"] and row["warmup"] == workload["warmupPerVu"]
+                    and row["version"] == version and all(row[key] is None for key in ("lcp", "fcp", "cls", "tbt")),
+                    "altered performance metric")
             if row["tool"] == "jmeter" and not row["negative"]:
                 workers = Counter()
                 measured = []
@@ -243,13 +268,25 @@ def verify_workflows(data, corpus_root, native):
             status = state["status"] if valid else "INVALID_EVIDENCE"
             outcome = state["outcome"] if valid else "CHECKPOINT_VERSION"
             verdict = independently_reviewed[item["caseId"], item["runId"]]
-            transitions = [(row["transition"], row["approvalRef"], row["receiptRef"]) for row in state["trace"]] if valid else []
-            expected[(profile["runtime"], item["runId"])] = (status, outcome, verdict, transitions)
-    actual = {(row["runtime"], row["id"]): (row["status"], row["outcome"], row["audit"],
-                                          [(event["transition"], event["approval"], event["receipt"]) for event in row["trace"]])
-              for row in data["workflows"]}
-    require(actual == expected and len(actual) == len(data["workflows"])
-            and all(row["provider"] == "SIMULATED" for row in data["workflows"]), "altered workflow or provider mode")
+            events = [
+                dict(id=row["eventId"], parent=row["causationId"], role=row["agentRole"], node=row["node"],
+                     transition=row["transition"], attempt=row["attempt"], version=row["contractVersion"],
+                     approval=row["approvalRef"], receipt=row["receiptRef"])
+                for row in state["trace"]
+            ] if valid else []
+            key = profile["runtime"], item["runId"]
+            require(key not in expected, "duplicate native workflow")
+            ledger = item.get("crashLedger")
+            expected[key] = dict(id=item["runId"], runtime=profile["runtime"], caseId=item["caseId"],
+                                 status=status, outcome=outcome, audit=verdict, provider="SIMULATED",
+                                 activeMs=state["activeMs"] if valid else None,
+                                 retries=state["retries"] if valid else None,
+                                 invocations=state["invocations"] if valid else None,
+                                 approvals=[row["decision"] for row in state["decisions"]] if valid else [],
+                                 effects=len(ledger["effects"]) if valid and ledger else None,
+                                 trace=events, source="harness-poc-ubuntu-24.04", auditSource="lab-harness-audit-ubuntu-24.04")
+    actual = {(row["runtime"], row["id"]): row for row in data["workflows"]}
+    require(actual == expected and len(actual) == len(data["workflows"]), "altered workflow or provider mode")
 
 
 def verify_lab(data, directory, originals):
@@ -285,6 +322,9 @@ def verify_lab(data, directory, originals):
     expected[key, "Seguridad · npm raíz"] = summary(
         "FAILED" if severity["high"] + severity["critical"] else "PASSED", None, raw["dependencies"]["total"])
     require(results == expected and len(results) == len(data["lab"]), "laboratory verdict or population altered")
+    root = next(row for row in data["lab"] if row["source"] == "root-npm-audit")
+    detail = f"{severity['moderate']} moderados · {severity['high']} altos · {severity['critical']} críticos"
+    require(root["detail"] == detail, "altered audit severity")
 
 
 def verify(data, root, inventory, expected):
@@ -330,6 +370,16 @@ def mutate(data, verify_snapshot):
         ("omitted_product_limits", lambda d: d["product"].update(limitations=[]), "limitations discarded"),
         ("java_case_relabel", lambda d: next(i for i in d["executions"] if i["runner"] == "REST Assured / JUnit").update(logicalId="RF-T99"),
          "runner provenance or simulation altered"),
+        ("wrong_workflow_audit_link", lambda d: d["workflows"][0].update(auditSource="qa-evidence"), "altered workflow or provider mode"),
+        ("wrong_performance_link", lambda d: d["performance"][0].update(source="qa-evidence"), "wrong performance evidence"),
+        ("unsupported_effects", lambda d: d["workflows"][0].update(effects=42), "altered workflow or provider mode"),
+        ("wrong_runner_platform", lambda d: next(i for i in d["executions"] if i["runner"]=="Appium / Android").update(platform="Windows"),
+         "runner provenance or simulation altered"),
+        ("altered_causal_reference", lambda d: d["workflows"][0]["trace"][0].update(parent="evt-42"), "altered workflow or provider mode"),
+        ("altered_security_detail", lambda d: next(i for i in d["lab"] if i["source"]=="root-npm-audit").update(detail="0 moderados"),
+         "altered audit severity"),
+        ("wrong_product_link", lambda d: d["product"].update(source="lab-qa"), "wrong product evidence"),
+        ("altered_cpu", lambda d: d["performance"][0].update(cpuMs=123456), "altered performance resource metric"),
         ("agent_as_real", lambda d: d["workflows"][0].update(provider="REAL"), "altered workflow or provider mode"),
     ]
     rejected = []

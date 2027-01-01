@@ -10,7 +10,7 @@ El dashboard proyecta una ejecución de GitHub Actions en ocho vistas de lectura
 | `dashboard/source.ts` y `dashboard/project-data.ts` | Abren archivos acotados, cotejan ámbitos y hashes, y seleccionan campos públicos. Las fuentes que fallan conservan su estado y pierden sus métricas. |
 | `dashboard/model.ts` | Contrato v1 de la proyección. El SHA de checkout probado y el head del PR aparecen separados. Los identificadores nativos de los recibos y casos se conservan junto a la procedencia CI. |
 | `dashboard/view.ts` | TypeScript, HTML semántico y CSS locales, sin dependencias nuevas. Renderiza cadenas como texto y construye enlaces al repositorio a partir de IDs decimales. |
-| `lab-quality/dashboard_audit.py` | Recalcula contra los artefactos originales, incluso una muestra de JMeter desde el JTL. Comprueba 20 mutaciones y conserva un informe separado. |
+| `lab-quality/dashboard_audit.py` | Recalcula contra los artefactos originales, incluso una muestra de JMeter desde el JTL. Comprueba 28 mutaciones y conserva un informe separado. |
 
 Las fuentes siguen sus contratos de origen. Los resultados de LangGraph se ligan por hash del corpus y por el identificador del caso nativo. Los dos runtimes son ejecuciones reales del harness, con proveedor simulado. El caso de checkpoint incompatible conserva el rechazo observado sin interpretar sus campos fuera de contrato. Los recibos de Foundation usan el identificador nativo del productor dentro del artefacto de CI.
 
