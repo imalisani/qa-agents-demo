@@ -10,6 +10,26 @@ from pathlib import Path
 import re
 import sys
 
+from java_profile import audit as audit_java
+
+PUBLIC_LIMITATIONS = {
+    "Performance values describe the current runner and are not a production SLO.",
+    "The external refund provider is simulated and deterministic.",
+    "Authentication and authorization are outside the current demo scope.",
+    "Trusted local operator; disposable runner for process cleanup.",
+    "Trusted operator and disposable runner. Unsigned receipts.",
+    "Trusted checkout and disposable CI host.",
+    "Operator checkout and disposable CI runner are trusted.",
+    "Bounded loopback workload on a disposable Linux runner.",
+}
+
+
+def public_limits(record):
+    original = record.get("limitations", [])
+    return list(dict.fromkeys(text if text in PUBLIC_LIMITATIONS else "Limitación adicional en la fuente"
+                              for text in original))
+
+
 KEYS = {"schemaVersion", "scope", "sources", "product", "receipts", "executions", "performance", "workflows", "lab"}
 SUITES = ("unit", "functional", "integration", "security", "data", "performance")
 RAW_SUITES = ("functional", "integration", "security", "data")
@@ -79,43 +99,102 @@ def verify_product(data, raw):
     require(product["status"] == pack["status"] and product["gate"] == pack["qualityGate"]["state"]
             and product["complete"] == pack["qualityGate"]["complete"], "altered product verdict")
     require(product["counts"] == {key: pack["tests"][key] for key in PRODUCT_COUNTS}, "incorrect product denominator")
+    require(product["limitations"] == public_limits(pack), "limitations discarded")
     require(len(product["gates"]) == 6, "missing gates")
     for suite, row in zip(SUITES, product["gates"]):
         gate = pack["gates"][suite]
         require(row == dict(suite=suite, state=gate["state"], passed=gate.get("passed"),
                            total=gate.get("total")), "product gate altered")
     observed = set()
-    expected_runs = Counter()
+    expected_runs = {}
     for suite in RAW_SUITES:
         report = read(raw / f"evidence/raw/{suite}.json")
         run = report["config"]["metadata"]["qaEvidence"]["run"]
         require(run == pack["run"], "mixed Playwright runner source")
         for spec in specs(report["suites"]):
-            identity = re.search(r"\bRF-T\d{2}\b", spec["title"])
+            match = re.search(r"\bRF-T\d{2}\b", spec["title"])
+            identity = match[0] if match else None
             if identity:
-                observed.add(identity[0])
-            expected_runs[identity[0] if identity else None] += len(spec["tests"])
-    actual = [row for row in data["executions"] if row["runner"] == "Playwright"]
-    require(Counter(row["logicalId"] for row in actual) == expected_runs, "runner tests altered")
+                observed.add(identity)
+            for test in spec["tests"]:
+                test_id = spec["id"] + ":" + (test["projectName"] or suite)
+                key = f"qa-evidence:{suite}:{test_id}"
+                state = {"expected": "PASSED", "unexpected": "FAILED"}.get(test["status"], test["status"].upper())
+                mode = "SIMULATED_PROVIDER" if identity in {f"RF-T{n}" for n in range(26,31)} else "REAL_EXECUTION"
+                require(key not in expected_runs, "duplicated native Playwright identity")
+                expected_runs[key] = (test_id, identity, state, mode, False)
+    actual = {row["id"]: (row["runnerId"], row["logicalId"], row["state"], row["classification"], row["control"])
+              for row in data["executions"] if row["runner"] == "Playwright"}
+    require(actual == expected_runs, "Playwright identity or result altered")
     require(product["logicalIds"] == sorted(observed), "logical scenarios counted twice")
 
 
-def runners(data, directory):
-    expected_lookup = {}
-    for branch in ("ubuntu-24.04", "windows-latest"):
-        source = f"lab-javascript-{branch}"
-        for native in directory(source).rglob("results.json"):
-            report = read(native)
-            receipt = read(native.with_name("receipt.json"))
-            require(receipt["invocationId"] == report["scope"]["invocationId"], "mixed native runner evidence")
-            for case in report["cases"]:
-                key = (source, receipt["receiptId"], case["runnerTestId"])
-                expected_lookup[key] = (("NEGATIVE_CONTROL" if report["suite"] == "negative" else case["classification"]),
-                                        case["result"], report["suite"] == "negative")
-    actual_lookup = {(row["source"], row["receipt"], row["runnerId"]):
-                     (row["classification"], row["state"], row["control"])
-                     for row in data["executions"] if row["source"].startswith("lab-javascript-")}
-    require(actual_lookup == expected_lookup, "runner provenance or simulation altered")
+def original_receipts(directory):
+    selected = {}
+    for platform in ("ubuntu-24.04", "windows-latest"):
+        key = f"lab-foundation-{platform}"
+        approved = read(suffix_file(directory(key), "conformance-report.json"))["receiptIds"]
+        for path in directory(key).rglob("*.receipt.json"):
+            receipt = read(path)
+            if receipt["receiptId"] in approved:
+                selected[receipt["receiptId"]] = (key, path, receipt)
+        require(all(identity in selected for identity in approved), "conformance receipt missing")
+    sources = ["lab-performance", "lab-advanced-quality", "lab-android-ubuntu"]
+    sources += [f"{kind}-{platform}" for platform in ("ubuntu-24.04", "windows-latest")
+                for kind in ("java-automation", "lab-javascript", "lab-python")]
+    for source in sources:
+        for path in directory(source).rglob("receipt.json"):
+            receipt = read(path)
+            require(receipt["receiptId"] not in selected, "duplicated original receipt")
+            selected[receipt["receiptId"]] = (source, path, receipt)
+    return selected
+
+
+def verify_receipts(data, originals):
+    expected = {}
+    for identity, (source, _, receipt) in originals.items():
+        expected[identity] = dict(id=identity, invocation=receipt["invocationId"], producerRun=receipt["runId"],
+                                  environment=receipt["environmentRef"], version=receipt["schemaVersion"], attempt=receipt["attempt"],
+                                  mode=receipt["mode"], dataClass=receipt["dataClass"], execution=receipt["executionStatus"],
+                                  diagnostic=receipt["resultSummary"]["validationCode"], source=source,
+                                  hashes=[item["sha256"] for item in receipt["artifacts"]], limitations=public_limits(receipt))
+    require({row["id"]: row for row in data["receipts"]} == expected, "receipt state or scope altered")
+
+
+def runners(data, originals):
+    expected = {}
+    for identity, (source, location, receipt) in originals.items():
+        kind = next((candidate for candidate in ("java-automation", "lab-javascript", "lab-python", "lab-android")
+                     if source.startswith(candidate)), None)
+        if not kind or receipt["executionStatus"] != "COMPLETED":
+            continue
+        report = read(location.with_name("cases.json" if kind == "java-automation" else "results.json"))
+        if kind == "java-automation":
+            platform = "win32" if source.endswith("windows-latest") else "linux"
+            audit_java(location.parent.resolve(), receipt, report, receipt["runId"], receipt["commitSha"],
+                       receipt["attempt"], platform=platform)
+            control = False
+            cases = report["cases"]
+        elif kind == "lab-javascript":
+            require(report["scope"]["invocationId"] == receipt["invocationId"], "mixed JS report")
+            control = report["suite"] == "negative"
+            cases = report["cases"]
+        else:
+            require(report["invocationId"] == receipt["invocationId"], "mixed Python report")
+            control = report["profile"] == "android-control"
+            cases = [dict(row, runnerTestId=test_id) for test_id, row in report["cases"].items()]
+        for case in cases:
+            test_id = case["runnerTestId"]
+            match = re.search(r"\b(?:RF-T\d{2}|MOB\d{2}|JS-[SWN]\d{2})\b", case.get("logicalScenarioId") or "")
+            key = f"{identity}:{test_id}"
+            require(key not in expected, "duplicate native runner identity")
+            expected[key] = (source, identity, test_id, match[0] if match else None,
+                             "NEGATIVE_CONTROL" if control else case.get("classification", receipt["mode"]),
+                             (case.get("result") or case["status"]).upper(), control)
+    actual = {row["id"]: (row["source"], row["receipt"], row["runnerId"], row["logicalId"],
+                          row["classification"], row["state"], row["control"])
+              for row in data["executions"] if row["source"] != "qa-evidence"}
+    require(actual == expected, "runner provenance or simulation altered")
 
 
 def verify_perf(data, raw):
@@ -154,14 +233,58 @@ def verify_workflows(data, corpus_root, native):
     audit = read(native / "harness-audit.json")
     expected = {}
     for profile in audit["results"]:
-        corpus = read(corpus_root / "reports" / profile["runtime"] / "corpus-report.json")
+        corpus_path = corpus_root / "reports" / profile["runtime"] / "corpus-report.json"
+        require(sha256(corpus_path.read_bytes()).hexdigest() == profile["inputSha256"], "corpus SHA differs")
+        corpus = read(corpus_path)
+        independently_reviewed = {(row["caseId"], row["runId"]): row["verdict"] for row in profile["cases"]}
         for item in corpus["cases"]:
             state = item["calls"][item["finalIndex"]]["snapshot"]["state"]
-            status = state["status"] if state["schemaVersion"] == 1 else "INVALID_EVIDENCE"
-            expected[(profile["runtime"], item["runId"])] = status
-    actual = {(row["runtime"], row["id"]): row["status"] for row in data["workflows"]}
+            valid = state["schemaVersion"] == 1
+            status = state["status"] if valid else "INVALID_EVIDENCE"
+            outcome = state["outcome"] if valid else "CHECKPOINT_VERSION"
+            verdict = independently_reviewed[item["caseId"], item["runId"]]
+            transitions = [(row["transition"], row["approvalRef"], row["receiptRef"]) for row in state["trace"]] if valid else []
+            expected[(profile["runtime"], item["runId"])] = (status, outcome, verdict, transitions)
+    actual = {(row["runtime"], row["id"]): (row["status"], row["outcome"], row["audit"],
+                                          [(event["transition"], event["approval"], event["receipt"]) for event in row["trace"]])
+              for row in data["workflows"]}
     require(actual == expected and len(actual) == len(data["workflows"])
             and all(row["provider"] == "SIMULATED" for row in data["workflows"]), "altered workflow or provider mode")
+
+
+def verify_lab(data, directory, originals):
+    def summary(verdict, passed, total):
+        return verdict, passed, total
+
+    results = {(row["source"], row["title"]): (row["verdict"], row["passed"], row["total"]) for row in data["lab"]}
+    expected = {}
+    for name, platform in (("ubuntu-24.04", "Ubuntu"), ("windows-latest", "Windows")):
+        key = "lab-foundation-" + name
+        raw = read(suffix_file(directory(key), "conformance-report.json"))
+        for row in raw["results"]:
+            title = f"Foundation · {row['language']} · {platform}"
+            expected[key, title] = summary(raw["verdict"], row["passed"], row["planned"])
+    raw = read(suffix_file(directory("lab-qa"), "audit-report.json"))
+    expected["lab-qa", "Auditoría independiente · Foundation"] = summary(
+        raw["verdict"], raw["metrics"]["evidence"]["valid"], raw["metrics"]["evidence"]["expected"])
+    raw = read(directory("lab-performance") / "audit.json")
+    expected["lab-performance", "Auditoría de rendimiento"] = summary(raw["verdict"], len(raw["mutationsDetected"]), None)
+    key = "lab-advanced-quality"
+    raw = read(directory(key) / "audit.json")
+    expected[key, "Lab QA · Advanced Quality"] = summary(raw["verdict"], len(raw["mutationsDetected"]), raw["mutationsAttempted"])
+    titles = {"contract": "Pact · contrato", "integration": "Testcontainers · integración",
+              "accessibility": "axe · accesibilidad", "resilience": "Resiliencia · recuperación"}
+    for source, _, record in originals.values():
+        if source == key and record["executionStatus"] != "DENIED":
+            title = titles[record["producer"]["id"].removeprefix("lab-advanced-")]
+            counts = record["resultSummary"]
+            expected[key, title] = summary(counts["validationCode"], counts["passed"], counts["executedCases"])
+    key = "root-npm-audit"
+    raw = read(directory(key) / "npm-audit-root.json")["metadata"]
+    severity = raw["vulnerabilities"]
+    expected[key, "Seguridad · npm raíz"] = summary(
+        "FAILED" if severity["high"] + severity["critical"] else "PASSED", None, raw["dependencies"]["total"])
+    require(results == expected and len(results) == len(data["lab"]), "laboratory verdict or population altered")
 
 
 def verify(data, root, inventory, expected):
@@ -171,19 +294,12 @@ def verify(data, root, inventory, expected):
         return root / f"{key}-{expected['runId']}-{expected['attempt']}"
 
     verify_product(data, original("qa-evidence"))
-    runners(data, original)
+    receipts = original_receipts(original)
+    verify_receipts(data, receipts)
+    runners(data, receipts)
     verify_perf(data, original("lab-performance"))
     verify_workflows(data, original("harness-poc-ubuntu-24.04"), original("lab-harness-audit-ubuntu-24.04"))
-    lab = read(suffix_file(original("lab-qa"), "audit-report.json"))
-    projected = [row for row in data["lab"] if row["source"] == "lab-qa"]
-    require(len(projected) == 1 and projected[0]["verdict"] == lab["verdict"]
-            and projected[0]["passed"] == lab["metrics"]["evidence"]["valid"]
-            and projected[0]["total"] == lab["metrics"]["evidence"]["expected"], "independent verdict altered")
-    advanced = read(original("lab-advanced-quality") / "audit.json")
-    projected_mutations = [row for row in data["lab"] if row["title"] == "Lab QA · Advanced Quality"]
-    require(len(projected_mutations) == 1 and projected_mutations[0]["verdict"] == advanced["verdict"]
-            and projected_mutations[0]["passed"] == len(advanced["mutationsDetected"])
-            and projected_mutations[0]["total"] == advanced["mutationsAttempted"], "advanced control changed")
+    verify_lab(data, original, receipts)
 
 
 def mutate(data, verify_snapshot):
@@ -198,10 +314,22 @@ def mutate(data, verify_snapshot):
         ("incorrect_denominator", lambda d: d["product"]["counts"].update(total=0), "incorrect product denominator"),
         ("absent_as_zero", lambda d: d.update(aiAccuracy=0), "unexpected metrics or fields"),
         ("stub_as_real", simulation, "runner provenance or simulation altered"),
-        ("verdict_altered", lambda d: next(i for i in d["lab"] if i["source"]=="lab-qa").update(verdict="FAILED"), "independent verdict altered"),
+        ("verdict_altered", lambda d: next(i for i in d["lab"] if i["source"]=="lab-qa").update(verdict="FAILED"), "laboratory verdict or population altered"),
+        ("appium_control_green", lambda d: next(i for i in d["executions"] if i["runner"] == "Appium / Android" and i["control"]).update(state="PASSED"),
+         "runner provenance or simulation altered"),
+        ("receipt_denial_altered", lambda d: next(i for i in d["receipts"] if i["execution"] == "DENIED").update(execution="COMPLETED"),
+         "receipt state or scope altered"),
+        ("agent_verdict_altered", lambda d: d["workflows"][0].update(audit="PASS"), "altered workflow or provider mode"),
+        ("foundation_denominator_altered", lambda d: next(i for i in d["lab"] if i["source"].startswith("lab-foundation-")).update(passed=97),
+         "laboratory verdict or population altered"),
+        ("playwright_status_altered", lambda d: next(i for i in d["executions"] if i["runner"] == "Playwright").update(state="FAILED"),
+         "Playwright identity or result altered"),
         ("metric_without_source", lambda d: d["performance"][0].update(p95=123456), "altered performance metric"),
         ("wrong_evidence", lambda d: d["sources"][0].update(artifactId="1"), "wrong evidence link"),
         ("private_data", lambda d: d["sources"][0].update(label="C:/Users/operator/secret.txt"), "sensitive or active content"),
+        ("omitted_product_limits", lambda d: d["product"].update(limitations=[]), "limitations discarded"),
+        ("java_case_relabel", lambda d: next(i for i in d["executions"] if i["runner"] == "REST Assured / JUnit").update(logicalId="RF-T99"),
+         "runner provenance or simulation altered"),
         ("agent_as_real", lambda d: d["workflows"][0].update(provider="REAL"), "altered workflow or provider mode"),
     ]
     rejected = []
@@ -229,6 +357,19 @@ def main():
 
     verify_snapshot(data)
     rejected = mutate(data, verify_snapshot)
+    java = base / f"java-automation-ubuntu-24.04-{expected['runId']}-{expected['attempt']}"
+    native = suffix_file(java, "cases.json")
+    original = read(native.with_name("receipt.json"))
+    altered = read(native)
+    altered["cases"][0]["logicalScenarioId"] = "RF-T99"
+    try:
+        audit_java(native.parent.resolve(), original, altered, expected["runId"],
+                   expected["commitSha"], expected["attempt"], platform="linux")
+    except ValueError as error:
+        require(str(error) == "case result", "incorrect Java identity rejection")
+        rejected.append("java_normalized_case_without_junit_support")
+    else:
+        raise ValueError("a relabelled native Java case escaped verification")
     report = dict(verdict="PASS", scope=expected, sources=len(data["sources"]), mutationsDetected=rejected,
                   product=data["product"]["counts"]["total"], logical=len(data["product"]["logicalIds"]),
                   runnerExecutions=len(data["executions"]), receipts=len(data["receipts"]), workflows=len(data["workflows"]))

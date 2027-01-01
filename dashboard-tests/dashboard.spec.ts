@@ -76,6 +76,17 @@ test('presenta fuentes parciales, vencidas e inválidas con estados propios', as
   await expect(page.getByText('Error de fuente', { exact: true })).toBeVisible();
 });
 
+test('la fecha de vencimiento cambia el agregado y la fila de la fuente', async ({ page }) => {
+  const d = await load();
+  d.sources[1].expiresAt = '2000-01-01T00:00:00Z';
+  await page.route('**/snapshot.json', route => route.fulfill({ json: d }));
+  await page.goto(url);
+  await expect(page.getByRole('heading', { name: 'Proyección parcial' })).toBeVisible();
+  await expect(page.getByText((d.sources.length - 1) + ' / ' + d.sources.length, { exact: true })).toBeVisible();
+  await expect(page.getByText('Evidencia vencida', { exact: true })).toBeVisible();
+  await expect(page.getByText('2000-01-01', { exact: true })).toBeVisible();
+});
+
 test('cero ejecutadas se muestra como sin datos', async ({ page }) => {
   const d = await load();
   d.product.counts.passed = 0;

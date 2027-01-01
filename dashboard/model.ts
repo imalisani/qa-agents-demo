@@ -25,6 +25,7 @@ export interface Product {
   complete: boolean;
   gates: Gate[];
   counts: Record<string, number>;
+  limitations: string[];
   logicalIds: string[];
   source: string;
 }
@@ -41,6 +42,7 @@ export interface Receipt {
   diagnostic: string;
   source: string;
   hashes: string[];
+  limitations: string[];
 }
 export interface Execution {
   id: string;
@@ -89,7 +91,8 @@ export interface Workflow {
   invocations: number | null;
   approvals: string[];
   effects: number | null;
-  trace: { id: string; parent: string | null; role: string; node: string; transition: string; attempt: number; version: number }[];
+  trace: { id: string; parent: string | null; role: string; node: string; transition: string; attempt: number; version: number;
+    approval: string | null; receipt: string | null }[];
   source: string;
   auditSource: string;
 }

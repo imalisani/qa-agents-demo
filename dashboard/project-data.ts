@@ -10,6 +10,22 @@ const simulations = new Set(['RF-T26', 'RF-T27', 'RF-T28', 'RF-T29', 'RF-T30']);
 function logical(value: unknown): string | null {
   return typeof value === 'string' ? value.match(catalogPattern)?.[0] ?? null : null;
 }
+const publicNotes = new Set([
+  'Performance values describe the current runner and are not a production SLO.',
+  'The external refund provider is simulated and deterministic.',
+  'Authentication and authorization are outside the current demo scope.',
+  'Trusted local operator; disposable runner for process cleanup.',
+  'Trusted operator and disposable runner. Unsigned receipts.',
+  'Trusted checkout and disposable CI host.',
+  'Operator checkout and disposable CI runner are trusted.',
+  'Bounded loopback workload on a disposable Linux runner.',
+]);
+
+function limitations(value: unknown): string[] {
+  check(Array.isArray(value) && value.length <= 32);
+  return [...new Set(value.map(note => publicNotes.has(String(note)) ? String(note) : 'Limitación adicional en la fuente'))];
+}
+
 function aggregate(asset: Doc) {
   const keys = ['total', 'passed', 'failed', 'skipped', 'flaky', 'blocked', 'notRun',
     'api', 'ui', 'accessibility', 'integration', 'security', 'data', 'unit'];
@@ -63,7 +79,7 @@ export function product(input: Input, scope: Scope): { product: Product; executi
   }
   const logicalIds = [...new Set(executions.flatMap(row => row.logicalId ? [row.logicalId] : []))].sort();
   return { product: { status: label(doc.status), gate: label(gate.state), complete: gate.complete === true,
-    gates, counts, logicalIds, source: input.source.key }, executions };
+    gates, counts, logicalIds, limitations: limitations(doc.limitations), source: input.source.key }, executions };
 }
 
 export function receipt(raw: Buffer, input: Input, scope: Scope, producerRun?: string): { doc: Doc; ref: Receipt } {
@@ -89,7 +105,7 @@ export function receipt(raw: Buffer, input: Input, scope: Scope, producerRun?: s
   return { doc, ref: { id: label(doc.receiptId), invocation: label(doc.invocationId), producerRun: label(doc.runId),
     environment: label(doc.environmentRef), version: count(doc.schemaVersion), attempt: count(doc.attempt), mode: label(doc.mode),
     dataClass: label(doc.dataClass), execution: label(doc.executionStatus),
-    diagnostic: label(object(doc.resultSummary).validationCode), source: input.source.key, hashes } };
+    diagnostic: label(object(doc.resultSummary).validationCode), source: input.source.key, hashes, limitations: limitations(doc.limitations) } };
 }
 function linked(input: Input, folder: string, name: string, doc: Doc): Buffer {
   const item = array(doc.artifacts).find(ref => ref.id === name);
@@ -229,7 +245,9 @@ export function harness(corpus: Input, audit: Doc, auditSource: string, scope: S
         check(event.runId === item.runId && event.correlationId === state.correlationId);
         return { id: label(event.eventId), parent: event.causationId === null ? null : label(event.causationId),
           role: label(event.agentRole), node: label(event.node), transition: label(event.transition),
-          attempt: count(event.attempt), version: count(event.contractVersion) };
+          attempt: count(event.attempt), version: count(event.contractVersion),
+          approval: event.approvalRef === null ? null : label(event.approvalRef),
+          receipt: event.receiptRef === null ? null : label(event.receiptRef) };
       });
       workflows.push({ id: label(item.runId), runtime, caseId: label(item.caseId), status: label(state.status),
         outcome: label(state.outcome), audit: label(reviewed.verdict), provider: 'SIMULATED',

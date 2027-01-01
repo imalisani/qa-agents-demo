@@ -119,7 +119,7 @@ function decimal(value: number | null, unit = ''): string {
 function overview(data: Snapshot) {
   const p = data.product;
   const lab = data.lab.find(item => item.source === 'lab-qa');
-  const good = data.sources.filter(item => item.state === 'PASSED').length;
+  const good = data.sources.filter(item => sourceState(item) === 'PASSED').length;
   const missing = data.sources.length - good;
   main.append(group(
     card('Producto', p ? status[p.gate] ?? p.gate : 'Sin datos', p ? ratio(p.counts.passed, p.counts.total) + ' ejecuciones aprobadas' : 'Evidence Pack v2 no verificable'),
@@ -128,8 +128,8 @@ function overview(data: Snapshot) {
     card('Fuentes verificadas', ratio(good, data.sources.length), missing ? 'Vista parcial · fuentes pendientes o inválidas' : 'Artefactos de la misma ejecución y del mismo intento'),
   ));
   if (missing) main.append(notice('Proyección parcial', 'Las fuentes sin evidencia válida conservan su estado. Los resultados disponibles mantienen la procedencia de origen.'));
-  main.append(panel('Trazabilidad de fuentes', table('Artefactos autorizados', ['Fuente', 'Plataforma', 'Estado', 'Referencia'],
-    data.sources.map(item => [item.label, item.platform ?? 'Entorno desconocido', pill(sourceState(item)), origin(item.key)]))));
+  main.append(panel('Trazabilidad de fuentes', table('Artefactos autorizados', ['Fuente', 'Plataforma', 'Estado', 'Retención UTC', 'Referencia'],
+    data.sources.map(item => [item.label, item.platform ?? 'Entorno desconocido', pill(sourceState(item)), item.expiresAt?.slice(0, 10) ?? 'Sin fecha', origin(item.key)]))));
 }
 
 function product(data: Snapshot) {
@@ -140,6 +140,7 @@ function product(data: Snapshot) {
     card('Fallos observados', decimal(p.counts.failed), 'Suite de producto. Los controles negativos del laboratorio permanecen separados.')));
   main.append(panel('Resultados por suite', table('Veredictos y conteos del pack', ['Suite', 'Estado', 'Aprobados / total', 'Fuente'],
     p.gates.map(item => [labels[item.suite] ?? item.suite, pill(item.state), ratio(item.passed, item.total), origin(p.source)]))));
+  if (p.limitations.length) main.append(notice('Limitaciones del Evidence Pack', p.limitations.join(' ')));
   main.append(panel('Tipos de ejecución', table('Desglose del total del pack', ['Categoría', 'Ejecuciones'],
     ['unit', 'api', 'ui', 'integration', 'security', 'data', 'accessibility'].map(key => [labels[key] ?? key, p.counts[key] ?? 'Sin datos']))));
 }
@@ -176,7 +177,7 @@ function automation(data: Snapshot) {
   const ids = uniq(real.map(item => item.logicalId));
   main.append(group(card('Ejecuciones de prueba', ratio(real.filter(item => item.state === 'PASSED').length, real.length), 'Aprobadas / observadas'),
     card('Escenarios distintos', ids.length ? String(ids.length) : 'Sin datos', 'IDs compartidos, deduplicados entre runners'),
-    card('Controles negativos', decimal(selected.filter(item => item.control && item.state === 'FAILED').length), 'Fallos intencionales observados')));
+    card('Controles negativos', selected.length ? decimal(selected.filter(item => item.control && item.state === 'FAILED').length) : 'Sin datos', 'Fallos intencionales observados')));
   const detail = (item: Execution) => {
     const wrap = node('div');
     wrap.append(origin(item.source));
@@ -226,7 +227,8 @@ function workflows(data: Snapshot) {
   if (!row) { main.append(notice('Workflows sin datos', 'Consultá las fuentes de corpus y auditoría de LangGraph.')); return; }
   const list = node('ol', undefined, 'path');
   for (const event of row.trace) list.append(node('li',
-    `${event.id} · ${event.role} → ${event.node} · ${event.transition}${event.parent ? ' · causal ' + event.parent : ''}`));
+    `${event.id} · ${event.role} → ${event.node} · ${event.transition}${event.parent ? ' · causal ' + event.parent : ''}`
+      + (event.approval ? ' · aprobación ' + event.approval : '') + (event.receipt ? ' · recibo ' + event.receipt : '')));
   main.append(group(card('Estado del workflow', status[row.status] ?? row.status, row.outcome),
     card('Resultado del auditor', row.audit, 'Proveedor simulado · decisiones del fixture'),
     card('Tiempo activo', decimal(row.activeMs, ' ms'), `${row.retries} reintentos · ${row.invocations} invocaciones`)));
@@ -240,9 +242,9 @@ function health(data: Snapshot) {
     data.lab.map(item => [item.title, pill(item.verdict), ratio(item.passed, item.total), item.detail, origin(item.source)]))));
   const tree = node('details', undefined, 'more');
   tree.append(node('summary', 'Recibos Foundation · ' + data.receipts.length), table('Identidades, ejecución y procedencia',
-    ['Recibo', 'Run del productor', 'Entorno', 'Versión / intento', 'Modo', 'Estado', 'SHA-256', 'Evidencia'],
+    ['Recibo', 'Run del productor', 'Entorno', 'Versión / intento', 'Modo', 'Estado', 'SHA-256', 'Limitaciones', 'Evidencia'],
     data.receipts.map(item => [item.id, item.producerRun, item.environment, item.version + ' / ' + item.attempt, labels[item.mode] ?? item.mode,
-      pill(item.execution), item.hashes.length ? item.hashes.join(' · ') : 'Sin artefactos', origin(item.source)])));
+      pill(item.execution), item.hashes.length ? item.hashes.join(' · ') : 'Sin artefactos', item.limitations.join(' · ') || 'Sin observaciones', origin(item.source)])));
   main.append(tree, notice('Alcance de la evidencia', 'Recibos sin firma y CI de confianza. La revisión de contraste cubre los resultados automatizados disponibles.'));
 }
 function resources(data: Snapshot) {
