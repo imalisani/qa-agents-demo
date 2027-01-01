@@ -594,9 +594,63 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
 
+  advanced_quality:
+    name: Advanced Quality Engineering (Ubuntu)
+    needs: quality
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: '24.22.3'
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.14.10'
+      - name: Audit and install advanced quality dependencies
+        shell: bash
+        run: |
+          npm audit --prefix automation/advanced-quality --package-lock-only --audit-level=high --include=dev
+          npm ci --ignore-scripts
+          npm ci --prefix automation/advanced-quality --ignore-scripts
+          npx --no-install playwright install --with-deps chromium
+      - name: Permit user namespaces for the pinned Chromium sandbox
+        shell: bash
+        run: |
+          policy=/proc/sys/kernel/apparmor_restrict_unprivileged_userns
+          if [[ -r "$policy" ]] && [[ "$(cat "$policy")" == 1 ]]; then
+            chrome="$(node -p "require('playwright').chromium.executablePath()")"
+            [[ "$chrome" =~ ^/home/runner/\.cache/ms-playwright/chromium-[0-9]+/chrome-linux64/chrome$ ]]
+            test -x "$chrome"
+            profile="$(mktemp)"
+            printf 'abi <abi/4.0>,\ninclude <tunables/global>\nprofile qa-advanced-chromium "%s" flags=(unconfined) {\n  userns,\n}\n' "$chrome" > "$profile"
+            sudo apparmor_parser --replace "$profile"
+            rm -- "$profile"
+          fi
+      - name: Verify unauthorized execution is denied
+        shell: bash
+        run: |
+          status=0
+          python -B automation/advanced-quality/run_lab.py --profile contract || status=$?
+          test "$status" -eq 1
+      - name: Verify contracts, PostgreSQL, accessibility and recovery
+        run: python -B automation/advanced-quality/run_lab.py --approve-local
+      - name: Validate Foundation receipts and reject altered evidence
+        run: python -B lab-quality/advanced_profile.py
+      - name: Preserve advanced quality evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: lab-advanced-quality-${{ github.run_id }}-${{ github.run_attempt }}
+          path: test-results/advanced-quality/
+          if-no-files-found: warn
+          retention-days: 14
+
   deploy:
     name: Publish verified report
-    needs: [quality, foundation, lab_qa, harness_poc, java_automation, javascript_automation, python_automation, android_automation, performance_engineering]
+    needs: [quality, foundation, lab_qa, harness_poc, java_automation, javascript_automation, python_automation, android_automation, performance_engineering, advanced_quality]
     if: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
     permissions:
       pages: write
