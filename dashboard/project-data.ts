@@ -146,7 +146,7 @@ export function automation(input: Input, scope: Scope, kind: 'java' | 'javascrip
       check(typeof native.runner === 'string' && Object.hasOwn(names, native.runner));
       runner = names[native.runner as keyof typeof names];
       check(native.suite === 'functional' || native.suite === 'negative');
-      control = native.suite === 'negative';
+      check(array(native.cases).some(row => row.classification === 'NEGATIVE_CONTROL') === (native.suite === 'negative'));
       rows = array(native.cases);
     } else {
       check(native.invocationId === doc.invocationId && ['python', 'android', 'android-control'].includes(String(native.profile)));
@@ -159,13 +159,14 @@ export function automation(input: Input, scope: Scope, kind: 'java' | 'javascrip
       String(row.result ?? row.status).toUpperCase() === 'PASSED').length);
     for (const row of rows) {
       const id = label(row.runnerTestId);
+      const classification = kind === 'javascript' ? label(row.classification) : control ? 'NEGATIVE_CONTROL' : ref.mode;
+      const caseControl = classification === 'NEGATIVE_CONTROL';
       executions.push({
         id: ref.id + ':' + id, logicalId: logical(row.logicalScenarioId), runnerId: id,
         runner: kind === 'java' ? (id.startsWith('RefundUiTest.') ? 'Selenium / JUnit' : 'REST Assured / JUnit') : runner,
         platform: input.source.platform ?? 'Entorno desconocido',
         state: label(String(row.result ?? row.status).toUpperCase()),
-        classification: control ? 'NEGATIVE_CONTROL' : typeof row.classification === 'string' ? label(row.classification) : ref.mode,
-        control, source: input.source.key, receipt: ref.id,
+        classification, control: caseControl, source: input.source.key, receipt: ref.id,
       });
     }
   }

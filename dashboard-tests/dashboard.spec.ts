@@ -52,7 +52,13 @@ test('separa las pruebas negativas y conserva la clasificación simulada', async
   await page.getByLabel('Tecnología').selectOption('Cypress');
   await expect(page.getByText('Stub y recuperación real').first()).toBeVisible();
   await page.getByLabel('Tecnología').selectOption('Postman / Newman');
-  await expect(page.getByText('Control negativo', { exact: true }).first()).toBeVisible();
+  await page.getByLabel('Plataforma').selectOption('Ubuntu');
+  const cases = page.getByRole('table', { name: 'Casos dentro de la selección' });
+  await expect(cases.getByRole('row', { name: /JS-N01-intentional/ })).toContainText('Control negativo');
+  const replay = cases.getByRole('row', { name: /RF-T04-replay/ });
+  await expect(replay).toHaveCount(2);
+  await expect(replay.filter({ hasText: 'API real' })).toHaveCount(2);
+  await expect(cases.getByText('Preparación', { exact: true })).toHaveCount(4);
   await page.getByRole('link', { name: 'Rendimiento', exact: true }).click();
   await expect(page.getByText(/k6 .* · negativo/)).toBeVisible();
   await expect(page.getByRole('table', { name: 'k6 y JMeter · muestras, ventana y resultados' })).toBeVisible();

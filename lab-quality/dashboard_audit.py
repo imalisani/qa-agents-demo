@@ -186,8 +186,10 @@ def runners(data, originals):
             cases = report["cases"]
         elif kind == "lab-javascript":
             require(report["scope"]["invocationId"] == receipt["invocationId"], "mixed JS report")
-            control = report["suite"] == "negative"
             cases = report["cases"]
+            require(any(case["classification"] == "NEGATIVE_CONTROL" for case in cases) == (report["suite"] == "negative"),
+                    "negative suite inventory differs")
+            control = False
             runner = {"cypress": "Cypress", "newman": "Postman / Newman", "webdriverio": "WebdriverIO"}[report["runner"]]
         else:
             require(report["invocationId"] == receipt["invocationId"], "mixed Python report")
@@ -201,9 +203,9 @@ def runners(data, originals):
             require(key not in expected, "duplicate native runner identity")
             if kind == "java-automation":
                 runner = "Selenium / JUnit" if test_id.startswith("RefundUiTest.") else "REST Assured / JUnit"
+            classification = case["classification"] if kind == "lab-javascript" else "NEGATIVE_CONTROL" if control else receipt["mode"]
             expected[key] = (source, identity, test_id, match[0] if match else None, runner, platform_name,
-                             "NEGATIVE_CONTROL" if control else case.get("classification", receipt["mode"]),
-                             (case.get("result") or case["status"]).upper(), control)
+                             classification, (case.get("result") or case["status"]).upper(), classification == "NEGATIVE_CONTROL")
     actual = {row["id"]: (row["source"], row["receipt"], row["runnerId"], row["logicalId"], row["runner"], row["platform"],
                           row["classification"], row["state"], row["control"])
               for row in data["executions"] if row["source"] != "qa-evidence"}
@@ -346,7 +348,13 @@ def mutate(data, verify_snapshot):
     def simulation(row):
         next(item for item in row["executions"] if item["classification"] == "STUBBED_THEN_REAL").update(classification="REAL_UI")
 
+    def relabel_negative_suite(row):
+        receipt = next(item["receipt"] for item in row["executions"] if item["runner"] == "Postman / Newman" and item["control"])
+        real_api = next(item for item in row["executions"] if item["receipt"] == receipt and item["classification"] == "REAL_API")
+        real_api.update(classification="NEGATIVE_CONTROL", control=True)
+
     cases = [
+        ("newman_suite_overclassified", relabel_negative_suite, "runner provenance or simulation altered"),
         ("double_count", lambda d: d["executions"].append(d["executions"][0]), "double-counted executions"),
         ("mixed_attempt", lambda d: d["scope"].update(attempt=d["scope"]["attempt"]+1), "mixed run provenance"),
         ("duplicate_logical", lambda d: d["product"]["logicalIds"].append(d["product"]["logicalIds"][0]), "logical scenarios counted twice"),
