@@ -44,3 +44,23 @@ test('[CI-T01] published Allure report matches this commit and contains visible 
   await page.getByText('chromium', { exact: true }).click();
   await expect(page.getByText(/RF-T/).first()).toBeVisible();
 });
+
+test('[CI-T02] dashboard snapshot binds to the published report attempt', async ({ page, request }) => {
+  const revision = String(Date.now());
+  const expectAttempt = Number(process.env.EVIDENCE_RUN_ATTEMPT || process.env.GITHUB_RUN_ATTEMPT);
+  await expect(async () => {
+    const response = await request.get(`dashboard/snapshot.json?revision=${revision}`);
+    expect(response.ok()).toBe(true);
+    const snapshot = await response.json();
+    expect(snapshot.schemaVersion).toBe(1);
+    expect(snapshot.scope).toMatchObject({
+      commitSha: process.env.GITHUB_SHA, runId: process.env.GITHUB_RUN_ID,
+      attempt: expectAttempt, prHeadSha: null,
+    });
+    expect(snapshot.product.gate).toBe('PASSED');
+    expect(snapshot.sources.every((source: { state: string }) => source.state === 'PASSED')).toBe(true);
+  }).toPass({ timeout: 120_000, intervals: [2000, 5000, 10000] });
+  await page.goto('dashboard/');
+  await expect(page.getByRole('heading', { name: 'Quality Intelligence' })).toBeVisible();
+  await expect(page.getByText('Checkout · ' + process.env.GITHUB_SHA)).toBeVisible();
+});
