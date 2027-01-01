@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ES2022",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "strict": true,
+    "outDir": "../test-results/quality-dashboard/site/dashboard/assets",
+    "types": []
+  },
+  "include": ["model.ts", "view.ts"]
+}
