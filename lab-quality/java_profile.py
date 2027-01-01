@@ -22,14 +22,14 @@ def check(value, reason):
         raise ValueError(reason)
 
 
-def audit(directory, receipt, report, run, commit, attempt):
+def audit(directory, receipt, report, run, commit, attempt, *, platform=None):
     scope = {"commit": commit, "run": run, "attempt": attempt, "invocation": directory.name}
     check(report["scope"] == scope and receipt["commitSha"] == commit and receipt["runId"] == run
           and receipt["attempt"] == attempt and receipt["invocationId"] == directory.name, "provenance")
     check(receipt["mode"] == "REAL_EXECUTION" and receipt["executionStatus"] == "COMPLETED"
           and receipt["exitCode"] == 0 and receipt["dataClass"] == "SYNTHETIC", "dispatch")
     check(receipt["producer"] == {"id":"lab-java-suite","version":"1"} and
-          receipt["environmentRef"] == "java-" + sys.platform, "producer or environment")
+          receipt["environmentRef"] == "java-" + (platform or sys.platform), "producer or environment")
     observed = {}
     for link in receipt["artifacts"]:
         filename = link["id"]
