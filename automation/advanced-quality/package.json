@@ -1,0 +1,11 @@
+{
+  "name": "qa-lab-advanced-quality",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24 <25" },
+  "devDependencies": {
+    "@pact-foundation/pact": "17.1.6",
+    "@testcontainers/postgresql": "12.2.4"
+  }
+}
