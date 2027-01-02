@@ -67,6 +67,7 @@ invoke(denied, 'start');
 record('workflow_reject', invoke(denied, 'reject').status);
 invoke(expired, 'start');
 record('workflow_late', invoke(expired, 'late').status);
+record('workflow_clock_rollback', invoke(expired, 'resume').status);
 const roles = [...start.visits, ...resume.visits];
 for (const id of ['requirements','risk','design']) {
   record('roles_' + id, roles.some(role => role.role === id) ? 'PROJECTED' : 'MISSING');
@@ -109,6 +110,12 @@ try {
   for (const [id, source, asFact] of knowledge) {
     await observe('knowledge_' + id, () => memory.knowledge(main, 'requirements', source, asFact).kind);
   }
+  for (const surface of ['history', 'evidence'] as const) {
+    await observe(surface + '_wrong_commit', () => {
+      const foreign = new Memory(scopedPath, main, 'f'.repeat(40), () => clock, store);
+      try { return 'OPENED'; } finally { foreign.close(); }
+    });
+  }
   await observe('history_role', () => { memory.history(main, 'risk'); return 'PROJECTED'; });
   artifact = await store.write(Buffer.from('Synthetic refund evidence\n'), 'text/plain');
   await memory.attach(artifact);
@@ -127,6 +134,12 @@ try {
   await observe('evidence_expired', async () => (await memory.evidence(main, 'design', artifact.id)).reason);
   clock = 310000;
   deletion = memory.deleteExpired();
+  await observe('deleted_append', () => { memory.append('APPROVED', 'obsolete-decision'); return 'INSERTED'; });
+  await observe('deleted_attach', async () => {
+    const other = await store.write(Buffer.from('Synthetic post-deletion evidence'), 'text/plain');
+    await memory.attach(other);
+    return 'INSERTED';
+  });
   await observe('deleted_reseed', () => { memory.open(init); return 'PROJECTED'; });
   await observe('store_capacity', () => caseWith(init, 1, db => {
     for (let index = 0; index <= policy.maxRows; index += 1) db.append('RESULT', 'sizing-fixture');

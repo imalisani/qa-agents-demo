@@ -107,8 +107,8 @@ export function receipt(raw: Buffer, input: Input, scope: Scope, producerRun?: s
     dataClass: label(doc.dataClass), execution: label(doc.executionStatus),
     diagnostic: label(object(doc.resultSummary).validationCode), source: input.source.key, hashes, limitations: limitations(doc.limitations) } };
 }
-function linked(input: Input, folder: string, name: string, doc: Doc): Buffer {
-  const item = array(doc.artifacts).find(ref => ref.id === name);
+function linked(input: Input, folder: string, name: string, doc: Doc, id = name): Buffer {
+  const item = array(doc.artifacts).find(ref => ref.id === id);
   check(item);
   const raw = input.read(posix.join(folder, name));
   check(raw.length === item.bytes && digest(raw) === item.sha256);
@@ -308,8 +308,12 @@ export function contextMemory(input: Input, scope: Scope): { memory: MemoryRun; 
   const artifactId = label(manifest.artifactId);
   check(/^[a-f0-9-]{36}$/.test(receiptId) && /^[a-f0-9-]{36}$/.test(artifactId));
   const { doc, ref } = receipt(input.read(posix.join(directory, receiptId + '.receipt.json')), input, scope);
-  const original = object(JSON.parse(linked(input, directory, artifactId + '.data', doc).toString('utf8')));
+  const original = object(JSON.parse(linked(input, directory, artifactId + '.data', doc, artifactId).toString('utf8')));
   sameScope(object(original.scope), scope);
+  const context = object(manifest.scope);
+  const environment = input.source.platform === 'Windows' ? 'context-memory-win32' : 'context-memory-linux';
+  check(isDeepStrictEqual(audit.scope, manifest.scope) && isDeepStrictEqual(original.scope, manifest.scope)
+    && ref.invocation === context.invocationId && ref.environment === environment && context.environmentRef === environment);
   const summary = object(doc.resultSummary);
   const metricsSource = object(audit.metrics);
   const fields = ['projected','rejectedProjections','currentSources','expiredSources','contaminated','deletions','cases','mutations'] as const;

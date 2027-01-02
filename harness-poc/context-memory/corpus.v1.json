@@ -132,6 +132,26 @@
     {
       "id": "store_capacity",
       "status": "STORE_LIMIT"
+    },
+    {
+      "id": "workflow_clock_rollback",
+      "status": "EXPIRED"
+    },
+    {
+      "id": "history_wrong_commit",
+      "status": "VERSION_DENIED"
+    },
+    {
+      "id": "evidence_wrong_commit",
+      "status": "VERSION_DENIED"
+    },
+    {
+      "id": "deleted_append",
+      "status": "DELETED"
+    },
+    {
+      "id": "deleted_attach",
+      "status": "DELETED"
     }
   ]
 }

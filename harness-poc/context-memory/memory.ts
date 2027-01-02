@@ -50,6 +50,8 @@ export class Memory {
     this.db.exec(`
       PRAGMA trusted_schema=OFF; PRAGMA busy_timeout=2000; PRAGMA synchronous=FULL;
       PRAGMA max_page_count=${policy.maxPages};
+      CREATE TABLE IF NOT EXISTS identity (id INTEGER PRIMARY KEY CHECK(id=1), run TEXT NOT NULL,
+        commit_sha TEXT NOT NULL, policy INTEGER NOT NULL, high_water INTEGER NOT NULL);
       CREATE TABLE IF NOT EXISTS working (run TEXT PRIMARY KEY, version INTEGER NOT NULL, commit_sha TEXT NOT NULL,
         expires INTEGER NOT NULL, body TEXT NOT NULL);
       CREATE TABLE IF NOT EXISTS episodes (seq INTEGER PRIMARY KEY, run TEXT NOT NULL, kind TEXT NOT NULL, ref TEXT NOT NULL,
@@ -58,6 +60,30 @@ export class Memory {
       CREATE TABLE IF NOT EXISTS tombstones (run TEXT NOT NULL, layer TEXT NOT NULL, id TEXT NOT NULL,
         at INTEGER NOT NULL, PRIMARY KEY(run,layer,id));
     `);
+    try {
+      transaction(this.db, () => {
+        const identity = this.db.prepare('SELECT run,commit_sha,policy FROM identity WHERE id=1').get();
+        if (identity) {
+          if (identity.run !== scope) throw new Error('SCOPE_DENIED');
+          if (identity.commit_sha !== commit || identity.policy !== policy.version) throw new Error('VERSION_DENIED');
+        } else {
+          const occupied = this.db.prepare(`SELECT (SELECT COUNT(*) FROM working) + (SELECT COUNT(*) FROM episodes)
+            + (SELECT COUNT(*) FROM evidence) + (SELECT COUNT(*) FROM tombstones) AS used`).get();
+          if (occupied?.used !== 0) throw new Error('VERSION_DENIED');
+          this.db.prepare('INSERT INTO identity VALUES (1,?,?,?,0)').run(scope, commit, policy.version);
+        }
+      });
+    } catch (error) {
+      this.db.close();
+      throw error;
+    }
+  }
+  private now() {
+    const time = this.clock();
+    if (!Number.isSafeInteger(time) || time < 0 || time > Number.MAX_SAFE_INTEGER - policy.tombstoneTtlMs) {
+      throw new Error('CLOCK_DENIED');
+    }
+    return Number(this.db.prepare('UPDATE identity SET high_water=MAX(?,high_water) WHERE id=1 RETURNING high_water').get(time)?.high_water);
   }
   close() { this.db.close(); }
   private capacity() {
@@ -79,7 +105,7 @@ export class Memory {
       const body = JSON.stringify(state);
       if (Buffer.byteLength(body) > 8192) throw new Error('STORE_LIMIT');
       this.db.prepare('INSERT INTO working VALUES (?,?,?,?,?)').run(this.scope, version, this.commit,
-        this.clock() + policy.workingTtlMs, body);
+        this.now() + policy.workingTtlMs, body);
     });
   }
   check(run: string): Working {
@@ -88,7 +114,7 @@ export class Memory {
     const row = this.db.prepare('SELECT * FROM working WHERE run=?').get(run);
     if (!row) throw new Error('MISSING');
     if (row.commit_sha !== this.commit || row.version !== policy.version) throw new Error('VERSION_DENIED');
-    if (Number(row.expires) <= this.clock()) throw new Error('EXPIRED');
+    if (Number(row.expires) <= this.now()) throw new Error('EXPIRED');
     return JSON.parse(String(row.body)) as Working;
   }
   project(run: string, role: string, requests?: readonly string[]) {
@@ -107,6 +133,7 @@ export class Memory {
     return { output, bytes, fields: [...selected] };
   }
   advance(role: 'requirements' | 'risk', ids: string[]) {
+    this.check(this.scope);
     if (!ids.length || ids.length > 8 || ids.some(id => !safe(id))) throw new Error('STATE_INVALID');
     transaction(this.db, () => {
       const state = this.check(this.scope);
@@ -118,16 +145,17 @@ export class Memory {
   }
   append(event: Event, ref: string) {
     if (!['HANDOFF','APPROVED','REJECTED','RESULT','EVIDENCE'].includes(event) || !safe(ref)) throw new Error('EVENT_INVALID');
+    this.check(this.scope);
     transaction(this.db, () => {
       this.capacity();
       this.db.prepare('INSERT INTO episodes (run,kind,ref,expires) VALUES (?,?,?,?)')
-        .run(this.scope, event, ref, this.clock() + policy.episodeTtlMs);
+        .run(this.scope, event, ref, this.now() + policy.episodeTtlMs);
     });
   }
   history(run: string, role: string) {
     this.authority(run);
     if (role !== 'audit') throw new Error('ROLE_DENIED');
-    return this.db.prepare('SELECT kind,ref FROM episodes WHERE run=? AND expires>? ORDER BY seq').all(run, this.clock());
+    return this.db.prepare('SELECT kind,ref FROM episodes WHERE run=? AND expires>? ORDER BY seq').all(run, this.now());
   }
   knowledge(run: string, role: string, id: string, asFact: boolean) {
     this.authority(run);
@@ -137,7 +165,8 @@ export class Memory {
     if (!row || row.scope !== 'refund') throw new Error('SOURCE_DENIED');
     if (row.version !== 1 && row.version !== 2) throw new Error('VERSION_DENIED');
     if (row.replacedBy) throw new Error('SUPERSEDED');
-    if (row.from > this.clock() || row.until <= this.clock()) throw new Error('EXPIRED');
+    const now = this.now();
+    if (row.from > now || row.until <= now) throw new Error('EXPIRED');
     if (row.approval !== 'APPROVED') throw new Error('APPROVAL_REQUIRED');
     if (row.type !== 'RULE') throw new Error('UNTRUSTED_DIRECTIVE');
     if (row.text.includes(marker)) throw new Error('SENSITIVE_DENIED');
@@ -147,15 +176,16 @@ export class Memory {
   }
   revokeKnowledge(id: string) {
     if (!catalog.entries.some(entry => entry.id === id)) throw new Error('SOURCE_DENIED');
+    this.check(this.scope);
     transaction(this.db, () => this.tombstone('knowledge', id));
   }
   private tombstone(layer: Layer, id: string) {
     this.capacity();
-    this.db.prepare('INSERT OR IGNORE INTO tombstones VALUES (?,?,?,?)').run(this.scope, layer, id, this.clock());
+    this.db.prepare('INSERT OR IGNORE INTO tombstones VALUES (?,?,?,?)').run(this.scope, layer, id, this.now());
   }
   deleteExpired() {
     return transaction(this.db, () => {
-      const now = this.clock();
+      const now = this.now();
       const deletes: Layer[] = [];
       const targets = [
         { layer: 'working', table: 'working', col: 'run' },
@@ -179,10 +209,11 @@ export class Memory {
   async attach(ref: Artifact) {
     if (this.deleted('evidence', ref.id)) throw new Error('DELETED');
     if (!await this.artifacts.verify(ref)) throw new Error('EVIDENCE_INVALID');
+    this.check(this.scope);
     transaction(this.db, () => {
       this.capacity();
       this.db.prepare('INSERT INTO evidence VALUES (?,?,?,?)').run(ref.id, this.scope,
-        this.clock() + policy.evidenceTtlMs, JSON.stringify(ref));
+        this.now() + policy.evidenceTtlMs, JSON.stringify(ref));
     });
   }
   async evidence(run: string, role: string, id: string) {
@@ -191,7 +222,7 @@ export class Memory {
     if (this.deleted('evidence', id)) return { available: false, reason: 'DELETED' };
     const row = this.db.prepare('SELECT ref,expires FROM evidence WHERE id=? AND run=?').get(id, run);
     if (!row) return { available: false, reason: 'MISSING' };
-    if (Number(row.expires) <= this.clock()) return { available: false, reason: 'EXPIRED' };
+    if (Number(row.expires) <= this.now()) return { available: false, reason: 'EXPIRED' };
     const ref = JSON.parse(String(row.ref)) as Artifact;
     return await this.artifacts.verify(ref) ? { available: true, reason: 'VERIFIED', ref }
       : { available: false, reason: 'EVIDENCE_INVALID' };

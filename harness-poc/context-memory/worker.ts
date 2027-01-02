@@ -43,19 +43,24 @@ if (command === 'inspect') {
     }
     if (process.exitCode === undefined) {
       const visit = (role: 'requirements' | 'risk' | 'design', mock: string) => {
-        const { fields, bytes } = store.project(run, role);
+        const { output, fields, bytes } = store.project(run, role);
         visits.push({ role, fields, bytes, mock });
+        return output;
       };
       const graph = new StateGraph(shape)
         .addNode('requirements', () => {
-          visit('requirements', 'REQUIREMENTS_FIXTURE');
+          const context = visit('requirements', 'REQUIREMENTS_FIXTURE');
+          if (context.storyRef !== 'RF-STORY-13' || typeof context.objective !== 'string' || !context.objective.includes('replay')) {
+            throw new Error('MOCK_CONTEXT');
+          }
           const fact = store.knowledge(run, 'requirements', 'refund-confirmed', true);
           store.advance('requirements', fact.refs);
           store.append('HANDOFF', 'requirements-risk');
           return {};
         })
         .addNode('risk', () => {
-          visit('risk', 'RISK_FIXTURE');
+          const context = visit('risk', 'RISK_FIXTURE');
+          if (!Array.isArray(context.requirementIds) || !context.requirementIds.includes('RF-T04')) throw new Error('MOCK_CONTEXT');
           store.advance('risk', ['DUPLICATE-REFUND']);
           store.append('HANDOFF', 'risk-design');
           return {};
@@ -67,7 +72,9 @@ if (command === 'inspect') {
           return { decision: (response === 'approve-fixture' ? 'APPROVED' : 'DENIED') as 'APPROVED' | 'DENIED' };
         })
         .addNode('design', () => {
-          visit('design', 'DESIGN_FIXTURE');
+          const context = visit('design', 'DESIGN_FIXTURE');
+          if (!Array.isArray(context.riskIds) || !context.riskIds.includes('DUPLICATE-REFUND')
+            || !Array.isArray(context.requirementIds) || !context.requirementIds.includes('RF-T04')) throw new Error('MOCK_CONTEXT');
           store.append('RESULT', 'synthetic-checklist');
           return {};
         })

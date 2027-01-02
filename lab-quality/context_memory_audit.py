@@ -32,7 +32,7 @@ def memory_db(run):
     return sqlite3.connect(path.as_uri() + "?mode=ro", uri=True)
 
 
-def data_checks(report, trusted, receipt, artifact, manifest, cases, policy, catalog):
+def data_checks(report, trusted, receipt, artifact, manifest, cases, policy, catalog, history):
     require(report["scope"] == manifest["scope"] == trusted, "RUN_PROVENANCE")
     require(report["schemaVersion"] == report["policyVersion"] == policy["version"] == 1
             and report["provider"] == "SIMULATED", "POLICY_VERSION")
@@ -52,17 +52,17 @@ def data_checks(report, trusted, receipt, artifact, manifest, cases, policy, cat
     require(report["knowledgeSource"] == {key: one[key] for key in
             ("id","version","kind","author","source","scope","approval","from","until","refs")}, "KNOWLEDGE_SOURCE")
     calls = report["calls"]
-    require(len(calls) == 8 and [call["status"] for call in calls] ==
-            ["WAITING","COMPLETED","NO_PENDING_APPROVAL","WAITING","DENIED","WAITING","EXPIRED","INSPECTED"], "GRAPH_SEQUENCE")
+    require(len(calls) == 9 and [call["status"] for call in calls] ==
+            ["WAITING","COMPLETED","NO_PENDING_APPROVAL","WAITING","DENIED","WAITING","EXPIRED","EXPIRED","INSPECTED"], "GRAPH_SEQUENCE")
     require(all(call["runtime"] == "LangGraph.js" and call["provider"] == "SIMULATED" for call in calls), "GRAPH_RUNTIME")
     main = manifest["workingRun"]
-    require([calls[index]["run"] for index in (0,1,2,7)] == [main]*4 and
-            calls[3]["run"] == calls[4]["run"] and calls[5]["run"] == calls[6]["run"] and
+    require([calls[index]["run"] for index in (0,1,2,8)] == [main]*4 and
+            calls[3]["run"] == calls[4]["run"] and calls[5]["run"] == calls[6]["run"] == calls[7]["run"] and
             len({main, calls[3]["run"], calls[5]["run"]}) == 3, "GRAPH_SCOPE")
-    require(calls[0]["pid"] != calls[1]["pid"] and calls[1]["pid"] != calls[7]["pid"], "RESTART_REQUIRED")
+    require(calls[0]["pid"] != calls[1]["pid"] and calls[1]["pid"] != calls[8]["pid"], "RESTART_REQUIRED")
     require(calls[1]["episodes"] == ["HANDOFF","HANDOFF","APPROVED","RESULT"] and
             calls[4]["episodes"] == ["HANDOFF","HANDOFF","REJECTED"] and
-            not calls[4]["visits"] and not calls[6]["visits"], "APPROVAL_SEQUENCE")
+            all(not calls[index]["visits"] for index in (2,4,6,7,8)), "APPROVAL_SEQUENCE")
     expected_views = {
         "requirements": {"objective":"Verify a replayed refund", "storyRef":"RF-STORY-13"},
         "risk": {"requirementIds":["RF-T04"]},
@@ -75,6 +75,7 @@ def data_checks(report, trusted, receipt, artifact, manifest, cases, policy, cat
         size = len(json.dumps(view, separators=(",",":")).encode())
         require(row["fields"] == list(view) and row["mock"] == row["role"].upper() + "_FIXTURE", "ROLE_FIELDS")
         require(row["bytes"] == size <= policy["maxProjectionBytes"], "CONTEXT_LIMIT")
+    require(report["controls"] == history, "HISTORICAL_REFERENCE")
     last = calls[-1]
     require((last["working"], last["history"], last["evidence"], last["knowledge"]) ==
             ("DELETED", 0, "DELETED", "DELETED"), "DELETION_RESTART")
@@ -97,6 +98,11 @@ def mutation_results(verify, report, receipt):
         ("resurrected_record", lambda d,r: d["calls"][-1].update(working="PROJECTED"), "DELETION_RESTART"),
         ("approval_from_history", lambda d,r: d["calls"][4].update(episodes=["HANDOFF","HANDOFF","APPROVED"]), "APPROVAL_SEQUENCE"),
         ("receipt_hash_forged", lambda d,r: r["artifacts"][0].update(sha256="0"*64), "RECEIPT_ARTIFACT"),
+        ("rolled_back_clock", lambda d,r: d["calls"][7].update(status="COMPLETED"), "GRAPH_SEQUENCE"),
+        ("resurrected_writes", lambda d,r: alter_case(d,"deleted_append","INSERTED"), "CORPUS_RESULTS"),
+        ("foreign_commit_read", lambda d,r: alter_case(d,"evidence_wrong_commit","VERIFIED"), "CORPUS_RESULTS"),
+        ("replay_visits_design", lambda d,r: d["calls"][2].update(visits=d["calls"][1]["visits"]), "APPROVAL_SEQUENCE"),
+        ("forged_historical_reference", lambda d,r: d["controls"].update(historicalHash="1"*64), "HISTORICAL_REFERENCE"),
         ("real_provider_claim", lambda d,r: d.update(provider="REAL"), "POLICY_VERSION"),
     ]
     rejected = []
@@ -139,17 +145,24 @@ def main():
     corpus = read(DEFINITIONS / "corpus.v1.json")["cases"]
     policy = read(DEFINITIONS / "policy.v1.json")
     catalog = read(DEFINITIONS / "knowledge.v1.json")
-    def verify(candidate, proof):
-        data_checks(candidate, trusted, proof, artifact, manifest, corpus, policy, catalog)
-    verify(report, receipt)
     connection = memory_db(manifest["workingRun"])
     try:
         for table in ("working","episodes","evidence"):
             require(connection.execute(f"SELECT COUNT(*) FROM {table}").fetchone() == (0,), "LOGICAL_DELETE_" + table)
+        meta = connection.execute("SELECT run,commit_sha,policy,high_water FROM identity WHERE id=1").fetchone()
+        require(meta == (manifest["workingRun"], git, 1, 310000), "PERSISTENT_IDENTITY")
         removed = dict(connection.execute("SELECT layer,COUNT(*) FROM tombstones GROUP BY layer"))
         require(removed == {"working":1,"episode":5,"evidence":1,"knowledge":1}, "TOMBSTONES")
+        identity = connection.execute("SELECT id FROM tombstones WHERE layer='evidence'").fetchone()[0]
+        require(re.fullmatch("[a-f0-9-]{36}", identity), "HISTORICAL_ID")
+        original = OUT / "runs" / manifest["workingRun"] / (identity + ".data")
+        require(original.resolve() == original and original.is_file() and original.stat().st_size <= 1024, "HISTORICAL_FILE")
+        history = dict(currentHistory=0, evidenceId=identity, historicalHash=sha256(original.read_bytes()).hexdigest())
     finally:
         connection.close()
+    def verify(candidate, proof):
+        data_checks(candidate, trusted, proof, artifact, manifest, corpus, policy, catalog, history)
+    verify(report, receipt)
     rejected = mutation_results(verify, report, receipt)
     outcomes = {item["id"]:item["status"] for item in report["outcomes"]}
     metrics = dict(projected=len(report["roles"]), rejectedProjections=sum(name.startswith("working_") for name in outcomes),
