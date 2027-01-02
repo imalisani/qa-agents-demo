@@ -103,6 +103,8 @@ def mutation_results(verify, report, receipt):
         ("foreign_commit_read", lambda d,r: alter_case(d,"evidence_wrong_commit","VERIFIED"), "CORPUS_RESULTS"),
         ("replay_visits_design", lambda d,r: d["calls"][2].update(visits=d["calls"][1]["visits"]), "APPROVAL_SEQUENCE"),
         ("forged_historical_reference", lambda d,r: d["controls"].update(historicalHash="1"*64), "HISTORICAL_REFERENCE"),
+        ("deadline_write_false_green", lambda d,r: alter_case(d,"write_at_deadline","INSERTED"), "CORPUS_RESULTS"),
+        ("expired_read_false_green", lambda d,r: alter_case(d,"evidence_crosses_expiry","VERIFIED"), "CORPUS_RESULTS"),
         ("real_provider_claim", lambda d,r: d.update(provider="REAL"), "POLICY_VERSION"),
     ]
     rejected = []

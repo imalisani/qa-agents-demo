@@ -110,12 +110,26 @@ export class Memory {
   }
   check(run: string): Working {
     this.authority(run);
+    return this.workingAt(run, this.now());
+  }
+  private workingAt(run: string, at: number): Working {
     if (this.deleted('working', run)) throw new Error('DELETED');
     const row = this.db.prepare('SELECT * FROM working WHERE run=?').get(run);
     if (!row) throw new Error('MISSING');
     if (row.commit_sha !== this.commit || row.version !== policy.version) throw new Error('VERSION_DENIED');
-    if (Number(row.expires) <= this.now()) throw new Error('EXPIRED');
+    if (Number(row.expires) <= at) throw new Error('EXPIRED');
     return JSON.parse(String(row.body)) as Working;
+  }
+  private writeActive<T>(operation: (state: Working, at: number) => T): T {
+    const result = transaction(this.db, () => {
+      const at = this.now();
+      let state: Working;
+      try { state = this.workingAt(this.scope, at); }
+      catch (denial) { return { denial }; }
+      return { value: operation(state, at) };
+    });
+    if ('denial' in result) throw result.denial;
+    return result.value as T;
   }
   project(run: string, role: string, requests?: readonly string[]) {
     const fields = roleFields(role);
@@ -133,10 +147,8 @@ export class Memory {
     return { output, bytes, fields: [...selected] };
   }
   advance(role: 'requirements' | 'risk', ids: string[]) {
-    this.check(this.scope);
     if (!ids.length || ids.length > 8 || ids.some(id => !safe(id))) throw new Error('STATE_INVALID');
-    transaction(this.db, () => {
-      const state = this.check(this.scope);
+    this.writeActive(state => {
       if (role === 'requirements' && !state.requirementIds.length) state.requirementIds = ids;
       else if (role === 'risk' && state.requirementIds.length && !state.riskIds.length) state.riskIds = ids;
       else throw new Error('STATE_DENIED');
@@ -145,11 +157,10 @@ export class Memory {
   }
   append(event: Event, ref: string) {
     if (!['HANDOFF','APPROVED','REJECTED','RESULT','EVIDENCE'].includes(event) || !safe(ref)) throw new Error('EVENT_INVALID');
-    this.check(this.scope);
-    transaction(this.db, () => {
+    this.writeActive((_state, at) => {
       this.capacity();
       this.db.prepare('INSERT INTO episodes (run,kind,ref,expires) VALUES (?,?,?,?)')
-        .run(this.scope, event, ref, this.now() + policy.episodeTtlMs);
+        .run(this.scope, event, ref, at + policy.episodeTtlMs);
     });
   }
   history(run: string, role: string) {
@@ -176,12 +187,11 @@ export class Memory {
   }
   revokeKnowledge(id: string) {
     if (!catalog.entries.some(entry => entry.id === id)) throw new Error('SOURCE_DENIED');
-    this.check(this.scope);
-    transaction(this.db, () => this.tombstone('knowledge', id));
+    this.writeActive((_state, at) => this.tombstone('knowledge', id, at));
   }
-  private tombstone(layer: Layer, id: string) {
+  private tombstone(layer: Layer, id: string, at: number) {
     this.capacity();
-    this.db.prepare('INSERT OR IGNORE INTO tombstones VALUES (?,?,?,?)').run(this.scope, layer, id, this.now());
+    this.db.prepare('INSERT OR IGNORE INTO tombstones VALUES (?,?,?,?)').run(this.scope, layer, id, at);
   }
   deleteExpired() {
     return transaction(this.db, () => {
@@ -196,7 +206,7 @@ export class Memory {
         const rows = this.db.prepare(`SELECT ${col} AS id FROM ${table} WHERE run=? AND expires<=?`).all(this.scope, now);
         for (const row of rows) {
           this.db.prepare(`DELETE FROM ${table} WHERE ${col}=? AND run=?`).run(row.id as string | number, this.scope);
-          this.tombstone(layer, String(row.id));
+          this.tombstone(layer, String(row.id), now);
           deletes.push(layer);
         }
       }
@@ -207,24 +217,32 @@ export class Memory {
     });
   }
   async attach(ref: Artifact) {
-    if (this.deleted('evidence', ref.id)) throw new Error('DELETED');
     if (!await this.artifacts.verify(ref)) throw new Error('EVIDENCE_INVALID');
-    this.check(this.scope);
-    transaction(this.db, () => {
+    this.writeActive((_state, at) => {
+      if (this.deleted('evidence', ref.id)) throw new Error('DELETED');
       this.capacity();
       this.db.prepare('INSERT INTO evidence VALUES (?,?,?,?)').run(ref.id, this.scope,
-        this.now() + policy.evidenceTtlMs, JSON.stringify(ref));
+        at + policy.evidenceTtlMs, JSON.stringify(ref));
     });
   }
   async evidence(run: string, role: string, id: string) {
     this.authority(run);
     if (role !== 'design' && role !== 'audit') throw new Error('EVIDENCE_DENIED');
-    if (this.deleted('evidence', id)) return { available: false, reason: 'DELETED' };
-    const row = this.db.prepare('SELECT ref,expires FROM evidence WHERE id=? AND run=?').get(id, run);
-    if (!row) return { available: false, reason: 'MISSING' };
-    if (Number(row.expires) <= this.now()) return { available: false, reason: 'EXPIRED' };
-    const ref = JSON.parse(String(row.ref)) as Artifact;
-    return await this.artifacts.verify(ref) ? { available: true, reason: 'VERIFIED', ref }
-      : { available: false, reason: 'EVIDENCE_INVALID' };
+    const initial = this.evidenceAt(id);
+    if (!initial.ref) return { available: false, reason: initial.reason };
+    const verified = await this.artifacts.verify(initial.ref);
+    const current = this.evidenceAt(id);
+    if (!current.ref) return { available: false, reason: current.reason };
+    if (!verified || current.ref.sha256 !== initial.ref.sha256 || current.ref.bytes !== initial.ref.bytes) {
+      return { available: false, reason: 'EVIDENCE_INVALID' };
+    }
+    return { available: true, reason: 'VERIFIED', ref: current.ref };
+  }
+  private evidenceAt(id: string): { reason: string; ref?: Artifact } {
+    if (this.deleted('evidence', id)) return { reason: 'DELETED' };
+    const row = this.db.prepare('SELECT ref,expires FROM evidence WHERE id=? AND run=?').get(id, this.scope);
+    if (!row) return { reason: 'MISSING' };
+    if (Number(row.expires) <= this.now()) return { reason: 'EXPIRED' };
+    return { reason: 'PRESENT', ref: JSON.parse(String(row.ref)) as Artifact };
   }
 }

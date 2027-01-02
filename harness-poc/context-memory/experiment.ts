@@ -124,6 +124,36 @@ try {
   await observe('evidence_role', async () => (await memory.evidence(main, 'risk', artifact.id)).reason);
   const invalid = { ...artifact, sha256: '0'.repeat(64) };
   await observe('evidence_corrupt', async () => { await memory.attach(invalid); return 'VERIFIED'; });
+  await observe('write_at_deadline', () => caseWith(init, 1, (db, id) => {
+    const previous = clock;
+    clock += policy.workingTtlMs;
+    try { db.append('APPROVED', 'expired-fixture'); return 'INSERTED'; }
+    catch (error) {
+      assert.equal(db.history(id, 'audit').length, 0);
+      throw error;
+    } finally { clock = previous; }
+  }));
+  await observe('evidence_crosses_expiry', async () => {
+    const id = unique();
+    const path = rootFor(id, true);
+    let ticks = 1000;
+    const artifacts = new LocalEvidence(path, randomIds);
+    const db = new Memory(path, id, provenance.commit, () => ticks, artifacts);
+    try {
+      db.open(init);
+      const item = await artifacts.write(Buffer.from('Synthetic time boundary'), 'text/plain');
+      await db.attach(item);
+      const verify = artifacts.verify.bind(artifacts);
+      artifacts.verify = async ref => {
+        const present = await verify(ref);
+        ticks = 1000 + policy.evidenceTtlMs;
+        return present;
+      };
+      const result = await db.evidence(id, 'design', item.id);
+      assert.equal(result.available, false);
+      return result.reason;
+    } finally { db.close(); }
+  });
   const approved = memory.knowledge(main, 'requirements', 'refund-confirmed', true);
   assert.equal(approved.version, 2);
   const { text, ...metadata } = approved;

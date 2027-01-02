@@ -152,6 +152,14 @@
     {
       "id": "deleted_attach",
       "status": "DELETED"
+    },
+    {
+      "id": "write_at_deadline",
+      "status": "EXPIRED"
+    },
+    {
+      "id": "evidence_crosses_expiry",
+      "status": "EXPIRED"
     }
   ]
 }
