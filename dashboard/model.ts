@@ -104,6 +104,13 @@ export interface LabResult {
   detail: string;
   source: string;
 }
+export interface MemoryRun {
+  platform: string;
+  source: string;
+  receipt: string;
+  metrics: Record<'projected' | 'rejectedProjections' | 'currentSources' | 'expiredSources'
+    | 'contaminated' | 'deletions' | 'cases' | 'mutations', number>;
+}
 export interface Snapshot {
   schemaVersion: 1;
   scope: Scope;
@@ -113,6 +120,7 @@ export interface Snapshot {
   executions: Execution[];
   performance: Performance[];
   workflows: Workflow[];
+  memory?: MemoryRun[];
   lab: LabResult[];
 }
 export const shaPattern = /^[a-f0-9]{40}$/;
@@ -142,7 +150,7 @@ export function readSnapshot(value: unknown): Snapshot {
   const sourceKeys = new Set(data.sources.map(source => source.key));
   if (sourceKeys.size !== data.sources.length || data.sources.some(source => !states.includes(source.state)
     || (source.artifactId !== null && !idPattern.test(source.artifactId)))) throw new Error('Inventario de fuentes inválido');
-  if ([...data.receipts, ...data.executions, ...data.performance, ...data.workflows, ...data.lab]
+  if ([...data.receipts, ...data.executions, ...data.performance, ...data.workflows, ...data.lab, ...(data.memory ?? [])]
     .some(row => !sourceKeys.has(row.source))) throw new Error('Referencia de evidencia inválida');
   if (data.product !== null && (!sourceKeys.has(data.product.source) || !Array.isArray(data.product.gates)
       || !Array.isArray(data.product.logicalIds) || typeof data.product.counts !== 'object')) {

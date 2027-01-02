@@ -30,7 +30,7 @@ def public_limits(record):
                               for text in original))
 
 
-KEYS = {"schemaVersion", "scope", "sources", "product", "receipts", "executions", "performance", "workflows", "lab"}
+KEYS = {"schemaVersion", "scope", "sources", "product", "receipts", "executions", "performance", "workflows", "memory", "lab"}
 SUITES = ("unit", "functional", "integration", "security", "data", "performance")
 RAW_SUITES = ("functional", "integration", "security", "data")
 PRODUCT_COUNTS = ("total", "passed", "failed", "skipped", "flaky", "blocked", "notRun",
@@ -81,7 +81,7 @@ def provenance(result, expected, root, inventory):
                     and sha256(path.read_bytes()).hexdigest() == ref["sha256"], "hash or source path mismatch")
             hashes.add(ref["name"])
         require(hashes, "metric without source")
-    for field in ("receipts", "executions", "performance", "workflows", "lab"):
+    for field in ("receipts", "executions", "performance", "workflows", "memory", "lab"):
         require(all(row["source"] in seen for row in result[field]), "unlinked metric")
     require(len({item["id"] for item in result["executions"]}) == len(result["executions"]), "double-counted executions")
     require(len({item["id"] for item in result["receipts"]}) == len(result["receipts"]), "double-counted receipts")
@@ -143,9 +143,10 @@ def original_receipts(directory):
         require(all(identity in selected for identity in approved), "conformance receipt missing")
     sources = ["lab-performance", "lab-advanced-quality", "lab-android-ubuntu"]
     sources += [f"{kind}-{platform}" for platform in ("ubuntu-24.04", "windows-latest")
-                for kind in ("java-automation", "lab-javascript", "lab-python")]
+                for kind in ("java-automation", "lab-javascript", "lab-python", "lab-context-memory")]
     for source in sources:
-        for path in directory(source).rglob("receipt.json"):
+        filename = "*.receipt.json" if source.startswith("lab-context-memory-") else "receipt.json"
+        for path in directory(source).rglob(filename):
             receipt = read(path)
             require(receipt["receiptId"] not in selected, "duplicated original receipt")
             selected[receipt["receiptId"]] = (source, path, receipt)
@@ -323,6 +324,11 @@ def verify_lab(data, directory, originals):
     severity = raw["vulnerabilities"]
     expected[key, "Seguridad · npm raíz"] = summary(
         "FAILED" if severity["high"] + severity["critical"] else "PASSED", None, raw["dependencies"]["total"])
+    for name, platform in (("ubuntu-24.04", "Ubuntu"), ("windows-latest", "Windows")):
+        key = "lab-context-memory-" + name
+        original = read(suffix_file(directory(key), "audit.json"))
+        count = original["metrics"]["cases"]
+        expected[key, "Context Memory · " + platform] = summary(original["verdict"], count, count)
     require(results == expected and len(results) == len(data["lab"]), "laboratory verdict or population altered")
     root = next(row for row in data["lab"] if row["source"] == "root-npm-audit")
     detail = f"{severity['moderate']} moderados · {severity['high']} altos · {severity['critical']} críticos"
@@ -342,6 +348,17 @@ def verify(data, root, inventory, expected):
     verify_perf(data, original("lab-performance"))
     verify_workflows(data, original("harness-poc-ubuntu-24.04"), original("lab-harness-audit-ubuntu-24.04"))
     verify_lab(data, original, receipts)
+    expected_memory = []
+    for name, platform in (("ubuntu-24.04", "Ubuntu"), ("windows-latest", "Windows")):
+        key = "lab-context-memory-" + name
+        audit = read(suffix_file(original(key), "audit.json"))
+        identity = audit["receiptId"]
+        require(audit["scope"]["commitSha"] == expected["commitSha"] and audit["scope"]["runId"] == expected["runId"]
+                and audit["scope"]["attempt"] == expected["attempt"] and audit["provider"] == "SIMULATED"
+                and audit["verdict"] == "PASS" and identity in receipts and receipts[identity][0] == key,
+                "context memory provenance")
+        expected_memory.append(dict(platform=platform, source=key, receipt=identity, metrics=audit["metrics"]))
+    require(data["memory"] == expected_memory, "context memory aggregates altered")
 
 
 def mutate(data, verify_snapshot):
@@ -388,6 +405,7 @@ def mutate(data, verify_snapshot):
          "altered audit severity"),
         ("wrong_product_link", lambda d: d["product"].update(source="lab-qa"), "wrong product evidence"),
         ("altered_cpu", lambda d: d["performance"][0].update(cpuMs=123456), "altered performance resource metric"),
+        ("altered_memory", lambda d: d["memory"][0]["metrics"].update(deletions=999), "context memory aggregates altered"),
         ("agent_as_real", lambda d: d["workflows"][0].update(provider="REAL"), "altered workflow or provider mode"),
     ]
     rejected = []

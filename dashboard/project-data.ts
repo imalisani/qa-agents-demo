@@ -1,7 +1,7 @@
 import { isDeepStrictEqual } from 'node:util';
 import { dirname, posix } from 'node:path';
 import { validate } from '../foundation/typescript/contracts.ts';
-import { type Execution, type LabResult, type Performance, type Product, type Receipt, type Scope, type Workflow } from './model.ts';
+import { type Execution, type LabResult, type MemoryRun, type Performance, type Product, type Receipt, type Scope, type Workflow } from './model.ts';
 import { array, check, count, digest, Input, label, metric, object, sameScope, type Doc } from './source.ts';
 
 export const productSuites = ['unit', 'functional', 'integration', 'security', 'data', 'performance'] as const;
@@ -107,8 +107,8 @@ export function receipt(raw: Buffer, input: Input, scope: Scope, producerRun?: s
     dataClass: label(doc.dataClass), execution: label(doc.executionStatus),
     diagnostic: label(object(doc.resultSummary).validationCode), source: input.source.key, hashes, limitations: limitations(doc.limitations) } };
 }
-function linked(input: Input, folder: string, name: string, doc: Doc): Buffer {
-  const item = array(doc.artifacts).find(ref => ref.id === name);
+function linked(input: Input, folder: string, name: string, doc: Doc, id = name): Buffer {
+  const item = array(doc.artifacts).find(ref => ref.id === id);
   check(item);
   const raw = input.read(posix.join(folder, name));
   check(raw.length === item.bytes && digest(raw) === item.sha256);
@@ -291,4 +291,38 @@ export function advanced(input: Input, scope: Scope): { lab: LabResult[]; receip
   lab.push({ title: 'Lab QA · Advanced Quality', verdict: label(audit.verdict), passed: mutations.length,
     total: count(audit.mutationsAttempted), detail: 'Mutaciones detectadas / aplicadas', source: input.source.key });
   return { lab, receipts };
+}
+
+export function contextMemory(input: Input, scope: Scope): { memory: MemoryRun; receipt: Receipt; lab: LabResult } {
+  const audits = input.select('audit.json');
+  check(audits.length === 1);
+  const path = audits[0];
+  const directory = posix.dirname(path);
+  const audit = input.json(path);
+  const manifest = input.json(posix.join(directory, 'manifest.json'));
+  sameScope(object(audit.scope), scope);
+  sameScope(object(manifest.scope), scope);
+  check(audit.schemaVersion === 1 && audit.verdict === 'PASS' && audit.provider === 'SIMULATED'
+    && audit.receiptId === manifest.receiptId && Array.isArray(audit.notRun) && audit.notRun.length === 0);
+  const receiptId = label(manifest.receiptId);
+  const artifactId = label(manifest.artifactId);
+  check(/^[a-f0-9-]{36}$/.test(receiptId) && /^[a-f0-9-]{36}$/.test(artifactId));
+  const { doc, ref } = receipt(input.read(posix.join(directory, receiptId + '.receipt.json')), input, scope);
+  const original = object(JSON.parse(linked(input, directory, artifactId + '.data', doc, artifactId).toString('utf8')));
+  sameScope(object(original.scope), scope);
+  const context = object(manifest.scope);
+  const environment = input.source.platform === 'Windows' ? 'context-memory-win32' : 'context-memory-linux';
+  check(isDeepStrictEqual(audit.scope, manifest.scope) && isDeepStrictEqual(original.scope, manifest.scope)
+    && ref.invocation === context.invocationId && ref.environment === environment && context.environmentRef === environment);
+  const summary = object(doc.resultSummary);
+  const metricsSource = object(audit.metrics);
+  const fields = ['projected','rejectedProjections','currentSources','expiredSources','contaminated','deletions','cases','mutations'] as const;
+  const metrics = Object.fromEntries(fields.map(field => [field, count(metricsSource[field])])) as MemoryRun['metrics'];
+  check(Array.isArray(audit.mutationsDetected) && metrics.mutations === audit.mutationsDetected.length
+    && original.provider === 'SIMULATED' && ref.execution === 'COMPLETED' && ref.diagnostic === 'OK'
+    && metrics.cases > 0 && summary.passed === metrics.cases && audit.executed === metrics.cases);
+  const platform = input.source.platform ?? 'Entorno desconocido';
+  return { memory: { platform, source: input.source.key, receipt: ref.id, metrics }, receipt: ref,
+    lab: { title: 'Context Memory · ' + platform, verdict: 'PASS', passed: metrics.cases, total: metrics.cases,
+      detail: 'Casos de política, retención y reinicio verificados', source: input.source.key } };
 }

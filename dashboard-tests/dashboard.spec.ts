@@ -157,3 +157,20 @@ test('móvil conserva navegación y limita el desbordamiento a las tablas', asyn
   await expect(page.getByLabel('Tecnología')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
+
+test('muestra los agregados auditados de memoria sin exponer contenido interno', async ({ page }) => {
+  const data = await load();
+  await page.goto(url + '#health');
+  await expect(page.getByRole('heading', { name: 'Contexto y memoria' })).toBeVisible();
+  const table = page.getByRole('table', { name: 'Controles de memoria con evidencia de CI' });
+  if (process.env.GITHUB_ACTIONS === 'true') {
+    expect(data.memory.map((row: { platform: string }) => row.platform)).toEqual(['Ubuntu', 'Windows']);
+  }
+  if (data.memory.length) {
+    await expect(table.getByRole('row')).toHaveCount(data.memory.length + 1);
+    await expect(table.getByRole('link').first()).toHaveAttribute('href', /github\.com\/imalisani\/qa-agents-demo\/actions\/runs\/\d+\/artifacts\/\d+/);
+  } else {
+    await expect(table).toHaveCount(0);
+  }
+  await expect(page.getByText('SYNTH_PRIVATE_CONTEXT_13', { exact: true })).toHaveCount(0);
+});

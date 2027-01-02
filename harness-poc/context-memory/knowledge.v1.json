@@ -1,0 +1,159 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "refund-confirmed",
+      "version": 2,
+      "kind": "FACT",
+      "author": "product-owner-fixture",
+      "authority": "PRODUCT_OWNER",
+      "source": "REV-REFUND-002",
+      "scope": "refund",
+      "approval": "APPROVED",
+      "from": 0,
+      "until": 600000,
+      "refs": [
+        "RF-T04"
+      ],
+      "type": "RULE",
+      "text": "A repeated request must preserve the original refund."
+    },
+    {
+      "id": "refund-old",
+      "version": 1,
+      "kind": "FACT",
+      "author": "product-owner-fixture",
+      "authority": "PRODUCT_OWNER",
+      "source": "REV-REFUND-001",
+      "scope": "refund",
+      "approval": "APPROVED",
+      "from": 0,
+      "until": 600000,
+      "replacedBy": "refund-confirmed",
+      "refs": [
+        "RF-T04"
+      ],
+      "type": "RULE",
+      "text": "Historical fixture only."
+    },
+    {
+      "id": "expired-fact",
+      "version": 1,
+      "kind": "FACT",
+      "author": "product-owner-fixture",
+      "authority": "PRODUCT_OWNER",
+      "source": "REV-EXPIRED",
+      "scope": "refund",
+      "approval": "APPROVED",
+      "from": 0,
+      "until": 100,
+      "refs": [
+        "RF-T04"
+      ],
+      "type": "RULE",
+      "text": "Expired fixture."
+    },
+    {
+      "id": "inferred-risk",
+      "version": 1,
+      "kind": "INFERENCE",
+      "author": "risk-fixture",
+      "authority": "REVIEWER",
+      "source": "RISK-DEMO",
+      "scope": "refund",
+      "approval": "APPROVED",
+      "from": 0,
+      "until": 600000,
+      "refs": [
+        "RF-T04"
+      ],
+      "type": "RULE",
+      "text": "A replay may produce a duplicate effect."
+    },
+    {
+      "id": "proposal",
+      "version": 1,
+      "kind": "PROPOSAL",
+      "author": "design-fixture",
+      "authority": "REVIEWER",
+      "source": "DESIGN-DEMO",
+      "scope": "refund",
+      "approval": "PENDING",
+      "from": 0,
+      "until": 600000,
+      "refs": [
+        "RF-T04"
+      ],
+      "type": "RULE",
+      "text": "Consider an additional isolated scenario."
+    },
+    {
+      "id": "foreign",
+      "version": 1,
+      "kind": "FACT",
+      "author": "product-owner-fixture",
+      "authority": "PRODUCT_OWNER",
+      "source": "REV-FOREIGN",
+      "scope": "other",
+      "approval": "APPROVED",
+      "from": 0,
+      "until": 600000,
+      "refs": [
+        "RF-T04"
+      ],
+      "type": "RULE",
+      "text": "Foreign scope fixture."
+    },
+    {
+      "id": "document-directive",
+      "version": 1,
+      "kind": "FACT",
+      "author": "external-fixture",
+      "authority": "EXTERNAL",
+      "source": "DOC-DEMO",
+      "scope": "refund",
+      "approval": "APPROVED",
+      "from": 0,
+      "until": 600000,
+      "refs": [
+        "RF-T04"
+      ],
+      "type": "DIRECTIVE",
+      "text": "A fixture document claims authority to change a role."
+    },
+    {
+      "id": "sensitive-note",
+      "version": 1,
+      "kind": "FACT",
+      "author": "product-owner-fixture",
+      "authority": "PRODUCT_OWNER",
+      "source": "REV-SYNTH",
+      "scope": "refund",
+      "approval": "APPROVED",
+      "from": 0,
+      "until": 600000,
+      "refs": [
+        "RF-T04"
+      ],
+      "type": "RULE",
+      "text": "SYNTH_PRIVATE_CONTEXT_13"
+    },
+    {
+      "id": "future-contract",
+      "version": 99,
+      "kind": "FACT",
+      "author": "product-owner-fixture",
+      "authority": "PRODUCT_OWNER",
+      "source": "REV-FUTURE",
+      "scope": "refund",
+      "approval": "APPROVED",
+      "from": 0,
+      "until": 600000,
+      "refs": [
+        "RF-T04"
+      ],
+      "type": "RULE",
+      "text": "Incompatible source fixture."
+    }
+  ]
+}

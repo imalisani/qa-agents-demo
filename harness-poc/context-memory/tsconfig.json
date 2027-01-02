@@ -1,0 +1,4 @@
+{
+  "extends": "../tsconfig.json",
+  "files": ["memory.ts", "worker.ts", "experiment.ts"]
+}
