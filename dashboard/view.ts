@@ -217,12 +217,20 @@ function performance(data: Snapshot) {
       .map(row => [row.version, decimal(row.lcp, ' ms'), decimal(row.fcp, ' ms'), decimal(row.cls),
         decimal(row.tbt, ' ms'), origin(row.source)]))));
 }
+function memoryHealth(data: Snapshot) {
+  const rows = data.memory ?? [];
+  return panel('Contexto y memoria', table('Controles de memoria con evidencia de CI',
+    ['Plataforma', 'Proyectadas', 'Rechazadas', 'Fuentes vigentes', 'Fuentes vencidas', 'Contaminación rechazada',
+      'Eliminaciones verificadas', 'Evidencia'],
+    rows.map(row => [row.platform, row.metrics.projected, row.metrics.rejectedProjections, row.metrics.currentSources,
+      row.metrics.expiredSources, row.metrics.contaminated, row.metrics.deletions, origin(row.source)])));
+}
 function workflows(data: Snapshot) {
   const filters = node('div', undefined, 'filters');
   const options = data.workflows.map(row => row.runtime + ' · ' + row.caseId);
   if (!activeWorkflow && options.length) activeWorkflow = options[0];
   filters.append(select('Workflow', options, activeWorkflow, value => { activeWorkflow = value; }, 'Seleccionar'));
-  main.append(filters);
+  main.append(filters, memoryHealth(data));
   const row = data.workflows.find(item => item.runtime + ' · ' + item.caseId === activeWorkflow);
   if (!row) { main.append(notice('Workflows sin datos', 'Consultá las fuentes de corpus y auditoría de LangGraph.')); return; }
   const list = node('ol', undefined, 'path');
@@ -237,6 +245,7 @@ function workflows(data: Snapshot) {
 }
 
 function health(data: Snapshot) {
+  main.append(memoryHealth(data));
   main.append(panel('Controles del laboratorio', table('Veredictos y denominadores de origen',
     ['Control', 'Veredicto', 'Comprobados / previstos', 'Observación', 'Evidencia'],
     data.lab.map(item => [item.title, pill(item.verdict), ratio(item.passed, item.total), item.detail, origin(item.source)]))));

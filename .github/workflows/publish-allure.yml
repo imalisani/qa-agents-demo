@@ -642,9 +642,51 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
 
+  context_memory:
+    name: Context Memory (${{ matrix.os }})
+    needs: quality
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: '24.22.3'
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.14.10'
+      - name: Install existing Foundation and LangGraph lockfiles
+        shell: bash
+        run: |
+          npm audit --prefix harness-poc --package-lock-only --audit-level=high --include=dev
+          npm ci --ignore-scripts
+          npm ci --prefix harness-poc --ignore-scripts
+      - name: Execute governed memory corpus and receipt
+        shell: bash
+        run: |
+          npx --no-install tsc -p harness-poc/context-memory/tsconfig.json
+          node --no-warnings harness-poc/context-memory/experiment.ts --approve-local
+      - name: Reconcile SQLite retention and mutate evidence
+        id: audit
+        run: python -B lab-quality/context_memory_audit.py
+      - name: Preserve sanitized context evidence
+        if: ${{ !cancelled() && steps.audit.outcome == 'success' }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: lab-context-memory-${{ matrix.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: test-results/context-memory/publish/
+          if-no-files-found: error
+          retention-days: 14
+
   dashboard:
     name: Quality Intelligence Dashboard (Ubuntu)
-    needs: [quality, foundation, lab_qa, harness_poc, java_automation, javascript_automation, python_automation, android_automation, performance_engineering, advanced_quality]
+    needs: [quality, foundation, lab_qa, harness_poc, java_automation, javascript_automation, python_automation, android_automation, performance_engineering, advanced_quality, context_memory]
     permissions:
       contents: read
       actions: read
@@ -719,7 +761,7 @@ jobs:
 
   deploy:
     name: Publish verified report
-    needs: [quality, foundation, lab_qa, harness_poc, java_automation, javascript_automation, python_automation, android_automation, performance_engineering, advanced_quality, dashboard]
+    needs: [quality, foundation, lab_qa, harness_poc, java_automation, javascript_automation, python_automation, android_automation, performance_engineering, advanced_quality, context_memory, dashboard]
     if: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
     permissions:
       pages: write

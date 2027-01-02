@@ -2,14 +2,14 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { readSnapshot, type Snapshot } from './model.ts';
-import { advanced, automation, harness, performance, product, receipt } from './project-data.ts';
+import { advanced, automation, contextMemory, harness, performance, product, receipt } from './project-data.ts';
 import { array, check, count, Input, label, loadManifest, loadScope, object, sameScope } from './source.ts';
 
 export function project(base: string, manifestPath: string): Snapshot {
   const scope = loadScope();
   const manifest = loadManifest(manifestPath);
   const view: Snapshot = { schemaVersion: 1, scope, sources: [], product: null,
-    receipts: [], executions: [], performance: [], workflows: [], lab: [] };
+    receipts: [], executions: [], performance: [], workflows: [], memory: [], lab: [] };
   const open = (key: string, title: string, platform: string | null = null) => {
     const input = new Input(base, key, title, platform, scope, manifest);
     view.sources.push(input.source);
@@ -48,6 +48,13 @@ export function project(base: string, manifestPath: string): Snapshot {
     if (checked) {
       view.lab.push(...checked.lab);
       view.receipts.push(...checked.receipts);
+    }
+    const memory = open('lab-context-memory-' + os, 'Context Memory · ' + platform, platform);
+    const memoryData = memory.with(() => contextMemory(memory, scope));
+    if (memoryData) {
+      view.memory?.push(memoryData.memory);
+      view.lab.push(memoryData.lab);
+      view.receipts.push(memoryData.receipt);
     }
     for (const [prefix, title, kind] of [
       ['java-automation', 'Java Automation', 'java'],
