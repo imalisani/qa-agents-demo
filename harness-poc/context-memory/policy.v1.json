@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "workingTtlMs": 120000,
+  "episodeTtlMs": 300000,
+  "evidenceTtlMs": 180000,
+  "tombstoneTtlMs": 600000,
+  "maxProjectionBytes": 640,
+  "maxRows": 64,
+  "maxPages": 192,
+  "roles": {
+    "requirements": [
+      "objective",
+      "storyRef"
+    ],
+    "risk": [
+      "requirementIds"
+    ],
+    "design": [
+      "requirementIds",
+      "riskIds"
+    ]
+  }
+}

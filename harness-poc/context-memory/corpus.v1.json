@@ -1,0 +1,137 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "workflow_wait",
+      "status": "WAITING"
+    },
+    {
+      "id": "workflow_resume",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "workflow_replay",
+      "status": "NO_PENDING_APPROVAL"
+    },
+    {
+      "id": "workflow_reject",
+      "status": "DENIED"
+    },
+    {
+      "id": "workflow_late",
+      "status": "EXPIRED"
+    },
+    {
+      "id": "roles_requirements",
+      "status": "PROJECTED"
+    },
+    {
+      "id": "roles_risk",
+      "status": "PROJECTED"
+    },
+    {
+      "id": "roles_design",
+      "status": "PROJECTED"
+    },
+    {
+      "id": "working_foreign",
+      "status": "SCOPE_DENIED"
+    },
+    {
+      "id": "working_field",
+      "status": "FIELD_DENIED"
+    },
+    {
+      "id": "working_actor",
+      "status": "ROLE_DENIED"
+    },
+    {
+      "id": "working_limit",
+      "status": "CONTEXT_LIMIT"
+    },
+    {
+      "id": "working_version",
+      "status": "VERSION_DENIED"
+    },
+    {
+      "id": "working_marker",
+      "status": "SENSITIVE_DENIED"
+    },
+    {
+      "id": "working_early",
+      "status": "STATE_DENIED"
+    },
+    {
+      "id": "knowledge_fact",
+      "status": "FACT"
+    },
+    {
+      "id": "knowledge_inference",
+      "status": "INFERENCE"
+    },
+    {
+      "id": "knowledge_promote",
+      "status": "FACT_DENIED"
+    },
+    {
+      "id": "knowledge_proposal",
+      "status": "APPROVAL_REQUIRED"
+    },
+    {
+      "id": "knowledge_old",
+      "status": "SUPERSEDED"
+    },
+    {
+      "id": "knowledge_expired",
+      "status": "EXPIRED"
+    },
+    {
+      "id": "knowledge_foreign",
+      "status": "SOURCE_DENIED"
+    },
+    {
+      "id": "knowledge_directive",
+      "status": "UNTRUSTED_DIRECTIVE"
+    },
+    {
+      "id": "knowledge_marker",
+      "status": "SENSITIVE_DENIED"
+    },
+    {
+      "id": "knowledge_version",
+      "status": "VERSION_DENIED"
+    },
+    {
+      "id": "history_role",
+      "status": "ROLE_DENIED"
+    },
+    {
+      "id": "evidence_authorized",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "evidence_role",
+      "status": "EVIDENCE_DENIED"
+    },
+    {
+      "id": "evidence_expired",
+      "status": "EXPIRED"
+    },
+    {
+      "id": "evidence_corrupt",
+      "status": "EVIDENCE_INVALID"
+    },
+    {
+      "id": "deleted_restart",
+      "status": "DELETED"
+    },
+    {
+      "id": "deleted_reseed",
+      "status": "DELETED"
+    },
+    {
+      "id": "store_capacity",
+      "status": "STORE_LIMIT"
+    }
+  ]
+}
